@@ -1,0 +1,125 @@
+/* ---------- Fonts ----------
+   Neue Haas Unica Pro and collective are licensed fonts. Put their .woff2 files in /public/fonts
+   with the names below; until then the browser falls back to Helvetica Neue / Arial. */
+@font-face {
+  font-family: "Neue Haas Unica Pro";
+  src: url("/fonts/NeueHaasUnicaPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Haas Unica Pro";
+  src: url("/fonts/NeueHaasUnicaPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Colour tokens (same names as in Framer) ---------- */
+:root {
+  --almost-black: rgb(13, 13, 13);
+  --rudra-blue: rgb(50, 69, 237);
+  --almost-white: rgb(243, 243, 243);
+  --lesser-white: rgb(163, 163, 163);
+  --mid-gray: rgb(89, 89, 89);
+
+  --font-unica: "Neue Haas Unica Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-array: "Array", "Neue Haas Unica Pro", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Intel One Mono", ui-monospace, monospace;
+
+  --side: 50px; /* page side padding */
+}
+@media (max-width: 809.98px) {
+  :root { --side: 16px; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--almost-black);
+  color: var(--almost-white);
+  font-family: var(--font-unica);
+  font-feature-settings: "cv03", "cv04", "cv09", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.light { background: var(--almost-white); color: var(--almost-black); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
+
+/* ---------- Text styles (same names as the Framer presets) ---------- */
+.base-head { font-family: var(--font-array); font-weight: 600; font-size: 18px; line-height: 1em; }
+@media (min-width: 1200px) { .base-head { font-size: 24px; } }
+.tiny-head { font-weight: 700; font-size: 12px; line-height: 1em; }
+.medium-head { font-weight: 400; font-size: 18px; line-height: 1.3em; }
+.bigish-head { font-weight: 400; font-size: 24px; line-height: 1em; }
+.big-head { font-weight: 700; font-size: 36px; line-height: 1em; }
+.scroll-label { font-weight: 700; font-size: 16px; line-height: 1em; }
+.mono-head { font-family: var(--font-mono); font-weight: 700; font-size: 24px; line-height: 1em; }
+.body-text { font-weight: 400; font-size: 18px; line-height: 1.1em; }
+.lines { white-space: pre-line; }
+
+.muted { color: var(--lesser-white); }
+.download-link { color: var(--almost-white); transition: color .2s; }
+.download-link:hover { color: var(--rudra-blue); }
+
+/* ---------- Cursor ---------- */
+#rk-charm { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .2s ease; will-change: transform; display: none; }
+#rk-charm.rk-on { opacity: 1; }
+#rk-charm .rk-swing { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#rk-charm svg { position: absolute; left: -13.87px; top: -3px; overflow: visible; }
+@media (hover: hover) and (pointer: fine) {
+  #rk-charm { display: block; }
+  html.rk-cursor-active, html.rk-cursor-active * { cursor: none !important; }
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: 50px; padding-left: 50px; padding-right: 50px;
+  display: flex; align-items: center; gap: 65px;
+  background: var(--almost-black); color: var(--almost-white);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav .nav-contact { margin-left: auto; }
+.nav-desktop { display: contents; }
+.nav-phone { display: none; }
+@media (max-width: 809.98px) {
+  .nav { height: auto; padding: 12px 16px; flex-direction: column; align-items: stretch; gap: 8px; }
+  .nav-desktop { display: none; }
+  .nav-phone { display: contents; }
+  .nav-phone .nav-links { display: flex; justify-content: space-between; }
+  .nav-phone span, .nav-phone a { font-family: var(--font-unica); font-weight: 400; font-size: 18px; line-height: 1em; }
+}
+.nav-hidden { opacity: 0; pointer-events: none; }
+
+.intro { left: 50px; width: 769px; max-width: 85%; }
+@media (max-width: 809.98px) { .intro { left: 16px; width: 91.79%; max-width: none; } }
+
+/* ---------- Shared project page pieces ---------- */
+.page { padding-top: 50px; }
+.hero { width: 100%; aspect-ratio: 1692 / 1030; overflow: hidden; position: relative; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Title / description / facts row under each hero */
+.info {
+  display: flex; justify-content: center; align-items: flex-start; gap: 49px;
+  padding: 20px var(--side) 40px;
+}
+.info-title { flex: none; }
+.info-desc { width: 344px; flex: none; }
+.info-facts { display: flex; gap: 50px; flex: none; }
+@media (max-width: 809.98px) {
+  .info { flex-direction: column; gap: 24px; }
+  .info-desc { width: 100%; }
+}
+
+.caption-stack { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.fill-img { width: 100%; height: 100%; object-fit: cover; }
+.center-col { display: flex; flex-direction: column; align-items: center; }
+
+/* Books need room for the open spread; on narrow screens the component scales itself down. */
+.book-block { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.book { max-width: 100%; }

@@ -1,0 +1,109 @@
+import Nav from "@/components/Nav"
+import InteractiveBook, { BookPageCount } from "@/components/InteractiveBook"
+import { m, ms } from "@/lib/media"
+
+const C = { white: "rgb(243, 243, 243)", black: "rgb(13, 13, 13)", lesser: "rgb(163, 163, 163)", mid: "rgb(89, 89, 89)" }
+export { C }
+
+/** Page shell: nav + background colour. */
+export function ProjectPage({ light = false, flush = false, children }: { light?: boolean; flush?: boolean; children: React.ReactNode }) {
+    return (
+        <>
+            <Nav />
+            <main className="page" style={{ paddingTop: flush ? 0 : 50, background: light ? C.white : C.black, color: light ? C.black : C.white, minHeight: "100vh" }}>
+                {children}
+            </main>
+        </>
+    )
+}
+
+/** Full-width hero image. */
+export function Hero({ src, ratio = 1692 / 1030, position = "center", alt = "" }: { src: string; ratio?: number; position?: string; alt?: string }) {
+    return (
+        <div className="hero" style={{ aspectRatio: String(ratio) }}>
+            <img src={m(src)} alt={alt} fetchPriority="high" style={{ objectPosition: position }} />
+        </div>
+    )
+}
+
+/** Title / description / facts row. `facts` is [labels, values]. */
+export function Info({ title, titleClass = "bigish-head", desc, descClass = "body-text", descWidth = 344, facts, extra }: {
+    title: React.ReactNode
+    titleClass?: string
+    desc: string
+    descClass?: string
+    descWidth?: number
+    facts: [string, string]
+    extra?: React.ReactNode
+}) {
+    return (
+        <section className="info">
+            <div className="info-title" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                <h1 className={titleClass + " lines"}>{title}</h1>
+                {extra}
+            </div>
+            <p className={"info-desc lines " + descClass} style={{ width: descWidth, maxWidth: "100%" }}>{desc}</p>
+            <div className="info-facts">
+                <p className="medium-head lines">{facts[0]}</p>
+                <p className="medium-head lines">{facts[1]}</p>
+            </div>
+        </section>
+    )
+}
+
+/** An interactive book with its caption and live page count underneath. */
+export function Book({ id, width, height, cover, pages, back, label, labelStyle, light = false, shadowBlur = 10, shadowSpread = 0, gap = 32 }: {
+    id: string
+    width: number
+    height: number
+    cover: string
+    pages: string[]
+    back: string
+    label: string
+    labelStyle?: React.CSSProperties
+    light?: boolean
+    shadowBlur?: number
+    shadowSpread?: number
+    gap?: number
+}) {
+    const ink = light ? C.black : "#ffffff"
+    return (
+        <div className="book-block" style={{ gap }}>
+            <InteractiveBook
+                style={{ width, height, maxWidth: "100%" }}
+                width={width}
+                height={height}
+                frontCover={m(cover)}
+                innerPages={ms(pages)}
+                backCover={m(back)}
+                borderRadius={0}
+                flipDuration={300}
+                glowColor={ink}
+                progressColor={ink}
+                bookId={id}
+                shadow={{ color: "#000", opacity: 0.4, blur: shadowBlur, offsetX: 5, offsetY: 5, spread: shadowSpread }}
+            />
+            <div className="caption-stack">
+                <p className="scroll-label" style={labelStyle}>{label}</p>
+                <BookPageCount bookId={id} color={light ? C.mid : C.lesser} numberColor={light ? C.black : "#d4d4d4"} />
+            </div>
+        </div>
+    )
+}
+
+/** Small centred label used under sections ("front cover", "moodboard"...). */
+export function Label({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
+    return <p className="scroll-label" style={{ textAlign: "center", ...style }}>{children}</p>
+}
+
+/** An image box with a fixed aspect ratio, image covers it. */
+export function Pic({ src, ratio, width = "100%", position, style, alt = "", contain = false }: {
+    src: string; ratio: number; width?: string | number; position?: string; style?: React.CSSProperties; alt?: string; contain?: boolean
+}) {
+    return (
+        <div style={{ width, aspectRatio: String(ratio), overflow: "hidden", flex: "none", maxWidth: "100%", ...style }}>
+            <img src={m(src)} alt={alt} loading="lazy" decoding="async"
+                style={{ width: "100%", height: "100%", objectFit: contain ? "contain" : "cover", objectPosition: position }} />
+        </div>
+    )
+}

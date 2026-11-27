@@ -18,7 +18,7 @@ npm run dev     # http://localhost:3000
 
 ## Fonts
 
-Neue Haas Unica Pro is licensed, so it is not in this repo yet. Add
+Neue Haas Unica Pro is licensed. Its files live at
 `public/fonts/NeueHaasUnicaPro-Regular.woff2` and `public/fonts/NeueHaasUnicaPro-Bold.woff2`
-and it is picked up automatically. Until then the site falls back to Helvetica Neue / Arial.
+(Regular 400 and Bold 700, the only weights the site uses).
 Array (Fontshare) and Intel One Mono (Google Fonts) load from their free CDNs.

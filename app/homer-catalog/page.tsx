@@ -1,5 +1,6 @@
 import { Book, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import LogomarkCycler from "@/components/LogomarkCycler"
+import CharmCursor from "@/components/CharmCursor"
 import s from "../project.module.css"
 
 export const metadata = { title: "Homer Catalog" }
@@ -7,6 +8,7 @@ export const metadata = { title: "Homer Catalog" }
 export default function HomerCatalog() {
     return (
         <ProjectPage flush>
+            <CharmCursor />
             <Hero src="WZOQ8WgVlH55GyDu8ayJAW4vok.jpg" ratio={1.57} alt="Homer product catalog" />
             <div style={{ paddingTop: 24 }}>
                 <Info

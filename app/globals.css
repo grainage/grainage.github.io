@@ -65,6 +65,17 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .download-link { color: var(--almost-white); transition: color .2s; }
 .download-link:hover { color: var(--rudra-blue); }
 
+/* ---------- Cursor (Homer page only) ---------- */
+#rk-charm { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .2s ease; will-change: transform; display: none; }
+#rk-charm.rk-on { opacity: 1; }
+#rk-charm .rk-swing { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#rk-charm svg { position: absolute; left: -13.87px; top: -3px; overflow: visible; }
+#rk-charm path { transition: fill .55s cubic-bezier(.4,0,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  #rk-charm { display: block; }
+  html.rk-cursor-active, html.rk-cursor-active * { cursor: none !important; }
+}
+
 /* ---------- Nav ---------- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;

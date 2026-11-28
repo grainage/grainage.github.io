@@ -71,6 +71,12 @@ export default function LogomarkCycler(props: Props) {
     }, [i, paused, interval, n, tick])
 
     const cur = list[Math.min(i, n - 1)] || DEFAULT_COLORS[0]
+
+    // share the current colour with the page (the a-ok keyring cursor listens for it)
+    React.useEffect(() => {
+        ;(window as any).__rkMarkColor = cur.color
+        window.dispatchEvent(new CustomEvent("rk-mark-color", { detail: cur.color }))
+    }, [cur.color])
     const low = (c: string) => outlineDark && luminance(c) < 0.12
     const font = '"' + fontFamily + '", "Inter", "Helvetica Neue", Arial, sans-serif'
     const ease = "cubic-bezier(.4,0,.2,1)"

@@ -102,7 +102,8 @@ function atTime(t: number): { f: number; closing: boolean } {
     return { f: 1 - t / T_FOLD, closing: false }
 }
 
-export default function PcFoldHero() {
+/** `controls`: show the scrub slider (hero). `fill`: fill the parent box instead of being the page hero (home card). */
+export default function PcFoldHero({ controls = true, fill = false }: { controls?: boolean; fill?: boolean }) {
     const boxRef = React.useRef<HTMLDivElement>(null)
     const canvasRef = React.useRef<HTMLCanvasElement>(null)
     const [value, setValue] = React.useState(0)
@@ -216,9 +217,9 @@ export default function PcFoldHero() {
     const onRelease = () => { ctl.current.resumeAt = performance.now() + 2500 }
 
     return (
-        <div ref={boxRef} className="hero pc-fold" style={{ aspectRatio: "1.57", background: BLUE }}>
+        <div ref={boxRef} className={fill ? undefined : "hero pc-fold"} style={fill ? { position: "absolute", inset: 0, background: BLUE } : { aspectRatio: "1.57", background: BLUE }}>
             <canvas ref={canvasRef} role="img" aria-label="The Print Commons logo, an unfolded zine, folding into a closed zine with the P on its cover and back" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
-            <div className="pc-fold-ctl">
+            {controls && <div className="pc-fold-ctl">
                 <span className="scroll-label">zine</span>
                 <input
                     type="range" min={0} max={1000} step={1} value={value}
@@ -227,7 +228,7 @@ export default function PcFoldHero() {
                     onPointerUp={onRelease} onKeyUp={onRelease} onTouchEnd={onRelease}
                 />
                 <span className="scroll-label">sheet</span>
-            </div>
+            </div>}
         </div>
     )
 }

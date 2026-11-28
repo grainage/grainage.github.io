@@ -52,7 +52,7 @@ export function Info({ title, titleClass = "bigish-head", desc, descClass = "bod
 }
 
 /** An interactive book with its caption and live page count underneath. */
-export function Book({ id, width, height, cover, pages, back, label, labelStyle, light = false, shadowBlur = 10, shadowSpread = 0, gap = 32 }: {
+export function Book({ id, width, height, cover, pages, back, label, labelStyle, light = false, shadowBlur = 10, shadowSpread = 0, gap = 32, peel = false }: {
     id: string
     width: number
     height: number
@@ -65,6 +65,8 @@ export function Book({ id, width, height, cover, pages, back, label, labelStyle,
     shadowBlur?: number
     shadowSpread?: number
     gap?: number
+    /** Peel the cover's corner as the book scrolls past, so visitors see it opens. */
+    peel?: boolean
 }) {
     const ink = light ? C.black : "#ffffff"
     return (
@@ -81,6 +83,7 @@ export function Book({ id, width, height, cover, pages, back, label, labelStyle,
                 glowColor={ink}
                 progressColor={ink}
                 bookId={id}
+                scrollPeel={peel}
                 shadow={{ color: "#000", opacity: 0.4, blur: shadowBlur, offsetX: 5, offsetY: 5, spread: shadowSpread }}
             />
             <div className="caption-stack">

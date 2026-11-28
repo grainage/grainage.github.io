@@ -63,7 +63,7 @@ export default function HomerCatalog() {
             <section className={s.row + " " + s.stackPhone} style={{ padding: "0 0 70px", alignItems: "flex-start", gap: 0 }}>
                 <div style={{ width: "58.52%", paddingTop: 44, display: "flex", justifyContent: "center" }} className={s.fullPhone}>
                     <Book
-                        id="homer-a4" width={410} height={580}
+                        id="homer-a4" width={410} height={580} peel
                         cover="u3eoIr7X2hWEYIZlgyP4Gwx1CQ.jpg"
                         pages={["xlyKXlX3rwPTz7Da0zAtVclA.jpg", "vcD01WG2yITJ8WZy0gZmwM5MQ.jpg", "Vp7ETVamGap7njLn1Z8yR1NxgdM.jpg", "mfHfaJC60HP3CQgErlADz0kvv6k.jpg", "se5ugssqMIo5J7VT9IuW79VuNU.jpg", "NAbJ4u370px0dPj7FmySpo2wrs.jpg", "doRnhwMFX87cGcJsgZOlhbQVrcw.jpg", "MXIjk52ddYbQe7a8SYROKeCjqjg.jpg", "se94iuO3lX4y5oUo9MJC1biegdI.jpg", "xqoMwFYeRrfAd6XLRPPzgDvaI.jpg", "JPPrJGvwNZ4KhPFODstWfgBEI.jpg", "XTJ1iEJK32hCDKiA42vHNPxjQ.jpg", "SuRPk5JuvAA8VjRnpe5YSDnXsA.jpg", "LeZS3OJw4B595Ffj4LFtxwWkT0Q.jpg", "AZeGtSCfAJ9jVRKZEY9JRVuapBQ.jpg", "O2DGLuAvc0OPqtUCq5T4hajWkx0.jpg", "mylFQ25lMkhX00a4VVAj0AoZbY.jpg", "mDVfvZlsIjNzurR1byiG2ljgjsA.jpg"]}
                         back="3dfJV3zgE6CutyUrEweEODTlvQ.jpg"
@@ -72,7 +72,7 @@ export default function HomerCatalog() {
                 </div>
                 <div style={{ width: "32.14%", paddingTop: 126, display: "flex", justifyContent: "center" }} className={s.fullPhone}>
                     <Book
-                        id="homer-a6" width={279} height={395}
+                        id="homer-a6" width={279} height={395} peel
                         cover="6dUC1Ud2MByFHfzP5Ko98GDQcAA.jpg"
                         pages={["cVXFqLMYlarzbs2pLstAqvLmfUI.jpg", "wr9l4m2THnZrxu0dsc1CL342Yg.jpg", "cbDqakDiSedeBoctl8Ycgefuk.jpg", "6sXYPiv6pUwIT3kR7IDMy2GWs.jpg", "YQPRClIU5fo61GApD7PROhrlM.jpg", "rjQhwTlg8e2PbeOd17KMx0ao0.jpg", "cFkYudojjNQWhs7FFx878YUD68E.jpg", "Ztp2sIYPogI8u5ISuL3sZBxjAE.jpg", "QeHETluhZoqNotLnm1gr01GMU4.jpg", "nfY0tU7ntPyUrPkyqKV6VWMCB2I.jpg"]}
                         back="PJxIuyVhbusHOXBNjaKcRtbIEDo.jpg"

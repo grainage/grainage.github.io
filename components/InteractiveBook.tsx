@@ -21,6 +21,10 @@ interface BookProps {
     showProgress?: boolean
     progressColor?: string
     progressGap?: number
+    /** Lift the cover's bottom right corner as the book scrolls through the viewport, until the book is first opened. */
+    scrollPeel?: boolean
+    /** Largest peel, as a share of the page width. */
+    peelSize?: number
     style?: React.CSSProperties
 }
 
@@ -68,6 +72,8 @@ export default function InteractiveBook(props: BookProps) {
         showProgress = true,
         progressColor = "#ffffff",
         progressGap = 14,
+        scrollPeel = false,
+        peelSize = 0.2,
     } = props
 
     const shadow = {
@@ -135,9 +141,11 @@ export default function InteractiveBook(props: BookProps) {
         timers.current.forEach(clearTimeout)
         timers.current = []
     }
+    const [opened, setOpened] = React.useState(false)
     const setCount = (n: number) => {
         countRef.current = n
         setFlippedCount(n)
+        if (n > 0) setOpened(true)
     }
     const markTurning = (index: number, dir: 1 | -1) => {
         setTurning((t) => ({ ...t, [index]: dir }))
@@ -209,6 +217,36 @@ export default function InteractiveBook(props: BookProps) {
         if (r.width > 0) goTo(Math.round(((event.clientX - r.left) / r.width) * totalLeaves))
     }
     const glowClass = bendName + "glow"
+    const peelClass = bendName + "peel"
+    // ---- Scroll peel: the cover's corner folds back to show the real next page, until the book is opened ----
+    const peeling = scrollPeel && !opened && totalLeaves > 1
+    React.useEffect(() => {
+        const el = rootRef.current
+        if (!peeling || !el) return
+        let raf = 0
+        const update = () => {
+            raf = 0
+            let t = 1
+            if (!reduceMotion) {
+                const r = el.getBoundingClientRect()
+                const vh = window.innerHeight || document.documentElement.clientHeight
+                const d = Math.abs(r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)
+                t = Math.max(0, Math.min(1, (1 - d) / 0.75))
+                t = t * t * (3 - 2 * t)
+            }
+            el.style.setProperty("--peel", (pw * peelSize * t).toFixed(1) + "px")
+        }
+        const queue = () => { if (!raf) raf = requestAnimationFrame(update) }
+        update()
+        window.addEventListener("scroll", queue, { passive: true })
+        window.addEventListener("resize", queue)
+        return () => {
+            cancelAnimationFrame(raf)
+            window.removeEventListener("scroll", queue)
+            window.removeEventListener("resize", queue)
+            el.style.removeProperty("--peel")
+        }
+    }, [peeling, reduceMotion, pw, peelSize])
     const rootClass = bendName + "root"
     const isClosed = flippedCount === 0
     const atEnd = totalLeaves > 0 && flippedCount >= totalLeaves
@@ -285,7 +323,8 @@ export default function InteractiveBook(props: BookProps) {
                 pointerEvents: "auto",
             }}
         >
-            <style>{(hoverGlow ? "." + glowClass + " { opacity: 0; transition: opacity " + (reduceMotion ? 0 : 240) + "ms ease; } @media (hover: hover) { ." + rootClass + ":hover ." + glowClass + " { opacity: 0.3; } } " : "")}</style>
+            <style>{(hoverGlow ? "." + glowClass + " { opacity: 0; transition: opacity " + (reduceMotion ? 0 : 240) + "ms ease; } @media (hover: hover) { ." + rootClass + ":hover ." + glowClass + " { opacity: 0.3; } } " : "") +
+                (peeling ? "." + peelClass + " { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel, 0px)), calc(100% - var(--peel, 0px)) 100%, 0 100%); }" : "")}</style>
             <div
                 style={{
                     width: pw,
@@ -340,6 +379,35 @@ export default function InteractiveBook(props: BookProps) {
                             style={{ ...hitBase, left: 0 }}
                         />
                     )}
+                    {peeling && (
+                        <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: hitZ - 1, pointerEvents: "none" }}>
+                            {/* shadow the lifted corner casts on the next page */}
+                            <div style={{
+                                position: "absolute", right: 0, bottom: 0, width: "var(--peel, 0px)", height: "var(--peel, 0px)",
+                                background: "linear-gradient(to bottom right, transparent 50%, rgba(0,0,0,0.38) 50%, rgba(0,0,0,0) 78%)",
+                                clipPath: "polygon(100% 0, 100% 100%, 0 100%)",
+                            }} />
+                            <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(-1px -1px 2px rgba(0,0,0,0.25))" }}>
+                                <div style={{
+                                    position: "absolute", inset: 0, overflow: "hidden",
+                                    clipPath: "polygon(calc(100% - var(--peel, 0px)) 100%, 100% calc(100% - var(--peel, 0px)), calc(100% - var(--peel, 0px)) calc(100% - var(--peel, 0px)))",
+                                }}>
+                                    {/* Folding the corner over a 45 degree line shows the back of the cover turned 90 degrees. */}
+                                    <div style={{
+                                        position: "absolute", left: 0, top: 0, width: pw, height: ph, background: "#fff",
+                                        transformOrigin: "0 0",
+                                        transform: "translate(calc(" + (pw + ph) + "px - var(--peel, 0px)), calc(" + ph + "px - var(--peel, 0px))) rotate(90deg)",
+                                    }}>
+                                        {leafPairs[0][1] && <img src={leafPairs[0][1]} alt="" draggable={false} decoding="async" style={imgStyle} />}
+                                    </div>
+                                    <div style={{
+                                        position: "absolute", right: 0, bottom: 0, width: "var(--peel, 0px)", height: "var(--peel, 0px)",
+                                        background: "linear-gradient(to top left, transparent 50%, rgba(0,0,0,0.2) 50%, rgba(255,255,255,0.18) 72%, rgba(0,0,0,0.06) 100%)",
+                                    }} />
+                                </div>
+                            </div>
+                        </div>
+                    )}
                     {leafPairs.map(([frontSrc, backSrc], index) => {
                         const isFlipped = index < flippedCount
                         const dir = turning[index]
@@ -359,7 +427,7 @@ export default function InteractiveBook(props: BookProps) {
                                     transition,
                                     willChange: dir || closing ? "transform" : undefined,
                                 }}>
-                                    <div style={{ ...faceStyle, transform: "translateZ(0.5px)", borderRadius: "0px " + borderRadius + "px " + borderRadius + "px 0px" }}>
+                                    <div className={peeling && index === 0 ? peelClass : undefined} style={{ ...faceStyle, transform: "translateZ(0.5px)", borderRadius: "0px " + borderRadius + "px " + borderRadius + "px 0px" }}>
                                         {frontSrc && (
                                             <img src={frontSrc} alt="" draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" style={imgStyle} />
                                         )}

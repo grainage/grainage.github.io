@@ -1,5 +1,6 @@
 import { C, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import { m } from "@/lib/media"
+import CharmCursor from "@/components/CharmCursor"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -9,6 +10,7 @@ const ink = { color: C.black }
 export default function PrintCommons() {
     return (
         <ProjectPage light flush>
+            <CharmCursor charm="zine" />
             <Hero src="OGK1IK9gsJygo4vrbjdUZmH1SF4.jpg" ratio={1.57} alt="Print Commons" />
             <Info
                 title={"Print Commons -\nPublishing House"}

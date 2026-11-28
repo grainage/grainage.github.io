@@ -1,8 +1,9 @@
 "use client"
 
-// The a-ok keyring cursor, used on the Homer catalog page only.
-// The mark hangs from a grey keyring, swings with horizontal movement, and takes the
-// current colour of the LogomarkCycler on the page (it listens for "rk-mark-color").
+// Keyring charm cursors. Each one hangs from a small keyring and swings with horizontal movement.
+// - "aok": the a-ok mark (Homer catalog page). It takes the current colour of the
+//   LogomarkCycler on the page (it listens for "rk-mark-color").
+// - "zine": the little folded Print Commons zine with the P on its cover (Print Commons page).
 // Only runs on devices with a real mouse; touch devices keep their normal behaviour.
 
 import * as React from "react"
@@ -10,7 +11,7 @@ import { LOGO_PATH } from "@/lib/logomark"
 
 const HOVER = 'a,button,[role="button"],[role="link"],[role="slider"],input,textarea,select,label,summary,[data-rk-hover]'
 
-export default function CharmCursor() {
+export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" }) {
     const elRef = React.useRef<HTMLDivElement>(null)
     const swingRef = React.useRef<HTMLDivElement>(null)
     const markRef = React.useRef<SVGPathElement>(null)
@@ -82,6 +83,21 @@ export default function CharmCursor() {
             window.removeEventListener("blur", onBlur)
         }
     }, [])
+
+    if (charm === "zine") {
+        // closed zine cut from the Print Commons fold animation, 26.5 x 42 px (2x image)
+        return (
+            <div id="rk-charm" ref={elRef} aria-hidden="true">
+                <div className="rk-swing" ref={swingRef}>
+                    <svg width="27" height="52" style={{ left: -13.5 }}>
+                        <circle cx="13.5" cy="3" r="3" fill="none" stroke="#8a8a8a" strokeWidth="1.4" />
+                        <line x1="13.5" y1="6" x2="13.5" y2="11" stroke="#8a8a8a" strokeWidth="1.4" />
+                        <image href="/media/pc-zine-charm@2x.png" x="0.25" y="10" width="26.5" height="42" style={{ filter: "drop-shadow(0 1px 1.5px rgba(0,0,0,.25))" }} />
+                    </svg>
+                </div>
+            </div>
+        )
+    }
 
     return (
         <div id="rk-charm" ref={elRef} aria-hidden="true">

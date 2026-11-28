@@ -222,14 +222,14 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
         <div ref={boxRef} className={fill ? undefined : "hero pc-fold"} style={fill ? { position: "absolute", inset: 0, background: BLUE } : { aspectRatio: "1.57", background: BLUE }}>
             <canvas ref={canvasRef} role="img" aria-label="The Print Commons logo, an unfolded zine, folding into a closed zine with the P on its cover and back" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
             {controls && <div className="pc-fold-ctl">
-                <span className="scroll-label">zine</span>
+                <img src="/media/pc-glyph-p.png" alt="" aria-hidden="true" className="pc-fold-glyph" />
                 <input
                     type="range" min={0} max={1000} step={1} value={value}
-                    aria-label="Fold the zine"
+                    aria-label="Fold the zine: P end is the closed zine, C end is the open sheet"
                     onInput={onInput} onChange={() => {}}
                     onPointerUp={onRelease} onKeyUp={onRelease} onTouchEnd={onRelease}
                 />
-                <span className="scroll-label">sheet</span>
+                <img src="/media/pc-glyph-c.png" alt="" aria-hidden="true" className="pc-fold-glyph" />
             </div>}
         </div>
     )

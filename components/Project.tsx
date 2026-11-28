@@ -52,7 +52,7 @@ export function Info({ title, titleClass = "bigish-head", desc, descClass = "bod
 }
 
 /** An interactive book with its caption and live page count underneath. */
-export function Book({ id, width, height, cover, pages, back, label, labelStyle, light = false, shadowBlur = 10, shadowSpread = 0, gap = 32, peel = false }: {
+export function Book({ id, width, height, cover, pages, back, label, labelStyle, light = false, shadowBlur = 10, shadowSpread = 0, gap = 32, peel = true }: {
     id: string
     width: number
     height: number

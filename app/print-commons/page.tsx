@@ -1,6 +1,7 @@
-import { C, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
+import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import { m } from "@/lib/media"
 import CharmCursor from "@/components/CharmCursor"
+import PcFoldHero from "@/components/PcFoldHero"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -11,7 +12,7 @@ export default function PrintCommons() {
     return (
         <ProjectPage light flush>
             <CharmCursor charm="zine" />
-            <Hero src="OGK1IK9gsJygo4vrbjdUZmH1SF4.jpg" ratio={1.57} alt="Print Commons" />
+            <PcFoldHero />
             <Info
                 title={"Print Commons -\nPublishing House"}
                 desc="A small-scale publishing house focused on independent zines and experimental printed work. The vision is to promote independent voices and creative expression, with a mission to publish and distribute unique, self-expressive content for artists, designers, writers, and people from the creative community."

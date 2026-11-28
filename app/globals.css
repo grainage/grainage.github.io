@@ -124,3 +124,25 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 /* Books need room for the open spread; on narrow screens the component scales itself down. */
 .book-block { display: flex; flex-direction: column; align-items: center; gap: 32px; }
 .book { max-width: 100%; }
+
+/* Print Commons hero: live fold with a vertical scrub slider on the right */
+.pc-fold-ctl {
+  position: absolute; right: clamp(16px, 3.2vw, 56px); top: 50%; transform: translateY(-50%);
+  height: 46%; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #000;
+}
+.pc-fold-ctl input[type="range"] {
+  writing-mode: vertical-lr; direction: rtl; -webkit-appearance: none; appearance: none;
+  flex: 1; width: 24px; margin: 0; background: transparent; cursor: ns-resize;
+}
+.pc-fold-ctl input[type="range"]::-webkit-slider-runnable-track { width: 2px; background: #000; border: 0; }
+.pc-fold-ctl input[type="range"]::-moz-range-track { width: 2px; background: #000; border: 0; }
+.pc-fold-ctl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #fff; border: 2px solid #000; border-radius: 0; margin-left: -8px;
+}
+.pc-fold-ctl input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: #fff; border: 2px solid #000; border-radius: 0; }
+.pc-fold-ctl input[type="range"]:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 809.98px) {
+  .pc-fold { aspect-ratio: 1.1 !important; }
+  .pc-fold-ctl { top: calc(50% + 24px); height: 52%; gap: 8px; }
+  .pc-fold-ctl .scroll-label { font-size: 12px; }
+}

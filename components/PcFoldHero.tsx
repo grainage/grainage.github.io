@@ -184,10 +184,12 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
         let raf = 0, visible = true, last = -1
         const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
         io.observe(box)
-        c.t0 = performance.now()
+        c.t0 = 0
         const tick = (now: number) => {
             raf = requestAnimationFrame(tick)
             if (reduce || !visible) return
+            // first frame on screen: skip almost all of the opening logo hold so it moves right away
+            if (!c.t0) c.t0 = now - (T_HOLD - 150)
             if (c.user) {
                 if (!c.resumeAt || now < c.resumeAt) return
                 // pick the loop back up from where the slider was left, folding onward

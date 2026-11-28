@@ -22,7 +22,8 @@ const LOGO_W = 0.1233 / L // one model unit as a fraction of the hero width (log
 const LINE = 0.0037 // stroke width as a fraction of the hero width
 
 // Timeline (ms): hold logo, fold, hold zine, unfold.
-const T_HOLD = 1500, T_FOLD = 2700, T_ZINE = 1100
+// Short holds so the loop never sits still for long.
+const T_HOLD = 300, T_FOLD = 2700, T_ZINE = 500
 const T_ALL = T_HOLD + T_FOLD + T_ZINE + T_FOLD
 
 type V3 = [number, number, number]
@@ -90,16 +91,39 @@ function pose(f: number, closing: boolean) {
     }
 }
 
+/** CSS-style cubic-bezier(x1, y1, x2, y2) timing function. */
+function bezier(x1: number, y1: number, x2: number, y2: number) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by
+    const sx = (t: number) => ((ax * t + bx) * t + cx) * t
+    const sy = (t: number) => ((ay * t + by) * t + cy) * t
+    return (x: number) => {
+        if (x <= 0) return 0
+        if (x >= 1) return 1
+        let lo = 0, hi = 1, t = x
+        for (let i = 0; i < 24; i++) { if (sx(t) < x) lo = t; else hi = t; t = (lo + hi) / 2 }
+        return sy(t)
+    }
+}
+// Standard ease-in-out over the whole fold (and unfold).
+const EASE = bezier(0.42, 0, 0.58, 1)
+/** Inverse of EASE: the time fraction at which the fold reaches f (EASE is monotonic). */
+function easeInv(f: number) {
+    let lo = 0, hi = 1
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (EASE(m) < f) lo = m; else hi = m }
+    return (lo + hi) / 2
+}
+
 /** Where the autoplay timeline is at time t (ms). */
 function atTime(t: number): { f: number; closing: boolean } {
     t = ((t % T_ALL) + T_ALL) % T_ALL
     if (t < T_HOLD) return { f: 0, closing: true }
     t -= T_HOLD
-    if (t < T_FOLD) return { f: t / T_FOLD, closing: true }
+    if (t < T_FOLD) return { f: EASE(t / T_FOLD), closing: true }
     t -= T_FOLD
     if (t < T_ZINE) return { f: 1, closing: true }
     t -= T_ZINE
-    return { f: 1 - t / T_FOLD, closing: false }
+    return { f: 1 - EASE(t / T_FOLD), closing: false }
 }
 
 /** `controls`: show the scrub slider (hero). `fill`: fill the parent box instead of being the page hero (home card). */
@@ -189,12 +213,12 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
             raf = requestAnimationFrame(tick)
             if (reduce || !visible) return
             // first frame on screen: skip almost all of the opening logo hold so it moves right away
-            if (!c.t0) c.t0 = now - (T_HOLD - 150)
+            if (!c.t0) c.t0 = now - Math.max(0, T_HOLD - 150)
             if (c.user) {
                 if (!c.resumeAt || now < c.resumeAt) return
                 // pick the loop back up from where the slider was left, folding onward
                 c.user = false
-                c.t0 = now - (T_HOLD + c.f * T_FOLD)
+                c.t0 = now - (T_HOLD + easeInv(c.f) * T_FOLD)
             }
             const s = atTime(now - c.t0)
             c.f = s.f; c.closing = s.closing

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Nav from "@/components/Nav"
 import Intro from "@/components/Intro"
+import PcFoldHero from "@/components/PcFoldHero"
 import { m } from "@/lib/media"
 import styles from "./home.module.css"
 
@@ -29,7 +30,8 @@ export default function Home() {
             <main className={styles.main}>
                 <div className={styles.grid}>
                     {cards.map((c, i) => {
-                        const img = c.image ? (
+                        // Print Commons plays its logo fold instead of the still image
+                        const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.image ? (
                             <img src={m(c.image)} alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" />
                         ) : null
                         return (

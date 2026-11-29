@@ -1,29 +1,13 @@
-.fig { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.fig figcaption { text-align: left; }
-.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
-.natural { width: 100%; height: auto; display: block; }
+.fig { margin: 0; flex-basis: 0; min-width: 0; }
+.media { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* A: justified rows, uncropped, every row the full width and one height. On phones it becomes 2 uncropped columns. */
-.rows { width: 100%; max-width: 1400px; display: flex; flex-direction: column; gap: 24px; }
-.row { display: flex; gap: 24px; }
-.row > .fig { flex-basis: 0; min-width: 0; }
+/* Justified rows: full width, every photo in a row the same height, nothing cropped.
+   On phones the rows give way to 2 uncropped columns. */
+.rows { width: 100%; max-width: 1400px; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 16px; }
 @media (max-width: 809.98px) {
   .rows { display: block; columns: 2; column-gap: 12px; }
   .row { display: contents; }
-  .row > .fig { break-inside: avoid; margin-bottom: 12px; aspect-ratio: auto !important; }
-  .row > .fig .cover { height: auto; }
-}
-
-/* B: editorial masonry, uncropped photos in 3 columns (2 on phones) */
-.masonry { width: 100%; max-width: 1400px; columns: 3; column-gap: 24px; }
-.masonry .fig { break-inside: avoid; margin-bottom: 24px; }
-@media (max-width: 809.98px) { .masonry { columns: 2; column-gap: 12px; } .masonry .fig { margin-bottom: 12px; } }
-
-/* C: pinned photos, loose collage with slight tilts; flattens into 2 straight columns on phones */
-.pinned { width: 100%; max-width: 1400px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 3%; row-gap: 48px; }
-.pin { width: var(--w); transform: translateY(var(--nudge)) rotate(var(--tilt)); }
-.pin img, .pin video { box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
-@media (max-width: 809.98px) {
-  .pinned { column-gap: 12px; row-gap: 12px; }
-  .pin { width: calc(50% - 6px); transform: none; }
+  .fig { break-inside: avoid; margin-bottom: 12px; aspect-ratio: auto !important; }
+  .fig .media { height: auto; }
 }

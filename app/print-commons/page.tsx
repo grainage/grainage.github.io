@@ -85,11 +85,24 @@ export default function PrintCommons() {
                         <Pic src="pc-final-logomark.webp" ratio={1} alt="Print Commons final logomark" contain />
                         <Label style={ink}>final logomark</Label>
                     </figure>
-                    {/* The figure is only as wide as the pink box, so the pair centres on the marks;
-                        the "1" height ruler hangs outside it to the right. */}
-                    <figure style={{ ...fig, width: 360, maxWidth: "73.6%" }}>
-                        <Pic src="pc-lockup-proportions.webp" ratio={725 / 534} width={`${725 / 534 * 100}%`} alt="Print Commons lockup proportions, 1:1" contain style={{ maxWidth: "none" }} />
-                        <Label style={ink}>lockup proportions</Label>
+                    {/* Construction: grey guides on the four equal panels (x) and the two rows,
+                        drawn over the mark and running a little past it. */}
+                    <figure style={{ ...fig, width: 360, maxWidth: "80%" }}>
+                        <div style={{ position: "relative", width: "100%", aspectRatio: "1" }}>
+                            <img src="/media/pc-final-logomark.webp" alt="Print Commons logomark construction grid" loading="lazy" style={{ width: "100%", height: "100%", display: "block" }} />
+                            <svg viewBox="0 0 720 720" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+                                <g stroke={C.lesser}>
+                                    {[6, 182.5, 359.5, 536.5, 713].map(x => <line key={x} x1={x} y1={-64} x2={x} y2={736} vectorEffect="non-scaling-stroke" strokeWidth={1} />)}
+                                    {[3, 46, 299, 551, 716].map(y => <line key={y} x1={-64} y1={y} x2={784} y2={y} vectorEffect="non-scaling-stroke" strokeWidth={1} />)}
+                                </g>
+                                <g fill={C.mid} fontFamily="var(--font-mono), ui-monospace, monospace" fontSize={22}>
+                                    {[94, 271, 448, 625].map(x => <text key={x} x={x} y={-28} textAnchor="middle">x</text>)}
+                                    <text x={740} y={180}>1.43x</text>
+                                    <text x={740} y={433}>1.43x</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <Label style={ink}>construction</Label>
                     </figure>
                 </div>
                 <figure style={{ ...fig, width: 333 }}>

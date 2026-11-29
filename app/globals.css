@@ -65,30 +65,14 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .download-link { color: var(--almost-white); transition: color .2s; }
 .download-link:hover { color: var(--rudra-blue); }
 
-/* ---------- Cursor (Homer and Print Commons pages only) ---------- */
+/* ---------- Cursor (Homer page only) ---------- */
 #rk-charm { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .2s ease; will-change: transform; display: none; }
 #rk-charm.rk-on { opacity: 1; }
 #rk-charm .rk-swing { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 #rk-charm svg { position: absolute; left: -13.87px; top: -3px; overflow: visible; }
 #rk-charm path { transition: fill .55s cubic-bezier(.4,0,.2,1); }
-/* a-ok pointer (Homer): the tip of the mark is the hotspot */
-#rk-charm.rk-aok svg { left: -2px; top: -1px; transform-origin: 2px 1px; transition: transform .2s cubic-bezier(.3,.7,.3,1); }
-#rk-charm.rk-aok.rk-h svg { transform: rotate(-12deg) scale(1.15); }
-#rk-charm.rk-aok.rk-d svg { transform: scale(.88); }
-/* Registration mark + ink dot (Print Commons): centre is the hotspot */
-#rk-ink { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483646; opacity: 0; transition: opacity .2s ease; will-change: transform; display: none; mix-blend-mode: multiply; --rk-ink: #ff638e; }
-#rk-ink.rk-on { opacity: 1; }
-#rk-ink .rk-dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--rk-ink); transition: transform .2s cubic-bezier(.3,.7,.3,1), background .25s; }
-#rk-ink.rk-h .rk-dot { transform: scale(2.6); }
-#rk-ink.rk-d .rk-dot { transform: scale(2.2); }
-#rk-charm.rk-reg svg { left: -14px; top: -14px; transition: transform .2s cubic-bezier(.3,.7,.3,1); filter: drop-shadow(0 0 .8px rgba(255,255,255,.9)); }
-#rk-charm.rk-reg .rk-ring { fill: none; stroke: #111; stroke-width: 1.5; }
-#rk-charm.rk-reg .rk-x { stroke: #111; stroke-width: 1.5; }
-#rk-charm.rk-reg .rk-ghost { stroke: #4069ff; opacity: 0; transition: opacity .12s, transform .12s; }
-#rk-charm.rk-reg.rk-h svg { transform: scale(1.3); }
-#rk-charm.rk-reg.rk-d .rk-ghost { opacity: .9; transform: translate(2px, 1.5px); }
 @media (hover: hover) and (pointer: fine) {
-  #rk-charm, #rk-ink { display: block; }
+  #rk-charm { display: block; }
   html.rk-cursor-active, html.rk-cursor-active * { cursor: none !important; }
 }
 

@@ -49,9 +49,9 @@ export default function PrintCommons() {
             </section>
 
             {/* Exploring logomark */}
-            <section className={s.col} style={{ gap: 36, padding: "33px var(--side) 8px" }}>
+            <section className={s.col} style={{ gap: 36, padding: "33px var(--side) 120px" }}>
                 <Label style={ink}>exploring logomark</Label>
-                <div className={s.row + " " + s.rowPhone} style={{ alignItems: "flex-start", gap: "3.4%", maxWidth: 1692 }}>
+                <div className={s.row + " " + s.rowPhone} style={{ alignItems: "flex-start", gap: "3.4%", width: "72%", maxWidth: 1220 }}>
                     <div style={{ width: "32.15%", display: "flex", flexDirection: "column", gap: 3 }}>
                         <Pic src="QzCWXgWdGtdPQh9XOWRcwUR2PY.svg" ratio={1.14} width="84%" contain />
                         <Pic src="42WyHC8ZhTjTg1NJyurOBQIiM0.svg" ratio={2.38} contain />
@@ -66,10 +66,10 @@ export default function PrintCommons() {
             </section>
 
             {/* Final wordmark */}
-            <section className={s.col} style={{ gap: 13, padding: "10px var(--side) 32px" }}>
-                <div className={s.row + " " + s.rowPhone} style={{ gap: 26 }}>
-                    <Pic src="VqnNe7MKtYpr606vfEvICP5Nhs.svg" ratio={2.13} width="42.97%" contain />
-                    <Pic src="MxZX0D8vuBf4PlNnIusGE6MMU.svg" ratio={2.13} width="42.97%" contain />
+            <section className={s.col} style={{ gap: 13, padding: "10px var(--side) 56px" }}>
+                <div className={s.row + " " + s.rowPhone} style={{ gap: "5%" }}>
+                    <Pic src="VqnNe7MKtYpr606vfEvICP5Nhs.svg" ratio={2.13} width="24%" contain />
+                    <Pic src="MxZX0D8vuBf4PlNnIusGE6MMU.svg" ratio={2.13} width="24%" contain />
                 </div>
                 <Label style={ink}>final wordmark</Label>
             </section>

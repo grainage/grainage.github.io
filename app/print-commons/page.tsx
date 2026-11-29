@@ -1,6 +1,7 @@
 import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
+import PcWordmark from "@/components/PcWordmark"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -64,12 +65,9 @@ export default function PrintCommons() {
                 </div>
             </section>
 
-            {/* Final wordmark */}
-            <section className={s.col} style={{ gap: 13, padding: "10px var(--side) 56px" }}>
-                <div className={s.row + " " + s.rowPhone} style={{ gap: "5%" }}>
-                    <Pic src="VqnNe7MKtYpr606vfEvICP5Nhs.svg" ratio={2.13} width="24%" contain />
-                    <Pic src="MxZX0D8vuBf4PlNnIusGE6MMU.svg" ratio={2.13} width="24%" contain />
-                </div>
+            {/* Final wordmark: one mark; blue blocks slide in from both screen edges */}
+            <section className={s.col} style={{ gap: 10, padding: "10px 0 56px", overflow: "hidden" }}>
+                <PcWordmark width="32%" />
                 <Label style={ink}>final wordmark</Label>
             </section>
 

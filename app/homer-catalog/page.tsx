@@ -5,6 +5,9 @@ import s from "../project.module.css"
 
 export const metadata = { title: "Homer Catalog" }
 
+const CAP = 16   // content to its caption
+const SEC = 136  // between sections
+
 export default function HomerCatalog() {
     return (
         <ProjectPage flush>
@@ -19,20 +22,21 @@ export default function HomerCatalog() {
                 />
             </div>
 
-            {/* Covers */}
-            <section className={s.row} style={{ gap: "3.6%", padding: "62px var(--side) 12px", alignItems: "flex-start" }}>
-                <div className={s.col} style={{ width: "35.17%", gap: 10, paddingBottom: 20 }}>
+            {/* Covers: smaller pair with room around it. Each caption sits CAP under its cover,
+                and the pair has a large gap before the next section (law of proximity). */}
+            <section className={s.row + " " + s.pairPhone} style={{ gap: "4%", padding: `${SEC}px var(--side) ${SEC}px`, alignItems: "flex-start" }}>
+                <figure className={s.col} style={{ width: "24%", gap: CAP, margin: 0 }}>
                     <Pic src="u3eoIr7X2hWEYIZlgyP4Gwx1CQ.jpg" ratio={0.71} alt="Front cover" />
                     <Label>front cover</Label>
-                </div>
-                <div className={s.col} style={{ width: "35.17%", gap: 10, paddingBottom: 20 }}>
+                </figure>
+                <figure className={s.col} style={{ width: "24%", gap: CAP, margin: 0 }}>
                     <Pic src="htfYKoX2nRgSql87mAWKUKYPv0.jpg" ratio={0.71} alt="Back cover" />
                     <Label>back cover</Label>
-                </div>
+                </figure>
             </section>
 
             {/* Existing catalog */}
-            <section className={s.col} style={{ gap: 12, padding: "0 var(--side) 44px" }}>
+            <section className={s.col} style={{ gap: CAP, padding: "0 var(--side) 44px" }}>
                 <div className={s.row} style={{ gap: "3.5%", alignItems: "flex-start", width: "100%" }}>
                     <Pic src="BcAUZ71yHTPBMeXLGIiR61H4My4.jpg" ratio={1.41} width="46.16%" />
                     <Pic src="cMlVQCm90UppduRJqnb1sh0F9q8.jpg" ratio={1.42} width="46.28%" />

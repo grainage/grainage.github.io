@@ -45,7 +45,9 @@ export default function PrintCommons() {
 
             {/* Moodboard */}
             <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
-                <div className={s.col} style={{ gap: 20 }}>
+                {/* Sized so the quote, the board and the caption fit in one screen:
+                    images are 0.726 x this width tall, plus ~150px for nav, gaps and caption. */}
+                <div className={s.col} style={{ gap: 20, width: "min(100%, calc((100svh - 150px) / 0.726))" }}>
                     <Pic src="K1Ayk53WFOJPzGk9TOOjRWz07s.png" ratio={7.73} width="52.6%" position="50% 16.9%" />
                     <Pic src="tdS1iXToh8TKMjBp8C1RLaWUE98.png" ratio={1.42} width="93.5%" />
                 </div>
@@ -77,15 +79,17 @@ export default function PrintCommons() {
 
             {/* Final logomark, lockup and secondary logomark: one group. The first two share one
                 size, a touch bigger than the secondary. */}
-            <section className={s.col} style={{ gap: GROUP, padding: `0 var(--side) ${SEC}px` }}>
+            <section className={s.col} style={{ gap: GROUP, padding: `0 var(--side) ${SEC}px`, overflowX: "clip" }}>
                 <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start", gap: `${GROUP}px 12%` }}>
                     <figure style={{ ...fig, width: 360 }}>
                         <Pic src="pc-final-logomark.webp" ratio={1} alt="Print Commons final logomark" contain />
                         <Label style={ink}>final logomark</Label>
                     </figure>
-                    <figure style={{ ...fig, width: 489 }}>
-                        <Pic src="pc-lockup-proportions.webp" ratio={725 / 534} alt="Print Commons lockup proportions, 1:1" contain />
-                        <Label style={{ ...ink, width: "73.6%" }}>lockup proportions</Label>
+                    {/* The figure is only as wide as the pink box, so the pair centres on the marks;
+                        the "1" height ruler hangs outside it to the right. */}
+                    <figure style={{ ...fig, width: 360, maxWidth: "73.6%" }}>
+                        <Pic src="pc-lockup-proportions.webp" ratio={725 / 534} width={`${725 / 534 * 100}%`} alt="Print Commons lockup proportions, 1:1" contain style={{ maxWidth: "none" }} />
+                        <Label style={ink}>lockup proportions</Label>
                     </figure>
                 </div>
                 <figure style={{ ...fig, width: 333 }}>
@@ -96,9 +100,11 @@ export default function PrintCommons() {
 
             {/* B&W variations: same sizes as the logomarks above */}
             <section className={s.col} style={{ background: "#0d0d0d", gap: CAP, padding: "96px var(--side)" }}>
-                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: `${GROUP}px 12%` }}>
+                {/* Optical alignment: the P/C mark centres on the folded grid of the main mark,
+                    not on its whole box (the wordmark under the grid would pull it down). */}
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start", gap: `${GROUP}px 12%` }}>
                     <Pic src="pc-bw-logomark.webp" ratio={1} width={362} alt="Print Commons logomark, white on black" contain />
-                    <Pic src="pc-bw-secondary.webp" ratio={576 / 479} width={338} alt="Print Commons secondary logomark, white on black" contain />
+                    <Pic src="pc-bw-secondary.webp" ratio={576 / 479} width={338} alt="Print Commons secondary logomark, white on black" contain style={{ marginTop: 10 }} />
                 </div>
                 <Label style={{ color: C.white }}>b&amp;w variations</Label>
             </section>

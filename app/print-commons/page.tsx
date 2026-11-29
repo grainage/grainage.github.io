@@ -1,5 +1,4 @@
 import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
-import { m } from "@/lib/media"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
 import s from "../project.module.css"
@@ -94,9 +93,13 @@ export default function PrintCommons() {
             </section>
 
             {/* B&W variations */}
-            <section style={{ position: "relative", width: "100%", aspectRatio: "2.82", overflow: "hidden" }}>
-                <img src={m("n4CF3ChyZwZBuSM1vewz9hn2BA.png")} alt="Black and white variations" loading="lazy" className="fill-img" />
-                <Label style={{ position: "absolute", top: 38, left: 0, right: 0, color: C.white }}>b&amp;w variations</Label>
+            {/* Same sizes as the logomarks above: 360px primary, 333px secondary */}
+            <section className={s.col} style={{ background: "#0d0d0d", gap: 56, padding: "38px var(--side) 96px" }}>
+                <Label style={{ color: C.white }}>b&amp;w variations</Label>
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "64px 12%" }}>
+                    <Pic src="pc-bw-logomark.webp" ratio={1} width={362} alt="Print Commons logomark, white on black" contain />
+                    <Pic src="pc-bw-secondary.webp" ratio={576 / 479} width={338} alt="Print Commons secondary logomark, white on black" contain />
+                </div>
             </section>
 
             {/* Brand colours */}

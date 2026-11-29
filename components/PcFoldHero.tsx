@@ -23,7 +23,7 @@ const LINE = 0.0037 // stroke width as a fraction of the hero width
 
 // Timeline (ms): hold logo, fold, hold zine, unfold.
 // Short holds so the loop never sits still for long.
-const T_HOLD = 300, T_FOLD = 2700, T_ZINE = 500
+const T_HOLD = 300, T_FOLD = 3300, T_ZINE = 500
 const T_ALL = T_HOLD + T_FOLD + T_ZINE + T_FOLD
 
 type V3 = [number, number, number]

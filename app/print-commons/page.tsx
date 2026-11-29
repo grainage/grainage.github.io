@@ -89,7 +89,6 @@ export default function PrintCommons() {
                         drawn over the mark and running a little past it. */}
                     <figure style={{ ...fig, width: 360, maxWidth: "80%" }}>
                         <div style={{ position: "relative", width: "100%", aspectRatio: "1" }}>
-                            <img src="/media/pc-final-logomark.webp" alt="Print Commons logomark construction grid" loading="lazy" style={{ width: "100%", height: "100%", display: "block" }} />
                             <svg viewBox="0 0 720 720" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
                                 <g stroke={C.lesser}>
                                     {[6, 182.5, 359.5, 536.5, 713].map(x => <line key={x} x1={x} y1={-64} x2={x} y2={736} vectorEffect="non-scaling-stroke" strokeWidth={1} />)}
@@ -101,6 +100,8 @@ export default function PrintCommons() {
                                     <text x={740} y={433}>1.43x</text>
                                 </g>
                             </svg>
+                            {/* Mark sits on top, so the guides show only in the gaps around it */}
+                            <img src="/media/pc-final-logomark.webp" alt="Print Commons logomark construction grid" loading="lazy" style={{ width: "100%", height: "100%", display: "block", position: "relative" }} />
                         </div>
                         <Label style={ink}>construction</Label>
                     </figure>

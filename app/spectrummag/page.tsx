@@ -1,5 +1,6 @@
 import { Book, Info, ProjectPage } from "@/components/Project"
 import MusicPlayer from "@/components/MusicPlayer"
+import SpectrumPhotos from "@/components/SpectrumPhotos"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
 
@@ -35,6 +36,10 @@ export default function Spectrum() {
                     back="elPhXzZNKqJMk6Pdp2lt7vxg1yM.jpg"
                     label="Spectrum Issue #2"
                 />
+            </section>
+            {/* The zine out in the world: making it, the two issues, the city, people reading it */}
+            <section className={s.col} style={{ padding: "130px var(--side) 80px" }}>
+                <SpectrumPhotos />
             </section>
         </ProjectPage>
     )

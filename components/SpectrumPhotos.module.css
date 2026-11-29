@@ -1,0 +1,13 @@
+.fig { margin: 0; flex-basis: 0; min-width: 0; }
+.media { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Justified rows: full width, every photo in a row the same height, nothing cropped.
+   On phones the rows give way to 2 uncropped columns. */
+.rows { width: 100%; max-width: 1400px; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 16px; }
+@media (max-width: 809.98px) {
+  .rows { display: block; columns: 2; column-gap: 12px; }
+  .row { display: contents; }
+  .fig { break-inside: avoid; margin-bottom: 12px; aspect-ratio: auto !important; }
+  .fig .media { height: auto; }
+}

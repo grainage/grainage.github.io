@@ -7,6 +7,10 @@ import s from "../project.module.css"
 export const metadata = { title: "Print Commons" }
 
 const ink = { color: C.black }
+const CAP = 16    // content to its caption
+const GROUP = 64  // between marks inside one group
+const SEC = 136   // between sections
+const fig = { margin: 0, display: "flex", flexDirection: "column", gap: CAP, maxWidth: "100%" } as const
 
 export default function PrintCommons() {
     return (
@@ -20,9 +24,12 @@ export default function PrintCommons() {
                 facts={["year\ntype", "2026\nvisual identity"]}
             />
 
+            {/* Every caption sits CAP under its content; sections are SEC apart, so each label
+                clearly belongs to what is above it (law of proximity). Marks inside one group are
+                GROUP apart: further than a caption, closer than the next section. */}
+
             {/* Project brief */}
-            {/* Labels sit right under their content, with much more space before the next section */}
-            <section className={s.col} style={{ gap: 24, padding: "72px var(--side) 120px" }}>
+            <section className={s.col} style={{ gap: CAP, padding: `72px var(--side) ${SEC}px` }}>
                 <div className={s.row + " " + s.rowPhone} style={{ gap: "5.1%", alignItems: "flex-start" }}>
                     <Pic src="RlXLWLqSeVJV0eIOFLZFfDEGKY.svg" ratio={1.86} width="27.96%" contain />
                     <Pic src="D2K2kq6lE0CXgtemLOJYbyABhdY.svg" ratio={4.04} width="60.88%" contain />
@@ -31,21 +38,22 @@ export default function PrintCommons() {
             </section>
 
             {/* Brand pillars */}
-            <section className={s.col} style={{ gap: 24, paddingBottom: 120 }}>
+            <section className={s.col} style={{ gap: CAP, paddingBottom: SEC }}>
                 <Pic src="pc-brand-pillars.webp" ratio={2048 / 720} alt="Brand pillars: artistic voice, autonomy, community, experimentation" contain style={{ maxWidth: 1692 }} />
                 <Label style={ink}>brand pillars</Label>
             </section>
 
             {/* Moodboard */}
-            <section className={s.col} style={{ gap: 20, padding: "27px var(--side) 50px" }}>
+            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
+                <div className={s.col} style={{ gap: 20 }}>
+                    <Pic src="K1Ayk53WFOJPzGk9TOOjRWz07s.png" ratio={7.73} width="52.6%" position="50% 16.9%" />
+                    <Pic src="tdS1iXToh8TKMjBp8C1RLaWUE98.png" ratio={1.42} width="93.5%" />
+                </div>
                 <Label style={ink}>moodboard</Label>
-                <Pic src="K1Ayk53WFOJPzGk9TOOjRWz07s.png" ratio={7.73} width="52.6%" position="50% 16.9%" />
-                <Pic src="tdS1iXToh8TKMjBp8C1RLaWUE98.png" ratio={1.42} width="93.5%" />
             </section>
 
             {/* Exploring logomark */}
-            <section className={s.col} style={{ gap: 36, padding: "33px var(--side) 120px" }}>
-                <Label style={ink}>exploring logomark</Label>
+            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
                 <div className={s.row + " " + s.rowPhone} style={{ alignItems: "flex-start", gap: "3.4%", width: "72%", maxWidth: 1220 }}>
                     <div style={{ width: "32.15%", display: "flex", flexDirection: "column", gap: 3 }}>
                         <Pic src="QzCWXgWdGtdPQh9XOWRcwUR2PY.svg" ratio={1.14} width="84%" contain />
@@ -58,48 +66,47 @@ export default function PrintCommons() {
                         <Pic src="iM3lF3rpEwNGOcR30bMi6EMLss.svg" ratio={1.32} contain />
                     </div>
                 </div>
+                <Label style={ink}>exploring logomark</Label>
             </section>
 
             {/* Final wordmark: one mark; blue blocks slide in from both screen edges */}
-            <section className={s.col} style={{ gap: 10, padding: "10px 0 56px", overflow: "hidden" }}>
+            <section className={s.col} style={{ gap: CAP, paddingBottom: SEC, overflow: "hidden" }}>
                 <PcWordmark width="32%" />
                 <Label style={ink}>final wordmark</Label>
             </section>
 
-            {/* Final logomark, lockup and secondary logomark. The first two share one size,
-                a touch bigger than the secondary; every label sits the same 24px under its mark. */}
-            <section className={s.col} style={{ gap: 96, padding: "56px var(--side) 72px" }}>
-                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start", gap: "64px 12%" }}>
-                    <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 360, maxWidth: "100%" }}>
+            {/* Final logomark, lockup and secondary logomark: one group. The first two share one
+                size, a touch bigger than the secondary. */}
+            <section className={s.col} style={{ gap: GROUP, padding: `0 var(--side) ${SEC}px` }}>
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start", gap: `${GROUP}px 12%` }}>
+                    <figure style={{ ...fig, width: 360 }}>
                         <Pic src="pc-final-logomark.webp" ratio={1} alt="Print Commons final logomark" contain />
                         <Label style={ink}>final logomark</Label>
                     </figure>
-                    <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 489, maxWidth: "100%" }}>
+                    <figure style={{ ...fig, width: 489 }}>
                         <Pic src="pc-lockup-proportions.webp" ratio={725 / 534} alt="Print Commons lockup proportions, 1:1" contain />
                         <Label style={{ ...ink, width: "73.6%" }}>lockup proportions</Label>
                     </figure>
                 </div>
-                <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 333, maxWidth: "100%" }}>
+                <figure style={{ ...fig, width: 333 }}>
                     <Pic src="pc-secondary-logomark.webp" ratio={654 / 542} alt="Print Commons secondary logomark" contain />
                     <Label style={ink}>secondary logomark</Label>
                 </figure>
             </section>
 
-            {/* B&W variations */}
-            {/* Same sizes as the logomarks above: 360px primary, 333px secondary */}
-            <section className={s.col} style={{ background: "#0d0d0d", gap: 56, padding: "38px var(--side) 96px" }}>
-                <Label style={{ color: C.white }}>b&amp;w variations</Label>
-                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "64px 12%" }}>
+            {/* B&W variations: same sizes as the logomarks above */}
+            <section className={s.col} style={{ background: "#0d0d0d", gap: CAP, padding: "96px var(--side)" }}>
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: `${GROUP}px 12%` }}>
                     <Pic src="pc-bw-logomark.webp" ratio={1} width={362} alt="Print Commons logomark, white on black" contain />
                     <Pic src="pc-bw-secondary.webp" ratio={576 / 479} width={338} alt="Print Commons secondary logomark, white on black" contain />
                 </div>
+                <Label style={{ color: C.white }}>b&amp;w variations</Label>
             </section>
 
-            {/* Brand colours */}
-            <section className={s.col}>
-                <div style={{ height: 50, display: "flex", alignItems: "center" }}><Label style={ink}>brand colors</Label></div>
-                {/* Cyan, magenta, yellow and the extended "people" green in one row */}
+            {/* Brand colours: cyan, magenta, yellow and the extended "people" green in one row */}
+            <section className={s.col} style={{ gap: CAP, padding: `96px 0 ${SEC}px` }}>
                 <Pic src="pc-brand-colors.webp" ratio={2048 / 948} alt="Brand colours: cyan, magenta, yellow, and people green over black" contain style={{ maxWidth: 1692 }} />
+                <Label style={ink}>brand colors</Label>
             </section>
         </ProjectPage>
     )

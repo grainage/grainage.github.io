@@ -21,7 +21,11 @@ export default function Spectrum() {
                 desc={"A collaboration amongst 4 teenagers, figuring out their lives, wanting to breathe their thoughts out into the aether. We came up with subject matter we wanted to write about, and wrote our own pieces.\n\nAn extremely raw, young and unpolished body of work, with none of us having any particular design sense. Just the excruciating need to write, and be heard."}
                 facts={["year\ntype\ncollaborators", "2023\nwriting, publication\nRudra Karpe\nParth Joshi\nAbhik Gupta\nAryan Verulkar"]}
             />
-            <section className={s.col} style={{ gap: 130, padding: "100px var(--side) 48px" }}>
+            {/* The zine out in the world: making it, the two issues, the city, people reading it */}
+            <section className={s.col} style={{ padding: "100px var(--side) 0" }}>
+                <SpectrumPhotos />
+            </section>
+            <section className={s.col} style={{ gap: 130, padding: "130px var(--side) 48px" }}>
                 <Book
                     id="spectrum-1" width={592} height={837} shadowBlur={25} shadowSpread={4} gap={40}
                     cover="vZTpAHOYHL5orgI08ENTLH5kiY.jpg"
@@ -36,10 +40,6 @@ export default function Spectrum() {
                     back="elPhXzZNKqJMk6Pdp2lt7vxg1yM.jpg"
                     label="Spectrum Issue #2"
                 />
-            </section>
-            {/* The zine out in the world: making it, the two issues, the city, people reading it */}
-            <section className={s.col} style={{ padding: "130px var(--side) 80px" }}>
-                <SpectrumPhotos />
             </section>
         </ProjectPage>
     )

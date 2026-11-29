@@ -36,7 +36,7 @@ export default function Jump() {
                 <Pic src="hRNEOZ8H28gk2VgxQiO6cCVUQWc.png" ratio={2.67} width={386} contain alt="JUMP the turnstile logo" />
                 {/* Collab mark between the two logos */}
                 <svg viewBox="0 0 24 24" width={24} height={24} aria-label="x" role="img" style={{ flex: "none", width: 24 }}>
-                    <path d="M3 3 21 21M21 3 3 21" stroke="#FFDD54" strokeWidth={3} />
+                    <path d="M3 3 21 21M21 3 3 21" stroke="#FFDD54" strokeWidth={4.5} />
                 </svg>
                 <Pic src="diniexOK7ruPboVoxKbuqMfpBBs.png" ratio={4.79} width={522} contain alt="JUMP the turnstile grain logo" />
             </section>

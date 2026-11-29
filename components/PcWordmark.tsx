@@ -14,8 +14,8 @@ const blocks = [
     { x: 22.05, y: 117.49, w: 456.8, h: 94.39, from: "100vw" },
 ]
 
-// ms from the start of each phase to the next: in (1.2s move + ~2s hold), out (1.2s move + ~0.6s pause)
-const HOLD_IN = 3200, HOLD_OUT = 1800
+// ms from the start of each phase to the next: in (1.2s move + ~1.2s hold), out (1.2s move + ~0.6s pause)
+const HOLD_IN = 2400, HOLD_OUT = 1800
 
 export default function PcWordmark({ width = "32%" }: { width?: string }) {
     const ref = useRef<HTMLDivElement>(null)

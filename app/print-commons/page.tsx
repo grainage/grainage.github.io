@@ -74,19 +74,23 @@ export default function PrintCommons() {
                 <Label style={ink}>final wordmark</Label>
             </section>
 
-            {/* Final logomark + lockup, with labels sitting on the image */}
-            <section className={s.col} style={{ paddingBottom: 20 }}>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "2.6" }}>
-                    <img src={m("713627lbdaHfxUuoQfE0T5xNqZ0.png")} alt="Final logomark and lockup proportions" loading="lazy" className="fill-img" />
-                    <div style={{ position: "absolute", left: 0, right: 0, top: "88.3%", display: "flex" }}>
-                        <div style={{ width: "53.9%", display: "flex", justifyContent: "center" }}><Label style={ink}>final logomark</Label></div>
-                        <div style={{ width: "29.6%", display: "flex", justifyContent: "center" }}><Label style={ink}>lockup proportions</Label></div>
-                    </div>
+            {/* Final logomark, lockup and secondary logomark. The first two share one size,
+                a touch bigger than the secondary; every label sits the same 24px under its mark. */}
+            <section className={s.col} style={{ gap: 96, padding: "56px var(--side) 72px" }}>
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start", gap: "64px 12%" }}>
+                    <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 360, maxWidth: "100%" }}>
+                        <Pic src="pc-final-logomark.webp" ratio={1} alt="Print Commons final logomark" contain />
+                        <Label style={ink}>final logomark</Label>
+                    </figure>
+                    <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 489, maxWidth: "100%" }}>
+                        <Pic src="pc-lockup-proportions.webp" ratio={725 / 534} alt="Print Commons lockup proportions, 1:1" contain />
+                        <Label style={{ ...ink, width: "73.6%" }}>lockup proportions</Label>
+                    </figure>
                 </div>
-                <div style={{ width: 524, maxWidth: "100%", height: 413, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Pic src="bXUSbmYicY89Eie9qhf6VpuwMU.png" ratio={525 / 383} width={525} contain />
-                </div>
-                <Label style={ink}>secondary logomark</Label>
+                <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 24, width: 333, maxWidth: "100%" }}>
+                    <Pic src="pc-secondary-logomark.webp" ratio={654 / 542} alt="Print Commons secondary logomark" contain />
+                    <Label style={ink}>secondary logomark</Label>
+                </figure>
             </section>
 
             {/* B&W variations */}
@@ -98,13 +102,8 @@ export default function PrintCommons() {
             {/* Brand colours */}
             <section className={s.col}>
                 <div style={{ height: 50, display: "flex", alignItems: "center" }}><Label style={ink}>brand colors</Label></div>
-                <Pic src="kMV73QJppYgMxz6O2Pz83Eia3Y.png" ratio={1.89} style={{ maxWidth: 1692 }} />
-            </section>
-
-            {/* Extended palette */}
-            <section className={s.col}>
-                <div style={{ height: 50, display: "flex", alignItems: "center" }}><Label style={ink}>extended palette</Label></div>
-                <Pic src="5bwtntyDhR24xEJqgEDAvV98.png" ratio={1.7} style={{ maxWidth: 1692 }} />
+                {/* Cyan, magenta, yellow and the extended "people" green in one row */}
+                <Pic src="pc-brand-colors.webp" ratio={2048 / 948} alt="Brand colours: cyan, magenta, yellow, and people green over black" contain style={{ maxWidth: 1692 }} />
             </section>
         </ProjectPage>
     )

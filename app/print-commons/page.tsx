@@ -66,7 +66,7 @@ export default function PrintCommons() {
             </section>
 
             {/* Final wordmark: one mark; blue blocks slide in from both screen edges */}
-            <section className={s.col} style={{ gap: 24, padding: "10px 0 56px", overflow: "hidden" }}>
+            <section className={s.col} style={{ gap: 10, padding: "10px 0 56px", overflow: "hidden" }}>
                 <PcWordmark width="32%" />
                 <Label style={ink}>final wordmark</Label>
             </section>

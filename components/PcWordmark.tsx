@@ -14,6 +14,9 @@ const blocks = [
     { x: 22.05, y: 117.49, w: 456.8, h: 94.39, from: "100vw" },
 ]
 
+// ms from the start of each phase to the next: in (1.3s move + hold), out (1.4s move + hold)
+const HOLD_IN = 3200, HOLD_OUT = 2000
+
 export default function PcWordmark({ width = "32%" }: { width?: string }) {
     const ref = useRef<HTMLDivElement>(null)
     const [on, setOn] = useState(false)
@@ -21,9 +24,20 @@ export default function PcWordmark({ width = "32%" }: { width?: string }) {
         const el = ref.current
         if (!el) return
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setOn(true); return }
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.6 })
+        // Loop while on screen: slide in, hold, slide back out, hold, repeat.
+        let timer: ReturnType<typeof setTimeout> | undefined
+        let state = false
+        const step = () => {
+            state = !state
+            setOn(state)
+            timer = setTimeout(step, state ? HOLD_IN : HOLD_OUT)
+        }
+        const io = new IntersectionObserver(([e]) => {
+            clearTimeout(timer)
+            if (e.isIntersecting) timer = setTimeout(step, state ? HOLD_IN : 150)
+        }, { threshold: 0.6 })
         io.observe(el)
-        return () => io.disconnect()
+        return () => { io.disconnect(); clearTimeout(timer) }
     }, [])
     const ease = "cubic-bezier(.2,.75,.15,1)"
     return (
@@ -34,11 +48,11 @@ export default function PcWordmark({ width = "32%" }: { width?: string }) {
                     position: "absolute", background: BLUE,
                     left: `${b.x / W * 100}%`, top: `${b.y / H * 100}%`, width: `${b.w / W * 100}%`, height: `${b.h / H * 100}%`,
                     transform: on ? "none" : `translateX(${b.from})`,
-                    transition: `transform 1.1s ${ease} ${i * 0.12}s`,
+                    transition: `transform 1.1s ${ease} ${(on ? 0 : 0.3) + i * 0.12}s`,
                 }} />
             ))}
             <svg viewBox={`0 0 ${W} ${H}`} aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-                <path d={TEXT} style={{ fill: on ? "#fff" : "#000", transition: "fill .35s linear .95s" }} />
+                <path d={TEXT} style={{ fill: on ? "#fff" : "#000", transition: `fill .35s linear ${on ? 0.95 : 0}s` }} />
             </svg>
         </div>
     )

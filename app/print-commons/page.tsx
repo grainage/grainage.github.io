@@ -15,7 +15,7 @@ export default function PrintCommons() {
             <PcFoldHero />
             <Info
                 title={"Print Commons -\nPublishing House"}
-                desc="A small-scale publishing house focused on independent zines and experimental printed work. The vision is to promote independent voices and creative expression, with a mission to publish and distribute unique, self-expressive content for artists, designers, writers, and people from the creative community."
+                desc="A small publishing house for independent zines and experimental print, made by and for artists, designers and writers. I designed its identity: a folding-zine logomark, wordmark and print-inspired palette."
                 descClass="medium-head"
                 facts={["year\ntype", "2026\nvisual identity"]}
             />

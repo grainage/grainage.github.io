@@ -2,6 +2,7 @@ import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
+import { TypeC } from "@/components/PcTypography"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -16,6 +17,8 @@ export default function PrintCommons() {
     return (
         <ProjectPage light flush>
             <CharmCursor charm="zine" />
+            {/* Adobe Fonts web project: Slight Chance + Acumin Variable (typography section) */}
+            <link rel="stylesheet" href="https://use.typekit.net/mmm4snp.css" precedence="default" />
             <PcFoldHero />
             <Info
                 title={"Print Commons -\nPublishing House"}
@@ -127,6 +130,12 @@ export default function PrintCommons() {
             <section className={s.col} style={{ gap: CAP, padding: `96px 0 ${SEC}px` }}>
                 <Pic src="pc-brand-colors.webp" ratio={2048 / 948} alt="Brand colours: cyan, magenta, yellow, and people green over black" contain style={{ maxWidth: 1692 }} />
                 <Label style={ink}>brand colors</Label>
+            </section>
+
+            {/* Typography: specimen pair in the brief style, plus a tilted stack of Acumin voices */}
+            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
+                <TypeC pairClass={s.pair} />
+                <Label style={ink}>typography</Label>
             </section>
         </ProjectPage>
     )

@@ -11,3 +11,7 @@
   .pairPhone { gap: 6% !important; padding-top: 72px !important; padding-bottom: 72px !important; }
   .pairPhone > * { width: 44% !important; }
 }
+
+/* Two equal columns as wide as the wider one, so the gap (and a centred caption) sits on the page centre */
+.pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; }
+@media (max-width: 809.98px) { .pair { grid-auto-flow: row; width: 100%; row-gap: 48px; } }

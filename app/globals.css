@@ -145,9 +145,11 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 /* Brand colour swatches: mirror the fold slider on the left edge */
 .pc-swatches {
   position: absolute; left: clamp(16px, 3.2vw, 56px); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 14px;
 }
-.pc-swatch { width: 14px; height: 14px; padding: 0; border: 1px solid #000; border-radius: 0; cursor: pointer; }
+.pc-swatch { position: relative; width: 18px; height: 18px; padding: 0; border: 1px solid #000; border-radius: 0; cursor: pointer; }
+/* Bigger hitbox: 7px past each edge, which meets the next swatch's box halfway across the gap */
+.pc-swatch::before { content: ""; position: absolute; inset: -8px; }
 .pc-swatch.on { outline: 2px solid #000; outline-offset: 2px; }
 .pc-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 809.98px) {

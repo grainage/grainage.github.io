@@ -2,7 +2,7 @@ import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
-import { TypeA, TypeB, TypeC } from "@/components/PcTypography"
+import { TypeC } from "@/components/PcTypography"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -132,20 +132,10 @@ export default function PrintCommons() {
                 <Label style={ink}>brand colors</Label>
             </section>
 
-            {/* PREVIEW ONLY: typography option A */}
-            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
-                <TypeA pairClass={s.pair} />
-                <Label style={ink}>typography · option a</Label>
-            </section>
-            {/* PREVIEW ONLY: typography option B */}
-            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
-                <TypeB pairClass={s.pair} />
-                <Label style={ink}>typography · option b</Label>
-            </section>
-            {/* PREVIEW ONLY: typography option C */}
+            {/* Typography: specimen pair in the brief style, plus a tilted stack of Acumin voices */}
             <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
                 <TypeC pairClass={s.pair} />
-                <Label style={ink}>typography · option c</Label>
+                <Label style={ink}>typography</Label>
             </section>
         </ProjectPage>
     )

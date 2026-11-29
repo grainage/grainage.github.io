@@ -16,7 +16,7 @@ const fig = { margin: 0, display: "flex", flexDirection: "column", gap: CAP, max
 export default function PrintCommons() {
     return (
         <ProjectPage light flush>
-            <CharmCursor charm="zine" />
+            <CharmCursor charm="reg" />
             {/* Adobe Fonts web project: Slight Chance + Acumin Variable (typography section) */}
             <link rel="stylesheet" href="https://use.typekit.net/mmm4snp.css" precedence="default" />
             <PcFoldHero />

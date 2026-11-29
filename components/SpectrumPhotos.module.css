@@ -3,21 +3,27 @@
 .cover { width: 100%; height: 100%; object-fit: cover; display: block; }
 .natural { width: 100%; height: auto; display: block; }
 
-/* A: even grid, every photo cropped to a square, 3 across (2 on phones) */
-.grid { width: 100%; max-width: 1400px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; row-gap: 40px; }
-.square { aspect-ratio: 1; overflow: hidden; background: #1a1a1a; }
-@media (max-width: 809.98px) { .grid { grid-template-columns: repeat(2, 1fr); column-gap: 12px; row-gap: 28px; } }
+/* A: justified rows, uncropped, every row the full width and one height. On phones it becomes 2 uncropped columns. */
+.rows { width: 100%; max-width: 1400px; display: flex; flex-direction: column; gap: 24px; }
+.row { display: flex; gap: 24px; }
+.row > .fig { flex-basis: 0; min-width: 0; }
+@media (max-width: 809.98px) {
+  .rows { display: block; columns: 2; column-gap: 12px; }
+  .row { display: contents; }
+  .row > .fig { break-inside: avoid; margin-bottom: 12px; aspect-ratio: auto !important; }
+  .row > .fig .cover { height: auto; }
+}
 
 /* B: editorial masonry, uncropped photos in 3 columns (2 on phones) */
 .masonry { width: 100%; max-width: 1400px; columns: 3; column-gap: 24px; }
-.masonry .fig { break-inside: avoid; margin-bottom: 40px; }
-@media (max-width: 809.98px) { .masonry { columns: 2; column-gap: 12px; } .masonry .fig { margin-bottom: 28px; } }
+.masonry .fig { break-inside: avoid; margin-bottom: 24px; }
+@media (max-width: 809.98px) { .masonry { columns: 2; column-gap: 12px; } .masonry .fig { margin-bottom: 12px; } }
 
 /* C: pinned photos, loose collage with slight tilts; flattens into 2 straight columns on phones */
-.pinned { width: 100%; max-width: 1400px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 3%; row-gap: 56px; }
+.pinned { width: 100%; max-width: 1400px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 3%; row-gap: 48px; }
 .pin { width: var(--w); transform: translateY(var(--nudge)) rotate(var(--tilt)); }
 .pin img, .pin video { box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
 @media (max-width: 809.98px) {
-  .pinned { column-gap: 12px; row-gap: 28px; }
+  .pinned { column-gap: 12px; row-gap: 12px; }
   .pin { width: calc(50% - 6px); transform: none; }
 }

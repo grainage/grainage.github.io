@@ -57,7 +57,7 @@ function panels(alpha: number, theta: number, bl: number, br: number, gamma: num
     return out
 }
 
-function project([x, y, z]: V3, yaw: number, pitch: number): V3 {
+export function project([x, y, z]: V3, yaw: number, pitch: number): V3 {
     const x1 = x * Math.cos(yaw) - z * Math.sin(yaw)
     const z1 = x * Math.sin(yaw) + z * Math.cos(yaw)
     return [x1, y * Math.cos(pitch) - z1 * Math.sin(pitch), z1 * Math.cos(pitch) + y * Math.sin(pitch)]
@@ -65,13 +65,13 @@ function project([x, y, z]: V3, yaw: number, pitch: number): V3 {
 
 // Per-corner x correction so the rest pose lands exactly on the drawn logo.
 const HERO = panels(0, TH0, 0, 0, 0)
-const CORR = HERO.map(q => q.pts.map((p, m) => LOGO_X[q.xi[m]] - project(p, 0, PHI0)[0]))
-const area = (s: number[][]) => (s[1][0] - s[0][0]) * (s[3][1] - s[0][1]) - (s[1][1] - s[0][1]) * (s[3][0] - s[0][0])
+export const CORR = HERO.map(q => q.pts.map((p, m) => LOGO_X[q.xi[m]] - project(p, 0, PHI0)[0]))
+export const area = (s: number[][]) => (s[1][0] - s[0][0]) * (s[3][1] - s[0][1]) - (s[1][1] - s[0][1]) * (s[3][0] - s[0][0])
 const heroScreen = (k: number) => HERO[k].pts.map((p, m) => { const q = project(p, 0, PHI0); return [q[0] + CORR[k][m], q[1]] })
-const GLYPH_SIGN: Record<number, number> = { 0: Math.sign(area(heroScreen(0))), 7: Math.sign(area(heroScreen(7))) }
+export const GLYPH_SIGN: Record<number, number> = { 0: Math.sign(area(heroScreen(0))), 7: Math.sign(area(heroScreen(7))) }
 
 /** f: 0 = logo, 1 = closed zine. `closing` staggers the two outer pages the other way when unfolding. */
-function pose(f: number, closing: boolean) {
+export function pose(f: number, closing: boolean) {
     const a = ease(seg(f, 0, 0.4))
     const b = ease(seg(f, 0.25, 0.68))
     const [lead, lag] = closing ? [0.55, 0.65] : [0.62, 0.55]
@@ -106,7 +106,7 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
     }
 }
 // Standard ease-in-out over the whole fold (and unfold).
-const EASE = bezier(0.42, 0, 0.58, 1)
+export const EASE = bezier(0.42, 0, 0.58, 1)
 /** Inverse of EASE: the time fraction at which the fold reaches f (EASE is monotonic). */
 function easeInv(f: number) {
     let lo = 0, hi = 1

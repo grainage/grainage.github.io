@@ -1,5 +1,6 @@
 import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
+import PcColourFold from "@/components/PcColourFold"
 import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
 import s from "../project.module.css"
@@ -125,7 +126,7 @@ export default function PrintCommons() {
 
             {/* Brand colours: cyan, magenta, yellow and the extended "people" green in one row */}
             <section className={s.col} style={{ gap: CAP, padding: `96px 0 ${SEC}px` }}>
-                <Pic src="pc-brand-colors.webp" ratio={2048 / 948} alt="Brand colours: cyan, magenta, yellow, and people green over black" contain style={{ maxWidth: 1692 }} />
+                <PcColourFold maxWidth={1692} />
                 <Label style={ink}>brand colors</Label>
             </section>
         </ProjectPage>

@@ -4,13 +4,17 @@
 // - "aok": the a-ok mark as a plain pointer, tip is the point (Homer catalog page). It takes the
 //   current colour of the LogomarkCycler on the page (it listens for "rk-mark-color").
 // - "zine": the little folded Print Commons zine with the P on its cover (unused for now).
-// - "reg": a printer's registration mark (Print Commons page). No keyring and no swing: the
-//   centre of the target is the point. Fills Print Commons blue over anything clickable, and
-//   on click a pink plate slips off register for a moment.
+// - "reg": a printer's registration mark over a dot of brand ink (Print Commons page). No keyring
+//   and no swing: the centre of the target is the point. The ink overprints (multiply) so text
+//   shows through it; over anything clickable it spreads into a blot, and each click steps it to
+//   the next brand colour while a plate slips off register for a moment.
 // Only runs on devices with a real mouse; touch devices keep their normal behaviour.
 
 import * as React from "react"
 import { LOGO_PATH } from "@/lib/logomark"
+
+// Print Commons brand inks, in the order a click steps through them. Pink first: blue would vanish on the blue hero.
+const INKS = ["#ff638e", "#4069ff", "#57e27c", "#fff764"]
 
 const HOVER = 'a,button,[role="button"],[role="link"],[role="slider"],input,textarea,select,label,summary,[data-rk-hover]'
 
@@ -18,6 +22,7 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
     const elRef = React.useRef<HTMLDivElement>(null)
     const swingRef = React.useRef<HTMLDivElement>(null)
     const markRef = React.useRef<SVGPathElement>(null)
+    const inkRef = React.useRef<HTMLDivElement>(null)
 
     React.useEffect(() => {
         const set = (c?: string) => { if (c && markRef.current) markRef.current.setAttribute("fill", c) }
@@ -34,6 +39,8 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
         if (!el || !swing) return
         document.documentElement.classList.add("rk-cursor-active")
         const still = charm !== "zine"
+        const ink = inkRef.current
+        let inkIdx = 0
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         let mx = 0, my = 0, px: number | null = null, ang = 0, av = 0, kick = 0
         let hover = false, down = false, running = false, raf = 0
@@ -48,6 +55,11 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
             ang += av
             if (reduce || still) { ang = 0; av = 0 }
             el.style.transform = "translate3d(" + mx + "px," + my + "px,0)"
+            if (ink) {
+                ink.style.transform = el.style.transform
+                ink.classList.toggle("rk-h", hover)
+                ink.classList.toggle("rk-d", down)
+            }
             if (still) {
                 el.classList.toggle("rk-h", hover)
                 el.classList.toggle("rk-d", down)
@@ -63,6 +75,7 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
             if (e.pointerType && e.pointerType !== "mouse") return
             mx = e.clientX; my = e.clientY
             el.classList.add("rk-on")
+            ink?.classList.add("rk-on")
             const t = e.target as Element | null
             hover = !!(t && t.closest && t.closest(HOVER))
             wake()
@@ -71,11 +84,16 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
             if (e.pointerType && e.pointerType !== "mouse") return
             down = true
             if (!still) kick = (Math.random() < 0.5 ? -1 : 1) * 0.35
+            if (ink) {
+                inkIdx = (inkIdx + 1) % INKS.length
+                ink.style.setProperty("--rk-ink", INKS[inkIdx])
+            }
             wake()
         }
         const onUp = () => { down = false; wake() }
-        const onOut = (e: MouseEvent) => { if (!e.relatedTarget) el.classList.remove("rk-on") }
-        const onBlur = () => el.classList.remove("rk-on")
+        const off = () => { el.classList.remove("rk-on"); ink?.classList.remove("rk-on") }
+        const onOut = (e: MouseEvent) => { if (!e.relatedTarget) off() }
+        const onBlur = off
 
         window.addEventListener("pointermove", onMove, { passive: true })
         window.addEventListener("pointerdown", onDown, { passive: true })
@@ -95,18 +113,22 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
 
     if (charm === "reg") {
         return (
+            <>
+            {/* ink sits in its own layer so it can multiply with the page underneath */}
+            <div id="rk-ink" ref={inkRef} aria-hidden="true"><div className="rk-dot" /></div>
             <div id="rk-charm" className="rk-reg" ref={elRef} aria-hidden="true">
                 <div className="rk-swing" ref={swingRef}>
                     <svg width="28" height="28" viewBox="-14 -14 28 28">
                         <g className="rk-ghost">
-                            <circle r="6.5" fill="none" stroke="#ff638e" strokeWidth="1.3" />
-                            <path d="M-11 0H11M0-11V11" stroke="#ff638e" strokeWidth="1.3" />
+                            <circle r="6.5" fill="none" strokeWidth="1.3" />
+                            <path d="M-11 0H11M0-11V11" strokeWidth="1.3" />
                         </g>
                         <circle className="rk-ring" r="6.5" />
                         <path className="rk-x" d="M-11 0H11M0-11V11" />
                     </svg>
                 </div>
             </div>
+            </>
         )
     }
 

@@ -8,4 +8,6 @@
   .wrapPhone > * { flex: 1 1 40% !important; max-width: 50%; }
   .rowPhone { flex-direction: column; gap: 24px !important; }
   .rowPhone > * { width: 100% !important; }
+  .pairPhone { gap: 6% !important; padding-top: 72px !important; padding-bottom: 72px !important; }
+  .pairPhone > * { width: 44% !important; }
 }

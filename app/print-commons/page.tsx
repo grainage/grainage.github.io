@@ -11,9 +11,9 @@ const CAP = 16    // content to its caption
 const GROUP = 64  // between marks inside one group
 const SEC = 136   // between sections
 const type = [
-    { name: "Slight Chance Mono", family: "var(--pc-mono, \"Intel One Mono\", ui-monospace, monospace)", weight: 400,
+    { name: "Slight Chance Mono", family: "\"slight-chance-mono\", \"slight-chance\", ui-monospace, monospace", weight: 400,
       notes: ["primary · monospace for function", "derived from old tv broadcast fonts", "blobby interiors, angular exteriors"] },
-    { name: "Acumin Variable", family: "var(--pc-sans, \"Neue Haas Unica Pro\", sans-serif)", weight: 700,
+    { name: "Acumin Variable", family: "\"acumin-variable\", \"acumin-pro\", sans-serif", weight: 700,
       notes: ["secondary · neo-grotesk super family", "holds up at display and small sizes", "widths and weights shift the tone"] },
 ]
 const fig = { margin: 0, display: "flex", flexDirection: "column", gap: CAP, maxWidth: "100%" } as const
@@ -22,6 +22,8 @@ export default function PrintCommons() {
     return (
         <ProjectPage light flush>
             <CharmCursor charm="zine" />
+            {/* Adobe Fonts web project: Slight Chance + Acumin Variable (typography section) */}
+            <link rel="stylesheet" href="https://use.typekit.net/mmm4snp.css" precedence="default" />
             <PcFoldHero />
             <Info
                 title={"Print Commons -\nPublishing House"}
@@ -135,8 +137,7 @@ export default function PrintCommons() {
                 <Label style={ink}>brand colors</Label>
             </section>
 
-            {/* Typography: specimen pair. Families come from --pc-mono / --pc-sans (Adobe Fonts kit),
-                with stand-ins until the kit is wired up. */}
+            {/* Typography: specimen pair, set in the real faces from the Adobe Fonts kit above. */}
             <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
                 {/* Two equal columns, each as wide as the wider specimen, so the gap between them
                     lands on the page centre and the caption reads as centred under the pair. */}

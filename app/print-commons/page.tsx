@@ -20,25 +20,20 @@ export default function PrintCommons() {
                 facts={["year\ntype", "2026\nvisual identity"]}
             />
 
-            {/* Wordmarks */}
-            <section className={s.row + " " + s.rowPhone} style={{ padding: "58px var(--side)", justifyContent: "center", gap: "14.6%" }}>
-                <Pic src="VqnNe7MKtYpr606vfEvICP5Nhs.svg" ratio={2.22} width="31.32%" contain />
-                <Pic src="MxZX0D8vuBf4PlNnIusGE6MMU.svg" ratio={2.27} width="32.03%" contain />
-            </section>
-
             {/* Project brief */}
-            <section className={s.col} style={{ gap: 15, padding: "13px var(--side) 30px" }}>
-                <Label style={ink}>project brief</Label>
+            {/* Labels sit right under their content, with much more space before the next section */}
+            <section className={s.col} style={{ gap: 24, padding: "72px var(--side) 120px" }}>
                 <div className={s.row + " " + s.rowPhone} style={{ gap: "5.1%", alignItems: "flex-start" }}>
                     <Pic src="RlXLWLqSeVJV0eIOFLZFfDEGKY.svg" ratio={1.86} width="27.96%" contain />
                     <Pic src="D2K2kq6lE0CXgtemLOJYbyABhdY.svg" ratio={4.04} width="60.88%" contain />
                 </div>
+                <Label style={ink}>project brief</Label>
             </section>
 
             {/* Brand pillars */}
-            <section className={s.col} style={{ paddingTop: 17 }}>
+            <section className={s.col} style={{ gap: 24, paddingBottom: 120 }}>
+                <Pic src="pc-brand-pillars.webp" ratio={2048 / 720} alt="Brand pillars: artistic voice, autonomy, community, experimentation" contain style={{ maxWidth: 1692 }} />
                 <Label style={ink}>brand pillars</Label>
-                <Pic src="IUKRTdZ9qfXw0qXBlQRPeeU4Scw.png" ratio={2.42} style={{ maxWidth: 1692 }} />
             </section>
 
             {/* Moodboard */}

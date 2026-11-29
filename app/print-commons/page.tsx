@@ -10,6 +10,12 @@ const ink = { color: C.black }
 const CAP = 16    // content to its caption
 const GROUP = 64  // between marks inside one group
 const SEC = 136   // between sections
+const type = [
+    { name: "Slight Chance Mono", family: "var(--pc-mono, \"Intel One Mono\", ui-monospace, monospace)", weight: 400,
+      notes: ["primary · monospace for function", "derived from old tv broadcast fonts", "blobby interiors, angular exteriors"] },
+    { name: "Acumin Variable", family: "var(--pc-sans, \"Neue Haas Unica Pro\", sans-serif)", weight: 700,
+      notes: ["secondary · neo-grotesk super family", "holds up at display and small sizes", "widths and weights shift the tone"] },
+]
 const fig = { margin: 0, display: "flex", flexDirection: "column", gap: CAP, maxWidth: "100%" } as const
 
 export default function PrintCommons() {
@@ -127,6 +133,28 @@ export default function PrintCommons() {
             <section className={s.col} style={{ gap: CAP, padding: `96px 0 ${SEC}px` }}>
                 <Pic src="pc-brand-colors.webp" ratio={2048 / 948} alt="Brand colours: cyan, magenta, yellow, and people green over black" contain style={{ maxWidth: 1692 }} />
                 <Label style={ink}>brand colors</Label>
+            </section>
+
+            {/* Typography: specimen pair. Families come from --pc-mono / --pc-sans (Adobe Fonts kit),
+                with stand-ins until the kit is wired up. */}
+            <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
+                {/* Two equal columns, each as wide as the wider specimen, so the gap between them
+                    lands on the page centre and the caption reads as centred under the pair. */}
+                <div className={s.pair} style={{ columnGap: "clamp(64px, 9vw, 160px)" }}>
+                    {type.map(f => (
+                        <div key={f.name} style={{ minWidth: 0, color: C.black, fontFamily: f.family, fontWeight: f.weight }}>
+                            <div style={{ fontSize: "clamp(120px, 14vw, 200px)", lineHeight: 0.9 }}>Aa</div>
+                            <div style={{ fontSize: "clamp(28px, 2.8vw, 40px)", lineHeight: 1.1, marginTop: 24 }}>{f.name}</div>
+                            <div style={{ fontSize: 18, lineHeight: 1.6, fontWeight: 400, marginTop: 20, overflowWrap: "anywhere" }}>
+                                ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 !?&amp;*#@
+                            </div>
+                            <p style={{ font: "400 15px/1.5 var(--font-unica)", color: C.mid, marginTop: 24 }}>
+                                {f.notes.map(n => <span key={n} style={{ display: "block" }}>{n}</span>)}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+                <Label style={ink}>typography</Label>
             </section>
         </ProjectPage>
     )

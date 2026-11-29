@@ -1,4 +1,4 @@
-import { Book, Hero, Info, ProjectPage } from "@/components/Project"
+import { Book, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
 
@@ -47,6 +47,12 @@ export default function PaulaScher() {
                         <Sticker src="rANHqhJu32tVXziZAOnfekvwdc.png" w={57.46} h={145.7} x={59.4} y={70.5} />
                     </div>
                 </div>
+            </section>
+
+            {/* Class critique photo. Source is 740px square, so it stays at most 560px wide to stay sharp. */}
+            <section className="center-col" style={{ gap: 16, padding: "79px var(--side) 0" }}>
+                <Pic src="paula-scher-class-critique.webp" ratio={1} width={560} alt="A faculty member holds up the Paula Scher typographic posters during a class critique" />
+                <Label>prof. mahendra patel</Label>
             </section>
 
             <section style={{ padding: "79px var(--side) 80px" }}>

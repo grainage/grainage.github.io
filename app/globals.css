@@ -142,7 +142,16 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 }
 .pc-fold-ctl input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: #fff; border: 2px solid #000; border-radius: 0; }
 .pc-fold-ctl input[type="range"]:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+/* Brand colour swatches: mirror the fold slider on the left edge */
+.pc-swatches {
+  position: absolute; left: clamp(16px, 3.2vw, 56px); top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pc-swatch { width: 14px; height: 14px; padding: 0; border: 1px solid #000; border-radius: 0; cursor: pointer; }
+.pc-swatch.on { outline: 2px solid #000; outline-offset: 2px; }
+.pc-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 809.98px) {
+  .pc-swatches { top: calc(50% + 24px); }
   .pc-fold { aspect-ratio: 1.1 !important; }
   .pc-fold-ctl { top: calc(50% + 24px); height: 52%; gap: 8px; }
 }

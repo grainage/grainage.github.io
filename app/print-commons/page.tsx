@@ -2,7 +2,7 @@ import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
-import { TypeC } from "@/components/PcTypography"
+import { TypeA } from "@/components/PcTypography"
 import s from "../project.module.css"
 
 export const metadata = { title: "Print Commons" }
@@ -132,9 +132,9 @@ export default function PrintCommons() {
                 <Label style={ink}>brand colors</Label>
             </section>
 
-            {/* Typography: specimen pair in the brief style, plus a tilted stack of Acumin voices */}
+            {/* Typography: specimen pair in the brief style */}
             <section className={s.col} style={{ gap: CAP, padding: `0 var(--side) ${SEC}px` }}>
-                <TypeC pairClass={s.pair} />
+                <TypeA pairClass={s.pair} />
                 <Label style={ink}>typography</Label>
             </section>
         </ProjectPage>

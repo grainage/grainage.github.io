@@ -9,6 +9,8 @@
 import * as React from "react"
 
 const BLUE = "rgb(65, 104, 255)"
+// Brand colours the hero background can switch to (swatches on the left of the hero)
+const SWATCHES = [["blue", BLUE], ["pink", "#ff638e"], ["yellow", "#fff764"], ["green", "#57e27c"]] as const
 const INK = "#000"
 
 const rad = (d: number) => (d * Math.PI) / 180
@@ -131,7 +133,8 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
     const boxRef = React.useRef<HTMLDivElement>(null)
     const canvasRef = React.useRef<HTMLCanvasElement>(null)
     const [value, setValue] = React.useState(0)
-    const ctl = React.useRef({ f: 0, closing: true, user: false, resumeAt: 0, t0: 0, draw: (_f: number, _c: boolean) => {} })
+    const ctl = React.useRef({ f: 0, closing: true, user: false, resumeAt: 0, t0: 0, bg: BLUE as string, draw: (_f: number, _c: boolean) => {} })
+    const [bg, setBg] = React.useState<string>(BLUE)
 
     React.useEffect(() => {
         const box = boxRef.current, canvas = canvasRef.current
@@ -164,7 +167,7 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
             }).sort((a, b) => b.depth - a.depth)
 
             ctx.setTransform(1, 0, 0, 1, 0, 0)
-            ctx.fillStyle = BLUE
+            ctx.fillStyle = c.bg
             ctx.fillRect(0, 0, canvas.width, canvas.height)
             ctx.lineJoin = "round"
             ctx.lineWidth = Math.max(1, LINE * W * dpr)
@@ -243,8 +246,15 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
     const onRelease = () => { ctl.current.resumeAt = performance.now() + 2500 }
 
     return (
-        <div ref={boxRef} className={fill ? undefined : "hero pc-fold"} style={fill ? { position: "absolute", inset: 0, background: BLUE } : { aspectRatio: "1.57", background: BLUE }}>
+        <div ref={boxRef} className={fill ? undefined : "hero pc-fold"} style={fill ? { position: "absolute", inset: 0, background: bg } : { aspectRatio: "1.57", background: bg }}>
             <canvas ref={canvasRef} role="img" aria-label="The Print Commons logo, an unfolded zine, folding into a closed zine with the P on its cover and back" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
+            {controls && <div className="pc-swatches" role="radiogroup" aria-label="Background colour">
+                {SWATCHES.map(([name, col]) => (
+                    <button key={name} type="button" role="radio" aria-checked={bg === col} aria-label={name}
+                        className={"pc-swatch" + (bg === col ? " on" : "")} style={{ background: col }}
+                        onClick={() => { ctl.current.bg = col; setBg(col); ctl.current.draw(ctl.current.f, ctl.current.closing) }} />
+                ))}
+            </div>}
             {controls && <div className="pc-fold-ctl">
                 <img src="/media/pc-glyph-p.png" alt="" aria-hidden="true" className="pc-fold-glyph" />
                 <input

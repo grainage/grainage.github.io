@@ -52,7 +52,7 @@ export default function PaulaScher() {
             {/* Class critique photo. Source is 740px square, so it stays at most 560px wide to stay sharp. */}
             <section className="center-col" style={{ gap: 16, padding: "79px var(--side) 0" }}>
                 <Pic src="paula-scher-class-critique.webp" ratio={1} width={560} alt="A faculty member holds up the Paula Scher typographic posters during a class critique" />
-                <Label>posters up for critique, typography class, 2025</Label>
+                <Label>prof. mahendra patel</Label>
             </section>
 
             <section style={{ padding: "79px var(--side) 80px" }}>

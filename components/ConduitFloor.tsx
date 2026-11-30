@@ -26,6 +26,10 @@ function rand(seed: string) {
 
 type Spot = { x: number; y: number; w: number; h: number; a: number; z: number }
 
+// Groups that lead the pile on phones, strongest first; everything else follows in list order.
+const FEATURED = ["la haine", "optikal", "cigarettes", "redtype", "demolition", "homer", "february", "chungking express", "i won't heal unless i cry", "loveletgo"]
+const lead = (g: string) => { const i = FEATURED.indexOf(g); return i < 0 ? FEATURED.length : i }
+
 // How much of any piece may be hidden under the pieces laid on top of it.
 const MAX_COVER = 0.22
 const GRID = 6 // sample points per side used to measure coverage
@@ -39,7 +43,7 @@ const GRID = 6 // sample points per side used to measure coverage
 function layout(list: Piece[], W: number, V: number, tight: boolean): { spots: Map<string, Spot>; H: number } {
     const phone = W < 600
     const pad = phone ? 8 : 16
-    const minS = phone ? 105 : 95 // below this the work stops being readable; the page scrolls instead
+    const minS = phone ? 80 : 95 // below this the work stops being readable; the page scrolls instead
     const maxS = phone ? Math.min(W * 0.42, 190) : 250
 
     // groups stay together, in order of first appearance
@@ -49,6 +53,8 @@ function layout(list: Piece[], W: number, V: number, tight: boolean): { spots: M
         if (!at.has(p.group)) { at.set(p.group, groups.length); groups.push([]) }
         groups[at.get(p.group)!].push(p)
     }
+    // phones show the pile a few pieces at a time from the top, so the strongest work goes first
+    if (phone) groups.sort((a, b) => lead(a[0].group) - lead(b[0].group))
     const order = groups.flat()
 
     const BW = W - pad * 2, BH = Math.max(V - pad * 2, 200)
@@ -57,7 +63,7 @@ function layout(list: Piece[], W: number, V: number, tight: boolean): { spots: M
         const res = pile(order, W, BH, S, pad, tight, false)
         if (res.fits) return res
         // too many pieces to stay readable on one screen (phones): let the pile grow downwards instead
-        if (S <= minS || tries > 14) return pile(order, W, BH, phone ? W * 0.36 : S, pad, tight, true)
+        if (S <= minS || tries > 14) return pile(order, W, BH, phone ? W * 0.27 : S, pad, tight, true)
         S = Math.max(minS, S * 0.95)
     }
 }
@@ -109,6 +115,7 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
     }
 
     let fits = true
+    let top0 = 0 // top edge of the first piece
     const OV = 0.1 // how far a new piece tucks under/over the one it touches
     const T = [-1, -0.5, 0, 0.5, 1]
     order.forEach((p, k) => {
@@ -116,6 +123,7 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
         const [hw, hh] = ext(w, h, a)
         let best: { x: number; y: number; s: number } | null = null
         if (!placed.length) best = { x: W / 2, y: 0, s: 0 }
+        if (!placed.length) top0 = -hh
         const mate = [...placed].reverse().find((q) => q.p.group === p.group)
         for (const lim of [MAX_COVER, MAX_COVER + 0.06]) {
             if (best) break
@@ -129,7 +137,9 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
                 }
                 for (const [x, y] of cands) {
                     if (x - hw < pad || x + hw > W - pad || (!grow && Math.abs(y) + hh > ay)) continue
-                    let sc = Math.hypot(((x - W / 2) / ax) * (grow ? 0.2 : 1), y / ay)
+                    // a growing pile (phones) fills from the top down, so the first pieces are the first seen
+                    if (grow && y - hh < top0) continue
+                    let sc = grow ? Math.hypot(((x - W / 2) / ax) * 0.2, (y + hh - top0) / ay) : Math.hypot((x - W / 2) / ax, y / ay)
                     if (mate) sc += (Math.hypot(x - mate.x, y - mate.y) / S) * 0.5
                     if (best && sc >= best.s) continue
                     if (!coverOk(x, y, w, h, lim)) continue
@@ -242,7 +252,7 @@ export default function ConduitFloor() {
     }, [open, step, wide])
 
     const cur = open !== null ? shown[open] : null
-    // on wide screens the open piece sits in a panel on the right and the pile re-lays itself in the space left
+    // on wide screens the open piece sits in a panel over the right of the pile; the pile stays put so nothing moves
     const panelW = Math.round(Math.min(vw * 0.36, 620))
 
     return (
@@ -258,7 +268,7 @@ export default function ConduitFloor() {
                     ))}
                 </div>
             </div>
-            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, marginRight: cur && wide ? `calc(var(--side) + ${panelW + 24}px)` : undefined }}>
+            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, }}>
                 {PIECES.map((p, n) => {
                     const sp = spots.get(p.id)
                     const on = !!sp

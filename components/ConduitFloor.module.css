@@ -43,6 +43,8 @@
   display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 30px;
   animation: slidein .35s cubic-bezier(.2,.8,.2,1);
 }
+/* dark backing so the frozen pile underneath doesn't show through */
+.panel::before { content: ""; position: absolute; z-index: -1; top: -34px; bottom: 0; left: -32px; right: calc(-1 * var(--side)); background: var(--almost-black); box-shadow: -16px 0 24px var(--almost-black); }
 .panel .big { max-height: calc(100vh - 84px - var(--bar, 84px) - 80px); }
 .panel .close { top: 0; right: 0; }
 @keyframes slidein { from { opacity: 0; transform: translateX(24px); } }
@@ -73,7 +75,9 @@
 .chip[aria-pressed="true"] { background: var(--almost-white); color: var(--almost-black); border-color: var(--almost-white); }
 @media (max-width: 600px) {
   .bar { bottom: 0; gap: 6px; width: 100vw; max-width: none; padding: 28px var(--side) 12px; background: linear-gradient(to bottom, transparent, var(--almost-black) 32px); }
-  .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%; scrollbar-width: none; }
+  /* runs to the screen edges and fades out on the right, so the cut-off capsule reads as "scroll for more" */
+  .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: none; width: 100vw; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
   .chip { font-size: 13px; padding: 9px 12px; }

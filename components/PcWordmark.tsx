@@ -33,7 +33,9 @@ export default function PcWordmark({ width = "32%" }: { width?: string }) {
         const place = (i: number, amt: number) => {
             const o = outer.current[i], n = inner.current[i]
             if (!o || !n) return
-            const px = blocks[i].dir * amt * window.innerWidth
+            // Whole pixels, so the blue edge and the white letters inside it never land between
+            // pixels and flicker as the steps get small near the end.
+            const px = Math.round(blocks[i].dir * amt * window.innerWidth)
             o.style.transform = `translateX(${px}px)`
             n.style.transform = `translateX(${-px}px)`
         }

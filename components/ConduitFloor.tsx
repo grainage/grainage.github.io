@@ -299,7 +299,9 @@ export default function ConduitFloor() {
                     aria-label={cur.title}
                     onClick={(e) => { if (!wide && e.target === e.currentTarget) setOpen(null) }}
                 >
-                    <button className={s.close} onClick={() => setOpen(null)}>close</button>
+                    <button className={s.close} onClick={() => setOpen(null)} aria-label="close">
+                        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="2" /></svg>
+                    </button>
                     {/* caption row is as wide as the image, so the count sits flush with its right edge */}
                     <div className={s.figure}>
                         <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />

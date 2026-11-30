@@ -50,7 +50,7 @@
 .count { margin-left: auto; font-variant-numeric: tabular-nums; }
 .close { background: none; border: 0; padding: 0; color: var(--almost-white); font: inherit; cursor: pointer; }
 .close:hover { color: var(--rudra-blue); }
-.close { position: absolute; top: 18px; right: var(--side); font-size: 14px; font-weight: 700; }
+.close { position: absolute; top: 14px; right: var(--side); display: flex; padding: 4px; margin: -4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .piece, .piece img, .floor { transition: none; }

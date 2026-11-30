@@ -26,7 +26,7 @@ function rand(seed: string) {
 type Spot = { x: number; y: number; w: number; h: number; a: number; z: number }
 
 // How much of any piece may be hidden under the pieces laid on top of it.
-const MAX_COVER = 0.3
+const MAX_COVER = 0.22
 const GRID = 6 // sample points per side used to measure coverage
 
 // Lay the visible pieces out as one continuous pile that fits in the box W x V (V = what is left of
@@ -108,7 +108,7 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
     }
 
     let fits = true
-    const OV = 0.16 // how far a new piece tucks under/over the one it touches
+    const OV = 0.1 // how far a new piece tucks under/over the one it touches
     const T = [-1, -0.5, 0, 0.5, 1]
     order.forEach((p, k) => {
         const { w, h, a } = dims[k]
@@ -116,7 +116,7 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
         let best: { x: number; y: number; s: number } | null = null
         if (!placed.length) best = { x: W / 2, y: 0, s: 0 }
         const mate = [...placed].reverse().find((q) => q.p.group === p.group)
-        for (const lim of [MAX_COVER, MAX_COVER + 0.08]) {
+        for (const lim of [MAX_COVER, MAX_COVER + 0.06]) {
             if (best) break
             for (const q of placed) {
                 const ox = (q.w + w) / 2 - OV * Math.min(q.w, w)

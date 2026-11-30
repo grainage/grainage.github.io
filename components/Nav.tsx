@@ -13,7 +13,7 @@ export default function Nav({ reveal = false }: { reveal?: boolean }) {
             <div className="nav-desktop">
                 <Link href="/" className="base-head">Rudra Karpe</Link>
                 <Link href="/" className="base-head">projects</Link>
-                <span className="base-head">repository</span>
+                <span className="base-head">conduit</span>
                 <span className="base-head">about</span>
                 <span className="base-head nav-contact">contact</span>
             </div>
@@ -21,7 +21,7 @@ export default function Nav({ reveal = false }: { reveal?: boolean }) {
                 <Link href="/">Rudra Karpe</Link>
                 <div className="nav-links">
                     <Link href="/">projects</Link>
-                    <span>repository</span>
+                    <span>conduit</span>
                     <span>about</span>
                     <span>contact</span>
                 </div>

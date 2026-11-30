@@ -40,7 +40,6 @@ export const PIECES: Piece[] = [
     { id: "slap-sticker", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 154, cut: true },
     { id: "slap-sticker-2", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true },
     { id: "slap-sticker-3", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true },
-    { id: "homer-01", title: "homer", cat: "sticker", group: "homer", w: 640, h: 400, cut: true },
     { id: "homer-02", title: "homer", cat: "sticker", group: "homer", w: 640, h: 420, cut: true },
     { id: "go-slower-stay-longer-01", title: "go slower stay longer", cat: "type-fun", group: "go slower stay longer", w: 640, h: 640 },
     { id: "go-slower-stay-longer-02", title: "go slower stay longer", cat: "type-fun", group: "go slower stay longer", w: 640, h: 640 },

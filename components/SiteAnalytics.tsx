@@ -19,5 +19,7 @@ function isOptedOut(): boolean {
 }
 
 export default function SiteAnalytics() {
+    // Vercel Analytics only works on Vercel; the GitHub Pages build skips it.
+    if (process.env.NEXT_PUBLIC_HOST !== "vercel") return null
     return <Analytics beforeSend={(event) => (isOptedOut() ? null : event)} />
 }

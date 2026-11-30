@@ -4,6 +4,7 @@ import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
 import { TypeA } from "@/components/PcTypography"
 import s from "../project.module.css"
+import { BASE } from "@/lib/media"
 
 export const metadata = { title: "Print Commons" }
 
@@ -104,7 +105,7 @@ export default function PrintCommons() {
                                 </g>
                             </svg>
                             {/* Mark sits on top, so the guides show only in the gaps around it */}
-                            <img src="/media/pc-final-logomark.webp" alt="Print Commons logomark construction grid" loading="lazy" style={{ width: "100%", height: "100%", display: "block", position: "relative" }} />
+                            <img src={BASE + "/media/pc-final-logomark.webp"} alt="Print Commons logomark construction grid" loading="lazy" style={{ width: "100%", height: "100%", display: "block", position: "relative" }} />
                         </div>
                         <Label style={ink}>construction</Label>
                     </figure>

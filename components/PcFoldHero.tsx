@@ -7,6 +7,7 @@
 // fins, wrap the outer pages and turn to face), seen through a slightly tilted orthographic camera.
 
 import * as React from "react"
+import { BASE } from "@/lib/media"
 
 const BLUE = "rgb(65, 104, 255)"
 // Brand colours the hero background can switch to (swatches on the left of the hero)
@@ -193,8 +194,8 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
             }
         }
 
-        load(0, "/media/pc-fold-p.png")
-        load(7, "/media/pc-fold-c.png")
+        load(0, BASE + "/media/pc-fold-p.png")
+        load(7, BASE + "/media/pc-fold-c.png")
 
         const resize = () => {
             const r = box.getBoundingClientRect()
@@ -256,14 +257,14 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
                 ))}
             </div>}
             {controls && <div className="pc-fold-ctl">
-                <img src="/media/pc-glyph-p.png" alt="" aria-hidden="true" className="pc-fold-glyph" />
+                <img src={BASE + "/media/pc-glyph-p.png"} alt="" aria-hidden="true" className="pc-fold-glyph" />
                 <input
                     type="range" min={0} max={1000} step={1} value={value}
                     aria-label="Fold the zine: P end is the closed zine, C end is the open sheet"
                     onInput={onInput} onChange={() => {}}
                     onPointerUp={onRelease} onKeyUp={onRelease} onTouchEnd={onRelease}
                 />
-                <img src="/media/pc-glyph-c.png" alt="" aria-hidden="true" className="pc-fold-glyph" />
+                <img src={BASE + "/media/pc-glyph-c.png"} alt="" aria-hidden="true" className="pc-fold-glyph" />
             </div>}
         </div>
     )

@@ -8,6 +8,7 @@
 
 import * as React from "react"
 import { LOGO_PATH } from "@/lib/logomark"
+import { BASE } from "@/lib/media"
 
 const HOVER = 'a,button,[role="button"],[role="link"],[role="slider"],input,textarea,select,label,summary,[data-rk-hover]'
 
@@ -92,7 +93,7 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
                     <svg width="27" height="52" style={{ left: -13.5 }}>
                         <circle cx="13.5" cy="3" r="3" fill="none" stroke="#8a8a8a" strokeWidth="1.4" />
                         <line x1="13.5" y1="6" x2="13.5" y2="11" stroke="#8a8a8a" strokeWidth="1.4" />
-                        <image href="/media/pc-zine-charm@2x.png" x="0.25" y="10" width="26.5" height="42" style={{ filter: "drop-shadow(0 1px 1.5px rgba(0,0,0,.25))" }} />
+                        <image href={BASE + "/media/pc-zine-charm@2x.png"} x="0.25" y="10" width="26.5" height="42" style={{ filter: "drop-shadow(0 1px 1.5px rgba(0,0,0,.25))" }} />
                     </svg>
                 </div>
             </div>

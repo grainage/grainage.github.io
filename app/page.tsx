@@ -15,7 +15,7 @@ const cards: Card[] = [
     { title: "boyhood", category: "publication", span: 4, href: "/boyhood", image: "QrkslQAG3FWWrZW1Amz09Yavok.jpg" },
     { title: "spectrum mag", category: "publication", span: 4, href: "/spectrummag", image: "QLPPLRwJPWGMS9c5QAbi1nWnCI.jpg" },
     { title: "JUMP the turnstile", category: "lettering, graffiti", span: 3, href: "/jumptheturnstile", image: "vKbg2yWzJjgY3vlcwaPvHVDmts4.jpg" },
-    { title: "project title", category: "category", span: 3 },
+    { title: "memos for catharsis", category: "audio memos", span: 3, href: "/memos-for-catharsis", image: "memos-for-catharsis-cover.webp" },
     { title: "project title", category: "category", span: 3 },
     { title: "project title", category: "category", span: 3 },
     { title: "project title", category: "category", span: 6 },

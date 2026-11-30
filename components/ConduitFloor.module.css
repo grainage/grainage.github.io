@@ -66,16 +66,16 @@
   font-size: 15px; line-height: 1; padding: 11px 16px; border-radius: 999px;
   background: rgba(30,30,30,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.desc { font-size: 12px; line-height: 1.4; color: var(--lesser-white); text-align: center; padding: 0 8px; text-shadow: 0 0 6px var(--almost-black), 0 0 12px var(--almost-black); }
+.desc { font-size: 12px; line-height: 1.4; color: var(--lesser-white); text-align: left; max-width: 300px; padding: 0 12px 0 0; text-shadow: 0 0 6px var(--almost-black), 0 0 12px var(--almost-black); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { border: 1px solid #4a4a4a; color: var(--almost-white); font-family: inherit; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
 .chip:hover { border-color: var(--almost-white); }
 .chip[aria-pressed="true"] { background: var(--almost-white); color: var(--almost-black); border-color: var(--almost-white); }
 @media (max-width: 600px) {
-  .bar { bottom: 12px; gap: 6px; width: calc(100vw - 2 * var(--side)); }
+  .bar { bottom: 0; gap: 6px; width: 100vw; max-width: none; padding: 28px var(--side) 12px; background: linear-gradient(to bottom, transparent, var(--almost-black) 32px); }
   .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
   .chip { font-size: 13px; padding: 9px 12px; }
-  .desc { font-size: 11px; }
+  .desc { font-size: 11px; max-width: none; text-align: center; padding: 0 8px; }
 }

@@ -285,6 +285,12 @@ export default function ConduitFloor() {
                         </button>
                     ))}
                 </div>
+                {/* puts dragged pieces back; a plain text button so it doesn't read as another filter.
+                    Only where dragging exists (mouse/pen), and dimmed until something has moved. */}
+                <button className={s.reset} disabled={!Object.keys(moved).length} onClick={() => setMoved({})}>
+                    <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M2 1.5v3.5h3.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+                    reset pile
+                </button>
             </div>
             <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, transform: shift }}>
                 {PIECES.map((p, n) => {

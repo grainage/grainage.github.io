@@ -10,7 +10,7 @@ import s from "./ConduitFloor.module.css"
 // Picking a folder gathers those pieces into a tighter pile in the middle; the rest fade away.
 // Click a piece to open it large (arrow keys / prev-next step through what is on the floor).
 
-const NOUN: Record<Cat, string> = { flyer: "flyers", poster: "posters", sketch: "sketches", sticker: "stickers", "type-fun": "type experiments" }
+const NOUN: Record<Cat, string> = { flyer: "flyers", poster: "posters", sketch: "sketches", sticker: "stickers", "type-fun": "type-fun" }
 const src = (p: Piece, size: "s" | "l") => `${BASE}/conduit/${p.id}-${size}.webp`
 
 // Seeded randomness so the floor looks the same on every visit.

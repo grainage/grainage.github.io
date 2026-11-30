@@ -17,9 +17,9 @@ const blocks = [
 
 // Timing in ms: each block moves for MOVE (the second starts STAGGER later), then holds.
 const MOVE = 1100, STAGGER = 120, HOLD_IN = 1300, HOLD_OUT = 700
-// The move is drawn on a stepped clock, like hand-shot animation: FPS frames a second and
-// a little jitter on each frame in between, so it reads as made, not tweened.
-const FPS = 15, JITTER = 0.012
+// The move is drawn on a stepped clock, like hand-shot animation: FPS frames a second,
+// each held until the next, so it reads as made, not tweened.
+const FPS = 15
 const ease = (p: number) => 1 - Math.pow(1 - p, 3)
 
 export default function PcWordmark({ width = "32%" }: { width?: string }) {
@@ -55,8 +55,7 @@ export default function PcWordmark({ width = "32%" }: { width?: string }) {
                     blocks.forEach((_, i) => {
                         const p = Math.min(1, Math.max(0, (t - i * STAGGER) / MOVE))
                         const e = ease(p)
-                        const wobble = p > 0 && p < 1 ? (Math.random() - 0.5) * 2 * JITTER : 0
-                        place(i, Math.max(0, goingIn ? 1 - e + wobble : e + wobble))
+                        place(i, goingIn ? 1 - e : e)
                     })
                     if (t >= total) { done(); return }
                 }

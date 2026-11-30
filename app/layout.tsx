@@ -12,12 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="en">
             <head>
-                {/* Array (Fontshare, free) and Intel One Mono (Google Fonts, free) */}
-                <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-                <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=array@600&display=swap" />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:wght@700&family=Inter:wght@400;700&display=swap" />
+                {/* Fonts are bundled from /public/fonts (see globals.css); no external font requests */}
             </head>
             <body>
                 {children}

@@ -1,6 +1,6 @@
 /* ---------- Fonts ----------
-   Neue Haas Unica Pro and collective are licensed fonts. Put their .woff2 files in /public/fonts
-   with the names below; until then the browser falls back to Helvetica Neue / Arial. */
+   Neue Haas Unica Pro (body text) and Array (desktop nav, home intro) are licensed web fonts,
+   bundled from /public/fonts. */
 @font-face {
   font-family: "Neue Haas Unica Pro";
   src: url("../public/fonts/NeueHaasUnicaPro-Regular.woff2") format("woff2");
@@ -16,6 +16,28 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Array";
+  src: url("../public/fonts/Array-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Array";
+  src: url("../public/fonts/Array-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Array";
+  src: url("../public/fonts/Array-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Colour tokens (same names as in Framer) ---------- */
 :root {
   --almost-black: rgb(13, 13, 13);
@@ -26,7 +48,6 @@
 
   --font-unica: "Neue Haas Unica Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-array: "Array", "Neue Haas Unica Pro", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Intel One Mono", ui-monospace, monospace;
 
   --side: 50px; /* page side padding */
 }
@@ -57,7 +78,6 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .bigish-head { font-weight: 400; font-size: 24px; line-height: 1em; }
 .big-head { font-weight: 700; font-size: 36px; line-height: 1em; }
 .scroll-label { font-weight: 700; font-size: 16px; line-height: 1em; }
-.mono-head { font-family: var(--font-mono); font-weight: 700; font-size: 24px; line-height: 1em; }
 .body-text { font-weight: 400; font-size: 18px; line-height: 1.1em; }
 .lines { white-space: pre-line; }
 

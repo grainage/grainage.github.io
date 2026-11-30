@@ -1,5 +1,5 @@
 import { Book, Hero, Info, Pic, ProjectPage } from "@/components/Project"
-import { m } from "@/lib/media"
+import { BASE, m } from "@/lib/media"
 import s from "../project.module.css"
 
 export const metadata = { title: "JUMP the turnstile" }
@@ -44,12 +44,8 @@ export default function Jump() {
             <img src={m("mKiOtW1anZjw25d1RhDAhhvu30M.jpg")} alt="" loading="lazy" style={{ width: "100%", height: "auto" }} />
 
             <section className={s.col} style={{ gap: 54, padding: "87px 24px 0" }}>
-                {/* Banknote: portrait artwork turned on its side */}
-                <div style={{ width: 640, maxWidth: "100%", aspectRatio: "640 / 333.8", position: "relative", overflow: "hidden" }}>
-                    <div style={{ position: "absolute", left: "50%", top: "50%", width: "52.16%", aspectRatio: "333.8 / 640", overflow: "hidden", transform: "translate(-50%, -50%) rotate(90deg)" }}>
-                        <img src={m("W2cH3J9bhmHPK5qteIdn1oYQ9g.jpg")} alt="JUMP banknote" loading="lazy" className="fill-img" />
-                    </div>
-                </div>
+                {/* Banknote: cropped to the note's edges (1440x756) */}
+                <img src={BASE + "/media/jump-banknote.webp"} alt="JUMP banknote" loading="lazy" width={1440} height={756} style={{ width: 640, maxWidth: "100%", height: "auto", display: "block" }} />
                 <Pic src="wkBrydlm79Gy3RRNrfXCtRAyAWI.png" ratio={2.28} width={812} contain />
                 <Pic src="2dgammdIOVdhiMVXvg5UEfCM6Q.png" ratio={2.42} width={763} contain />
             </section>

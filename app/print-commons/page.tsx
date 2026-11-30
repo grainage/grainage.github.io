@@ -98,7 +98,7 @@ export default function PrintCommons() {
                                     {[6, 182.5, 359.5, 536.5, 713].map(x => <line key={x} x1={x} y1={-64} x2={x} y2={736} vectorEffect="non-scaling-stroke" strokeWidth={1} />)}
                                     {[3, 46, 299, 551, 716].map(y => <line key={y} x1={-64} y1={y} x2={784} y2={y} vectorEffect="non-scaling-stroke" strokeWidth={1} />)}
                                 </g>
-                                <g fill={C.mid} fontFamily="var(--font-mono), ui-monospace, monospace" fontSize={22}>
+                                <g fill={C.mid} fontFamily="var(--font-unica)" fontSize={22}>
                                     {[94, 271, 448, 625].map(x => <text key={x} x={x} y={-28} textAnchor="middle">x</text>)}
                                     <text x={740} y={180}>1.43x</text>
                                     <text x={740} y={433}>1.43x</text>

@@ -13,6 +13,11 @@
 .piece:hover, .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:hover img, .piece:focus-visible img { transform: scale(1.04); }
 .out { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .piece { cursor: grab; touch-action: none; } }
+.held { cursor: grabbing; transition: opacity .45s ease; }
+.held img { transform: scale(1.06) !important; filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); }
+.held .tag { opacity: 0 !important; }
+@media (hover: none) { .hint { display: none; } }
 
 /* caption on hover, riding with the piece */
 .tag {

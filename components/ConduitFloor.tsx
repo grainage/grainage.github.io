@@ -164,6 +164,11 @@ export default function ConduitFloor() {
     const [vw, setVw] = useState(0) // window width; wide screens open pieces in a side panel
     const [open, setOpen] = useState<number | null>(null)
     const [top, setTop] = useState<Record<string, number>>({})
+    // pieces the visitor has dragged: offset from where the layout put them. Cleared when the folder changes.
+    const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
+    const [dragging, setDragging] = useState<string | null>(null)
+    const drag = useRef<{ id: string; sx: number; sy: number; ox: number; oy: number; live: boolean } | null>(null)
+    const justDragged = useRef(false)
     const floor = useRef<HTMLDivElement>(null)
 
     useLayoutEffect(() => {
@@ -182,10 +187,42 @@ export default function ConduitFloor() {
     }, [])
 
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
+    useEffect(() => setMoved({}), [cat, W]) // a new layout (folder or width change) starts tidy again
     const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
 
     const wide = vw >= 900
     const raise = (id: string) => setTop((t) => ({ ...t, [id]: Math.max(100, ...Object.values(t)) + 1 }))
+
+    // Drag to move (mouse and pen only, so phones keep normal scrolling). A press that moves less than
+    // 5px is still a click and opens the piece.
+    const down = (e: React.PointerEvent, id: string) => {
+        if (e.pointerType === "touch" || e.button !== 0) return
+        const m = moved[id] || { x: 0, y: 0 }
+        drag.current = { id, sx: e.clientX, sy: e.clientY, ox: m.x, oy: m.y, live: false }
+        e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    const move = (e: React.PointerEvent) => {
+        const d = drag.current
+        if (!d) return
+        const dx = e.clientX - d.sx, dy = e.clientY - d.sy
+        if (!d.live) {
+            if (Math.hypot(dx, dy) < 5) return
+            d.live = true
+            setDragging(d.id)
+            raise(d.id)
+        }
+        const sp = spots.get(d.id)
+        if (!sp) return
+        // keep the piece's centre on the floor
+        const x = Math.min(Math.max(sp.x + d.ox + dx, 0), W) - sp.x
+        const y = Math.min(Math.max(sp.y + d.oy + dy, 0), H) - sp.y
+        setMoved((m) => ({ ...m, [d.id]: { x, y } }))
+    }
+    const up = () => {
+        if (drag.current?.live) justDragged.current = true
+        drag.current = null
+        setDragging(null)
+    }
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)), [shown.length])
 
     useEffect(() => {
@@ -208,7 +245,7 @@ export default function ConduitFloor() {
         <>
             {/* bottom bar: the description in one capsule, then one capsule per folder */}
             <div className={s.bar}>
-                <span className={s.desc}>smaller projects and one-offs</span>
+                <span className={s.desc}>smaller projects and one-offs<span className={s.hint}>, drag them around</span></span>
                 <div className={s.chips} role="group" aria-label="Filter by folder">
                     {(["all", ...CATS] as const).map((c) => (
                         <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => setCat(c)}>
@@ -228,9 +265,16 @@ export default function ConduitFloor() {
                     return (
                         <button
                             key={p.id}
-                            className={s.piece + (p.cut ? " " + s.cut : " " + s.paper) + (on ? "" : " " + s.out)}
-                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2}px, ${at.y - at.h / 2}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1 }}
-                            onClick={() => { raise(p.id); setOpen(i) }}
+                            className={s.piece + (p.cut ? " " + s.cut : " " + s.paper) + (on ? "" : " " + s.out) + (dragging === p.id ? " " + s.held : "")}
+                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2 + (on && moved[p.id] ? moved[p.id].x : 0)}px, ${at.y - at.h / 2 + (on && moved[p.id] ? moved[p.id].y : 0)}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1 }}
+                            onPointerDown={(e) => down(e, p.id)}
+                            onPointerMove={move}
+                            onPointerUp={up}
+                            onPointerCancel={up}
+                            onClick={() => {
+                                if (justDragged.current) { justDragged.current = false; return }
+                                raise(p.id); setOpen(i)
+                            }}
                             tabIndex={on ? 0 : -1}
                             aria-hidden={!on || undefined}
                             aria-label={`${p.title}, ${p.cat}`}

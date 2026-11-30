@@ -66,7 +66,7 @@
   font-size: 15px; line-height: 1; padding: 11px 16px; border-radius: 999px;
   background: rgba(30,30,30,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.desc { font-size: 12px; line-height: 1.4; color: var(--lesser-white); text-align: left; max-width: 300px; padding: 0 12px 0 0; text-shadow: 0 0 6px var(--almost-black), 0 0 12px var(--almost-black); }
+.desc { font-size: 12px; line-height: 1.4; color: var(--lesser-white); text-align: left; max-width: 260px; text-wrap: balance; padding: 0 12px 0 0; text-shadow: 0 0 6px var(--almost-black), 0 0 12px var(--almost-black); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { border: 1px solid #4a4a4a; color: var(--almost-white); font-family: inherit; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
 .reset { display: none; align-items: center; gap: 6px; margin-left: 6px; padding: 8px 4px 8px 14px; border: 0; border-left: 1px solid #4a4a4a; background: none; color: var(--almost-white); font: inherit; font-size: 13px; cursor: pointer; transition: color .15s, opacity .15s; }

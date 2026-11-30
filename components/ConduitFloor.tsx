@@ -252,8 +252,26 @@ export default function ConduitFloor() {
     }, [open, step, wide])
 
     const cur = open !== null ? shown[open] : null
-    // on wide screens the open piece sits in a panel over the right of the pile; the pile stays put so nothing moves
+    // on wide screens the open piece sits in a panel on the right. The pile keeps its arrangement and slides
+    // left (shrinking only if it has to) so nothing sits under the panel.
     const panelW = Math.round(Math.min(vw * 0.36, 620))
+    let shift: string | undefined
+    if (cur && wide && W) {
+        let x0 = Infinity, x1 = -Infinity
+        for (const p of shown) {
+            const sp = spots.get(p.id); if (!sp) continue
+            const m = moved[p.id]?.x ?? 0
+            x0 = Math.min(x0, sp.x - sp.w / 2 + m - 8); x1 = Math.max(x1, sp.x + sp.w / 2 + m + 8)
+        }
+        const side = (vw - W) / 2 // the floor's side margin
+        const room = vw - side - panelW - 32 - side // floor-space x where the panel starts
+        if (x1 > room) {
+            const k = Math.min(1, room / (x1 - Math.max(0, x0)))
+            let tx = room - k * x1
+            if (tx + k * x0 < 0) tx = -k * x0
+            shift = `translate(${Math.round(tx)}px, ${Math.round((H * (1 - k)) / 2)}px) scale(${k.toFixed(3)})` // shrunk piles stay vertically centred
+        }
+    }
 
     return (
         <>
@@ -268,7 +286,7 @@ export default function ConduitFloor() {
                     ))}
                 </div>
             </div>
-            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, }}>
+            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, transform: shift }}>
                 {PIECES.map((p, n) => {
                     const sp = spots.get(p.id)
                     const on = !!sp

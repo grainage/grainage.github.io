@@ -1,6 +1,6 @@
 /* Conduit floor. Pieces are absolutely placed by ConduitFloor.tsx; motion is transform + opacity only. */
 
-.floor { position: relative; margin: 0 var(--side) 80px; isolation: isolate; opacity: 0; transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.floor { position: relative; margin: 0 var(--side) 80px; isolation: isolate; opacity: 0; transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s, transform .45s cubic-bezier(.2,.8,.2,1); transform-origin: 0 0; }
 .ready { opacity: 1; }
 .piece {
   position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: inherit; cursor: zoom-in;
@@ -43,8 +43,6 @@
   display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 30px;
   animation: slidein .35s cubic-bezier(.2,.8,.2,1);
 }
-/* dark backing so the frozen pile underneath doesn't show through */
-.panel::before { content: ""; position: absolute; z-index: -1; top: -34px; bottom: 0; left: -32px; right: calc(-1 * var(--side)); background: var(--almost-black); box-shadow: -16px 0 24px var(--almost-black); }
 .panel .big { max-height: calc(100vh - 84px - var(--bar, 84px) - 80px); }
 .panel .close { top: 0; right: 0; }
 @keyframes slidein { from { opacity: 0; transform: translateX(24px); } }

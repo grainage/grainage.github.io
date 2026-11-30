@@ -170,6 +170,8 @@ export default function ConduitFloor() {
     const drag = useRef<{ id: string; sx: number; sy: number; ox: number; oy: number; live: boolean } | null>(null)
     const justDragged = useRef(false)
     const floor = useRef<HTMLDivElement>(null)
+    const bar = useRef<HTMLDivElement>(null)
+    const [barH, setBarH] = useState(84) // room kept clear for the bottom bar
 
     useLayoutEffect(() => {
         const el = floor.current
@@ -177,7 +179,9 @@ export default function ConduitFloor() {
         const measure = () => {
             setW(el.clientWidth)
             setVw(window.innerWidth)
-            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 84)
+            const room = (bar.current?.offsetHeight || 44) + 40
+            setBarH(room)
+            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - room)
         }
         const ro = new ResizeObserver(measure)
         ro.observe(el)
@@ -244,8 +248,8 @@ export default function ConduitFloor() {
     return (
         <>
             {/* bottom bar: the description in one capsule, then one capsule per folder */}
-            <div className={s.bar}>
-                <span className={s.desc}>smaller projects and one-offs<span className={s.hint}>, drag them around</span></span>
+            <div ref={bar} className={s.bar}>
+                <span className={s.desc}>a channel, a means of transmission, a medium of play and energy, a collection of smaller projects and one-offs<span className={s.hint}>, drag them around</span></span>
                 <div className={s.chips} role="group" aria-label="Filter by folder">
                     {(["all", ...CATS] as const).map((c) => (
                         <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => setCat(c)}>
@@ -254,7 +258,7 @@ export default function ConduitFloor() {
                     ))}
                 </div>
             </div>
-            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginRight: cur && wide ? `calc(var(--side) + ${panelW + 24}px)` : undefined }}>
+            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginBottom: barH, marginRight: cur && wide ? `calc(var(--side) + ${panelW + 24}px)` : undefined }}>
                 {PIECES.map((p, n) => {
                     const sp = spots.get(p.id)
                     const on = !!sp
@@ -289,24 +293,21 @@ export default function ConduitFloor() {
             {cur && (
                 <div
                     className={wide ? s.panel : s.box}
-                    style={wide ? { width: panelW } : undefined}
+                    style={wide ? ({ width: panelW, bottom: barH, "--bar": barH + "px" } as React.CSSProperties) : undefined}
                     role="dialog"
                     aria-modal={!wide}
                     aria-label={cur.title}
                     onClick={(e) => { if (!wide && e.target === e.currentTarget) setOpen(null) }}
                 >
                     <button className={s.close} onClick={() => setOpen(null)}>close</button>
-                    <div className={s.frame}>
+                    {/* caption row is as wide as the image, so the count sits flush with its right edge */}
+                    <div className={s.figure}>
                         <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />
-                    </div>
-                    <div className={s.boxbar}>
-                        <span>{cur.title}</span>
-                        <span className="muted">{cur.cat}</span>
-                        <span className={s.nav}>
-                            <button onClick={() => step(-1)}>prev</button>
-                            <button onClick={() => step(1)}>next</button>
-                            <span className="muted">{open! + 1} / {shown.length}</span>
-                        </span>
+                        <div className={s.boxbar}>
+                            <span>{cur.title}</span>
+                            <span className="muted">{cur.cat}</span>
+                            <span className={s.count + " muted"}>{open! + 1} / {shown.length}</span>
+                        </div>
                     </div>
                 </div>
             )}

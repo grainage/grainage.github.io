@@ -1,9 +1,4 @@
 /* Conduit floor. Pieces are absolutely placed by ConduitFloor.tsx; motion is transform + opacity only. */
-.filters { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 var(--side) 8px; }
-.filter { background: none; border: 0; padding: 0; color: var(--lesser-white); font: inherit; font-size: 18px; line-height: 1.2; cursor: pointer; transition: color .2s; }
-.filter sup { font-size: 10px; margin-left: 2px; }
-.filter:hover { color: var(--almost-white); }
-.filter[aria-pressed="true"] { color: var(--almost-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .floor { position: relative; margin: 0 var(--side); isolation: isolate; opacity: 0; transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s; }
 .ready { opacity: 1; }
@@ -44,3 +39,12 @@
 @media (prefers-reduced-motion: reduce) {
   .piece, .piece img, .floor { transition: none; }
 }
+
+/* filter bar: the page description, floating at the bottom; folder words are the buttons */
+.bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 40; width: max-content; max-width: calc(100vw - 2 * var(--side)); margin: 0; padding: 10px 20px; background: rgba(30,30,30,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; font-size: 16px; line-height: 1.5; color: var(--lesser-white); text-align: center; }
+.word { background: none; border: 0; padding: 0; font: inherit; color: var(--almost-white); cursor: pointer; text-decoration: underline; text-decoration-color: #555; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.word:hover { text-decoration-color: currentColor; }
+.word[aria-pressed="true"] { background: var(--almost-white); color: var(--almost-black); text-decoration: none; border-radius: 999px; padding: 2px 10px; }
+.clear { color: var(--lesser-white); font-size: 14px; margin-left: 8px; }
+.floor { margin-bottom: 80px; }
+@media (max-width: 600px) { .bar { border-radius: 18px; font-size: 14px; padding: 10px 14px; bottom: 12px; } }

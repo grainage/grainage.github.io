@@ -10,6 +10,7 @@ import s from "./ConduitFloor.module.css"
 // Picking a folder gathers those pieces into a tighter pile in the middle; the rest fade away.
 // Click a piece to open it large (arrow keys / prev-next step through what is on the floor).
 
+const NOUN: Record<Cat, string> = { flyer: "flyers", poster: "posters", sketch: "sketches", sticker: "stickers", "type-fun": "type experiments" }
 const src = (p: Piece, size: "s" | "l") => `${BASE}/conduit/${p.id}-${size}.webp`
 
 // Seeded randomness so the floor looks the same on every visit.
@@ -30,7 +31,7 @@ const MAX_COVER = 0.22
 const GRID = 6 // sample points per side used to measure coverage
 
 // Lay the visible pieces out as one continuous pile that fits in the box W x V (V = what is left of
-// the screen below the filters). Pieces are dropped one by one, each touching (and slightly
+// the screen above the filter bar). Pieces are dropped one by one, each touching (and slightly
 // overlapping) one already on the floor, as close to the middle as it can go without hiding more
 // than MAX_COVER of anything underneath. Variations of one work are dropped in a row and pulled next
 // to each other, so they sit side by side inside the pile. If the pile does not fit, every piece is
@@ -159,7 +160,7 @@ function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tig
 export default function ConduitFloor() {
     const [cat, setCat] = useState<Cat | "all">("all")
     const [W, setW] = useState(0)
-    const [V, setV] = useState(0) // screen height left below the filters
+    const [V, setV] = useState(0) // screen height left for the pile, above the filter bar
     const [open, setOpen] = useState<number | null>(null)
     const [top, setTop] = useState<Record<string, number>>({})
     const floor = useRef<HTMLDivElement>(null)
@@ -169,7 +170,7 @@ export default function ConduitFloor() {
         if (!el) return
         const measure = () => {
             setW(el.clientWidth)
-            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 16)
+            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 84)
         }
         const ro = new ResizeObserver(measure)
         ro.observe(el)
@@ -180,7 +181,6 @@ export default function ConduitFloor() {
 
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
     const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
-    const counts = useMemo(() => Object.fromEntries(CATS.map((c) => [c, PIECES.filter((p) => p.cat === c).length])), [])
 
     const raise = (id: string) => setTop((t) => ({ ...t, [id]: Math.max(100, ...Object.values(t)) + 1 }))
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)), [shown.length])
@@ -201,13 +201,17 @@ export default function ConduitFloor() {
 
     return (
         <>
-            <div className={s.filters} role="group" aria-label="Filter by folder">
-                {(["all", ...CATS] as const).map((c) => (
-                    <button key={c} className={s.filter} aria-pressed={cat === c} onClick={() => setCat(c)}>
-                        {c}<sup>{c === "all" ? PIECES.length : counts[c]}</sup>
-                    </button>
+            {/* the description doubles as the filter: each folder word picks that pile; it floats at the bottom of the screen */}
+            <p className={s.bar} role="group" aria-label="Filter by folder">
+                smaller projects and one-offs:{" "}
+                {CATS.map((c, i) => (
+                    <span key={c}>
+                        <button className={s.word} aria-pressed={cat === c} onClick={() => setCat(cat === c ? "all" : c)}>{NOUN[c]}</button>
+                        {i < CATS.length - 2 ? ", " : i === CATS.length - 2 ? " and " : "."}
+                    </span>
                 ))}
-            </div>
+                {cat !== "all" && <> <button className={s.word + " " + s.clear} onClick={() => setCat("all")}>show all {PIECES.length}</button></>}
+            </p>
             <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H }}>
                 {PIECES.map((p, n) => {
                     const sp = spots.get(p.id)

@@ -11,7 +11,7 @@ export default function MemosForCatharsis() {
                 title="memos for catharsis"
                 desc={"Not an album, a mixtape, or a collection of “music”. A list of audio recordings, meant to be listened to front to back, with no skips or distractions."}
                 descWidth={373}
-                facts={["type", "audio memos"]}
+                facts={["year\ntype", "2024\naudio memos"]}
             />
             <section className={s.col} style={{ gap: 24, padding: "87px 24px 120px" }}>
                 <Pic src="memos-for-catharsis-liner-note.webp" ratio={1398 / 982} width={1000}

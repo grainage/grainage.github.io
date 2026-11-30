@@ -18,6 +18,7 @@ export const PIECES: Piece[] = [
     { id: "to-love-is-to-let-go-4", title: "to love is to let go", cat: "poster", group: "loveletgo", w: 452, h: 640 },
     { id: "dirtgrimescumfuck", title: "dirtgrimescumfuck", cat: "poster", group: "redtype", w: 452, h: 640 },
     { id: "burning-desire", title: "burning desire", cat: "poster", group: "redtype", w: 452, h: 640 },
+    { id: "chungking-express", title: "chungking express", cat: "poster", group: "chungking express", w: 452, h: 640 },
     { id: "february", title: "february", cat: "poster", group: "february", w: 452, h: 640 },
     { id: "jambo-smells-bullshit", title: "jambo smells bullshit", cat: "poster", group: "jambo smells bullshit", w: 452, h: 640 },
     { id: "patchwork", title: "patchwork", cat: "poster", group: "patchwork", w: 512, h: 640 },

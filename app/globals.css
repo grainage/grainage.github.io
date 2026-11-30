@@ -95,6 +95,8 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
   .nav-phone span, .nav-phone a { font-family: var(--font-unica); font-weight: 400; font-size: 18px; line-height: 1em; }
 }
 .nav-hidden { opacity: 0; pointer-events: none; }
+.nav .nav-item { color: #8c8c8c; transition: color .15s; }
+.nav a.nav-item:hover, .nav .nav-on { color: var(--almost-white); }
 
 .intro { left: 50px; width: 769px; max-width: 85%; }
 @media (max-width: 809.98px) { .intro { left: 16px; width: 91.79%; max-width: none; } }

@@ -1,5 +1,5 @@
 /* Conduit floor. Pieces are absolutely placed by ConduitFloor.tsx; motion is transform + opacity only. */
-.filters { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 var(--side) 18px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 var(--side) 8px; }
 .filter { background: none; border: 0; padding: 0; color: var(--lesser-white); font: inherit; font-size: 18px; line-height: 1.2; cursor: pointer; transition: color .2s; }
 .filter sup { font-size: 10px; margin-left: 2px; }
 .filter:hover { color: var(--almost-white); }

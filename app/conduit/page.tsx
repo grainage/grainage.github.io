@@ -8,8 +8,8 @@ export default function Conduit() {
     return (
         <>
             <Nav />
-            <main style={{ padding: "110px 0 80px" }}>
-                <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px 40px", padding: "0 var(--side) 28px" }}>
+            <main style={{ padding: "96px 0 0" }}>
+                <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px 40px", padding: "0 var(--side) 14px" }}>
                     <h1 className="big-head">conduit</h1>
                     <p className="medium-head muted" style={{ maxWidth: 420 }}>smaller projects, one-offs, sketches and type experiments.</p>
                 </header>

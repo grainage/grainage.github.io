@@ -23,86 +23,143 @@ function rand(seed: string) {
     }
 }
 
-type Spot = { x: number; y: number; w: number; h: number; a: number }
+type Spot = { x: number; y: number; w: number; h: number; a: number; z: number }
 
-// Lay the visible pieces out: groups become small piles, piles flow in centred rows.
-function layout(list: Piece[], W: number, tight: boolean): { spots: Map<string, Spot>; H: number } {
+// How much of any piece may be hidden under the pieces laid on top of it.
+const MAX_COVER = 0.3
+const GRID = 6 // sample points per side used to measure coverage
+
+// Lay the visible pieces out as one continuous pile that fits in the box W x V (V = what is left of
+// the screen below the filters). Pieces are dropped one by one, each touching (and slightly
+// overlapping) one already on the floor, as close to the middle as it can go without hiding more
+// than MAX_COVER of anything underneath. Variations of one work are dropped in a row and pulled next
+// to each other, so they sit side by side inside the pile. If the pile does not fit, every piece is
+// shrunk a little and the pile is laid again.
+function layout(list: Piece[], W: number, V: number, tight: boolean): { spots: Map<string, Spot>; H: number } {
     const phone = W < 600
-    const S = phone ? Math.min(W * 0.42, 190) : Math.max(170, Math.min(W / 6.2, 250))
-    const spots = new Map<string, Spot>()
+    const pad = phone ? 8 : 16
+    const minS = phone ? 105 : 95 // below this the work stops being readable; the page scrolls instead
+    const maxS = phone ? Math.min(W * 0.42, 190) : 250
 
-    // groups in order of first appearance
+    // groups stay together, in order of first appearance
     const groups: Piece[][] = []
     const at = new Map<string, number>()
     for (const p of list) {
         if (!at.has(p.group)) { at.set(p.group, groups.length); groups.push([]) }
         groups[at.get(p.group)!].push(p)
     }
+    const order = groups.flat()
 
-    type Unit = { pieces: { p: Piece; dx: number; dy: number; w: number; h: number; a: number }[]; w: number; h: number }
-    const units: Unit[] = groups.map((g) => {
-        const r = rand(g[0].group + (tight ? "t" : ""))
-        const cols = Math.ceil(Math.sqrt(g.length))
-        const step = S * (tight ? 0.46 : 0.52)
-        const pieces = g.map((p, i) => {
-            const ar = p.w / p.h
-            let w = S * Math.sqrt(ar), h = S / Math.sqrt(ar)
-            const big = Math.max(w, h) / (S * 1.3)
-            if (big > 1) { w /= big; h /= big }
-            if (p.cut) { w *= 0.92; h *= 0.92 }
-            const c = i % cols, row = Math.floor(i / cols)
-            return { p, w, h, dx: c * step + (r() - 0.5) * S * 0.2, dy: row * step * 0.9 + (r() - 0.5) * S * 0.18, a: (r() - 0.5) * (tight ? 16 : 13) }
-        })
-        // unit bounds, then centre the pieces on the unit's middle
-        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
-        for (const q of pieces) { x0 = Math.min(x0, q.dx - q.w / 2); x1 = Math.max(x1, q.dx + q.w / 2); y0 = Math.min(y0, q.dy - q.h / 2); y1 = Math.max(y1, q.dy + q.h / 2) }
-        for (const q of pieces) { q.dx -= (x0 + x1) / 2; q.dy -= (y0 + y1) / 2 }
-        return { pieces, w: x1 - x0, h: y1 - y0 }
+    const BW = W - pad * 2, BH = Math.max(V - pad * 2, 200)
+    let S = Math.min(maxS, Math.max(minS, Math.sqrt((BW * BH * 0.95) / order.length)))
+    for (let tries = 0; ; tries++) {
+        const res = pile(order, W, BH, S, pad, tight, false)
+        if (res.fits) return res
+        // too many pieces to stay readable on one screen (phones): let the pile grow downwards instead
+        if (S <= minS || tries > 14) return pile(order, W, BH, phone ? W * 0.36 : S, pad, tight, true)
+        S = Math.max(minS, S * 0.95)
+    }
+}
+
+function pile(order: Piece[], W: number, BH: number, S: number, pad: number, tight: boolean, grow: boolean) {
+    const r = rand("pile" + (tight ? "t" : "") + order.length)
+    const dims = order.map((p) => {
+        const ar = p.w / p.h
+        let w = S * Math.sqrt(ar), h = S / Math.sqrt(ar)
+        const big = Math.max(w, h) / (S * 1.3)
+        if (big > 1) { w /= big; h /= big }
+        if (p.cut) { w *= 0.92; h *= 0.92 }
+        return { w, h, a: (r() - 0.5) * (tight ? 12 : 10) }
     })
 
-    // flow units into rows; negative gaps make neighbours overlap a little
-    const pad = phone ? 10 : 24
-    const gap = -S * (tight ? 0.2 : 0.08)
-    const rows: { units: Unit[]; w: number; h: number }[] = []
-    let cur: { units: Unit[]; w: number; h: number } = { units: [], w: 0, h: 0 }
-    for (const u of units) {
-        const add = (cur.units.length ? gap : 0) + u.w
-        if (cur.units.length && cur.w + add > W - pad * 2) { rows.push(cur); cur = { units: [], w: 0, h: 0 } }
-        cur.w += (cur.units.length ? gap : 0) + u.w
-        cur.h = Math.max(cur.h, u.h)
-        cur.units.push(u)
+    // distances are measured in an ellipse the shape of the box, so the pile grows into that shape
+    const ax = (W - pad * 2) / 2
+    const ay = grow ? Math.max(BH, (order.length * S * S * 0.5) / (W - pad * 2)) / 2 : BH / 2
+    const ext = (w: number, h: number, a: number) => {
+        const t = (Math.abs(a) * Math.PI) / 180
+        return [(w * Math.cos(t) + h * Math.sin(t)) / 2, (w * Math.sin(t) + h * Math.cos(t)) / 2]
     }
-    if (cur.units.length) rows.push(cur)
 
-    const r = rand("floor" + (tight ? "t" : "") + W)
-    let y = pad
-    const vgap = -S * (tight ? 0.22 : 0.1)
-    rows.forEach((row, ri) => {
-        let x = (W - row.w) / 2
-        for (const u of row.units) {
-            const cx = x + u.w / 2 + (r() - 0.5) * S * 0.1
-            const cy = y + row.h / 2 + (r() - 0.5) * Math.max(0, row.h - u.h + S * 0.15)
-            for (const q of u.pieces) spots.set(q.p.id, { x: cx + q.dx, y: cy + q.dy, w: q.w, h: q.h, a: q.a })
-            x += u.w + gap
+    type Placed = { p: Piece; x: number; y: number; w: number; h: number; a: number; hit: Uint8Array }
+    const placed: Placed[] = []
+
+    // would a piece at (x, y) push anything underneath past the coverage limit?
+    const coverOk = (x: number, y: number, w: number, h: number, lim: number) => {
+        const L = x - w / 2, R = x + w / 2, T = y - h / 2, B = y + h / 2
+        for (const q of placed) {
+            if (q.x + q.w / 2 <= L || q.x - q.w / 2 >= R || q.y + q.h / 2 <= T || q.y - q.h / 2 >= B) continue
+            let n = 0
+            for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
+                const px = q.x - q.w / 2 + ((i + 0.5) / GRID) * q.w
+                const py = q.y - q.h / 2 + ((j + 0.5) / GRID) * q.h
+                if (q.hit[i * GRID + j] || (px > L && px < R && py > T && py < B)) n++
+            }
+            if (n / (GRID * GRID) > lim) return false
         }
-        y += row.h + (ri < rows.length - 1 ? vgap : 0)
-    })
-    const H = y + pad
-
-    // keep every corner inside the floor
-    for (const sp of spots.values()) {
-        const t = (Math.abs(sp.a) * Math.PI) / 180
-        const hw = (sp.w * Math.cos(t) + sp.h * Math.sin(t)) / 2 + 4
-        const hh = (sp.w * Math.sin(t) + sp.h * Math.cos(t)) / 2 + 4
-        sp.x = Math.min(Math.max(sp.x, hw), W - hw)
-        sp.y = Math.min(Math.max(sp.y, hh), H - hh)
+        return true
     }
-    return { spots, H }
+    const stamp = (x: number, y: number, w: number, h: number) => {
+        const L = x - w / 2, R = x + w / 2, T = y - h / 2, B = y + h / 2
+        for (const q of placed) for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
+            const px = q.x - q.w / 2 + ((i + 0.5) / GRID) * q.w
+            const py = q.y - q.h / 2 + ((j + 0.5) / GRID) * q.h
+            if (px > L && px < R && py > T && py < B) q.hit[i * GRID + j] = 1
+        }
+    }
+
+    let fits = true
+    const OV = 0.16 // how far a new piece tucks under/over the one it touches
+    const T = [-1, -0.5, 0, 0.5, 1]
+    order.forEach((p, k) => {
+        const { w, h, a } = dims[k]
+        const [hw, hh] = ext(w, h, a)
+        let best: { x: number; y: number; s: number } | null = null
+        if (!placed.length) best = { x: W / 2, y: 0, s: 0 }
+        const mate = [...placed].reverse().find((q) => q.p.group === p.group)
+        for (const lim of [MAX_COVER, MAX_COVER + 0.08]) {
+            if (best) break
+            for (const q of placed) {
+                const ox = (q.w + w) / 2 - OV * Math.min(q.w, w)
+                const oy = (q.h + h) / 2 - OV * Math.min(q.h, h)
+                const cands: [number, number][] = []
+                for (const t of T) {
+                    const sy = ((t * (q.h + h)) / 2) * 0.6, sx = ((t * (q.w + w)) / 2) * 0.6
+                    cands.push([q.x - ox, q.y + sy], [q.x + ox, q.y + sy], [q.x + sx, q.y - oy], [q.x + sx, q.y + oy])
+                }
+                for (const [x, y] of cands) {
+                    if (x - hw < pad || x + hw > W - pad || (!grow && Math.abs(y) + hh > ay)) continue
+                    let sc = Math.hypot(((x - W / 2) / ax) * (grow ? 0.2 : 1), y / ay)
+                    if (mate) sc += (Math.hypot(x - mate.x, y - mate.y) / S) * 0.5
+                    if (best && sc >= best.s) continue
+                    if (!coverOk(x, y, w, h, lim)) continue
+                    best = { x, y, s: sc }
+                }
+            }
+        }
+        if (!best) { // nowhere fits: start a fresh edge just below the pile
+            fits = false
+            const bottom = Math.max(...placed.map((q) => q.y + q.h / 2))
+            best = { x: W / 2, y: bottom + h / 2 - OV * h, s: 0 }
+        }
+        stamp(best.x, best.y, w, h)
+        placed.push({ p, x: best.x, y: best.y, w, h, a, hit: new Uint8Array(GRID * GRID) })
+    })
+
+    // shift so the pile starts at the top padding
+    let y0 = Infinity, y1 = -Infinity
+    for (const q of placed) {
+        const [, hh] = ext(q.w, q.h, q.a)
+        y0 = Math.min(y0, q.y - hh); y1 = Math.max(y1, q.y + hh)
+    }
+    const spots = new Map<string, Spot>()
+    placed.forEach((q, i) => spots.set(q.p.id, { x: q.x, y: q.y - y0 + pad, w: q.w, h: q.h, a: q.a, z: i + 1 }))
+    return { spots, H: y1 - y0 + pad * 2, fits }
 }
 
 export default function ConduitFloor() {
     const [cat, setCat] = useState<Cat | "all">("all")
     const [W, setW] = useState(0)
+    const [V, setV] = useState(0) // screen height left below the filters
     const [open, setOpen] = useState<number | null>(null)
     const [top, setTop] = useState<Record<string, number>>({})
     const floor = useRef<HTMLDivElement>(null)
@@ -110,14 +167,19 @@ export default function ConduitFloor() {
     useLayoutEffect(() => {
         const el = floor.current
         if (!el) return
-        const ro = new ResizeObserver(() => setW(el.clientWidth))
+        const measure = () => {
+            setW(el.clientWidth)
+            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 16)
+        }
+        const ro = new ResizeObserver(measure)
         ro.observe(el)
-        setW(el.clientWidth)
-        return () => ro.disconnect()
+        window.addEventListener("resize", measure)
+        measure()
+        return () => { ro.disconnect(); window.removeEventListener("resize", measure) }
     }, [])
 
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
-    const { spots, H } = useMemo(() => (W ? layout(shown, W, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, cat])
+    const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
     const counts = useMemo(() => Object.fromEntries(CATS.map((c) => [c, PIECES.filter((p) => p.cat === c).length])), [])
 
     const raise = (id: string) => setTop((t) => ({ ...t, [id]: Math.max(100, ...Object.values(t)) + 1 }))
@@ -158,7 +220,7 @@ export default function ConduitFloor() {
                         <button
                             key={p.id}
                             className={s.piece + (p.cut ? " " + s.cut : " " + s.paper) + (on ? "" : " " + s.out)}
-                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2}px, ${at.y - at.h / 2}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || n + 1 }}
+                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2}px, ${at.y - at.h / 2}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1 }}
                             onClick={() => { raise(p.id); setOpen(i) }}
                             tabIndex={on ? 0 : -1}
                             aria-hidden={!on || undefined}

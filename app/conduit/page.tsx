@@ -8,8 +8,9 @@ export default function Conduit() {
     return (
         <>
             <Nav />
-            <main style={{ padding: "96px 0 0" }}>
-                <h1 className="big-head" style={{ padding: "0 var(--side) 20px" }}>conduit</h1>
+            <main style={{ padding: "84px 0 0" }}>
+                {/* no visible title (the navbar already says conduit); kept for screen readers */}
+                <h1 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>conduit</h1>
                 <ConduitFloor />
             </main>
         </>

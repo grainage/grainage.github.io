@@ -161,6 +161,7 @@ export default function ConduitFloor() {
     const [cat, setCat] = useState<Cat | "all">("all")
     const [W, setW] = useState(0)
     const [V, setV] = useState(0) // screen height left for the pile, above the filter bar
+    const [vw, setVw] = useState(0) // window width; wide screens open pieces in a side panel
     const [open, setOpen] = useState<number | null>(null)
     const [top, setTop] = useState<Record<string, number>>({})
     const floor = useRef<HTMLDivElement>(null)
@@ -170,6 +171,7 @@ export default function ConduitFloor() {
         if (!el) return
         const measure = () => {
             setW(el.clientWidth)
+            setVw(window.innerWidth)
             setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 84)
         }
         const ro = new ResizeObserver(measure)
@@ -182,6 +184,7 @@ export default function ConduitFloor() {
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
     const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
 
+    const wide = vw >= 900
     const raise = (id: string) => setTop((t) => ({ ...t, [id]: Math.max(100, ...Object.values(t)) + 1 }))
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)), [shown.length])
 
@@ -193,26 +196,28 @@ export default function ConduitFloor() {
             if (e.key === "ArrowLeft") step(-1)
         }
         window.addEventListener("keydown", key)
-        document.body.style.overflow = "hidden"
+        if (!wide) document.body.style.overflow = "hidden"
         return () => { window.removeEventListener("keydown", key); document.body.style.overflow = "" }
-    }, [open, step])
+    }, [open, step, wide])
 
     const cur = open !== null ? shown[open] : null
+    // on wide screens the open piece sits in a panel on the right and the pile re-lays itself in the space left
+    const panelW = Math.round(Math.min(vw * 0.36, 620))
 
     return (
         <>
-            {/* the description doubles as the filter: each folder word picks that pile; it floats at the bottom of the screen */}
-            <p className={s.bar} role="group" aria-label="Filter by folder">
-                smaller projects and one-offs:{" "}
-                {CATS.map((c, i) => (
-                    <span key={c}>
-                        <button className={s.word} aria-pressed={cat === c} onClick={() => setCat(cat === c ? "all" : c)}>{NOUN[c]}</button>
-                        {i < CATS.length - 2 ? ", " : i === CATS.length - 2 ? " and " : "."}
-                    </span>
-                ))}
-                {cat !== "all" && <> <button className={s.word + " " + s.clear} onClick={() => setCat("all")}>show all {PIECES.length}</button></>}
-            </p>
-            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H }}>
+            {/* bottom bar: the description in one capsule, then one capsule per folder */}
+            <div className={s.bar}>
+                <span className={s.desc}>smaller projects and one-offs</span>
+                <div className={s.chips} role="group" aria-label="Filter by folder">
+                    {(["all", ...CATS] as const).map((c) => (
+                        <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => setCat(c)}>
+                            {c === "all" ? "all" : NOUN[c]}
+                        </button>
+                    ))}
+                </div>
+            </div>
+            <div ref={floor} className={s.floor + (W ? " " + s.ready : "")} style={{ height: H, marginRight: cur && wide ? `calc(var(--side) + ${panelW + 24}px)` : undefined }}>
                 {PIECES.map((p, n) => {
                     const sp = spots.get(p.id)
                     const on = !!sp
@@ -238,9 +243,18 @@ export default function ConduitFloor() {
             </div>
 
             {cur && (
-                <div className={s.box} role="dialog" aria-modal="true" aria-label={cur.title} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
+                <div
+                    className={wide ? s.panel : s.box}
+                    style={wide ? { width: panelW } : undefined}
+                    role="dialog"
+                    aria-modal={!wide}
+                    aria-label={cur.title}
+                    onClick={(e) => { if (!wide && e.target === e.currentTarget) setOpen(null) }}
+                >
                     <button className={s.close} onClick={() => setOpen(null)}>close</button>
-                    <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />
+                    <div className={s.frame}>
+                        <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />
+                    </div>
                     <div className={s.boxbar}>
                         <span>{cur.title}</span>
                         <span className="muted">{cur.cat}</span>

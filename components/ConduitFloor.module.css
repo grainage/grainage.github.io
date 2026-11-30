@@ -69,6 +69,10 @@
 .desc { font-size: 12px; line-height: 1.4; color: var(--lesser-white); text-align: left; max-width: 300px; padding: 0 12px 0 0; text-shadow: 0 0 6px var(--almost-black), 0 0 12px var(--almost-black); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { border: 1px solid #4a4a4a; color: var(--almost-white); font-family: inherit; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.reset { display: none; align-items: center; gap: 6px; margin-left: 6px; padding: 8px 4px 8px 14px; border: 0; border-left: 1px solid #4a4a4a; background: none; color: var(--almost-white); font: inherit; font-size: 13px; cursor: pointer; transition: color .15s, opacity .15s; }
+.reset:hover:not(:disabled) { color: var(--rudra-blue); }
+.reset:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .reset { display: inline-flex; } }
 .chip:hover { border-color: var(--almost-white); }
 .chip[aria-pressed="true"] { background: var(--almost-white); color: var(--almost-black); border-color: var(--almost-white); }
 @media (max-width: 600px) {

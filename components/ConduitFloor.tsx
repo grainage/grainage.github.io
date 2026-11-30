@@ -206,6 +206,15 @@ export default function ConduitFloor() {
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
     useEffect(() => setMoved({}), [cat, W]) // a new layout (folder or width change) starts tidy again
     useEffect(() => setOpen(null), [cat]) // a new folder starts with nothing open
+    // Changing folder while a piece is open: the pile's slide-aside is dropped in the same frame, without
+    // animating, so it doesn't fight the pieces moving to their new places.
+    useLayoutEffect(() => {
+        const el = floor.current
+        if (!el) return
+        el.style.transition = "none"
+        const id = requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = "" }))
+        return () => cancelAnimationFrame(id)
+    }, [cat])
     const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
 
     const wide = vw >= 900
@@ -284,7 +293,7 @@ export default function ConduitFloor() {
                 <span className={s.desc}>a channel, a means of transmission, a medium of play and energy, a collection of smaller projects and one-offs<span className={s.hint}>, drag them around</span></span>
                 <div className={s.chips} role="group" aria-label="Filter by folder">
                     {(["all", ...CATS] as const).map((c) => (
-                        <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => setCat(c)}>
+                        <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => { setOpen(null); setCat(c) }}>
                             {c === "all" ? "all" : NOUN[c]}
                         </button>
                     ))}

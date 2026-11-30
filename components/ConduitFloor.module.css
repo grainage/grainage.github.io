@@ -1,0 +1,46 @@
+/* Conduit floor. Pieces are absolutely placed by ConduitFloor.tsx; motion is transform + opacity only. */
+.filters { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 var(--side) 18px; }
+.filter { background: none; border: 0; padding: 0; color: var(--lesser-white); font: inherit; font-size: 18px; line-height: 1.2; cursor: pointer; transition: color .2s; }
+.filter sup { font-size: 10px; margin-left: 2px; }
+.filter:hover { color: var(--almost-white); }
+.filter[aria-pressed="true"] { color: var(--almost-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.floor { position: relative; margin: 0 var(--side); isolation: isolate; opacity: 0; transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.ready { opacity: 1; }
+.piece {
+  position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: inherit; cursor: zoom-in;
+  transform-origin: 50% 50%;
+  transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .45s ease;
+}
+.piece img { display: block; width: 100%; height: auto; transition: transform .2s ease; }
+.paper img { box-shadow: 0 2px 3px rgba(0,0,0,.45), 0 10px 22px rgba(0,0,0,.4); background: rgb(28,28,28); }
+.cut img { filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.piece:hover, .piece:focus-visible { z-index: 9999 !important; outline: none; }
+.piece:hover img, .piece:focus-visible img { transform: scale(1.04); }
+.out { opacity: 0; pointer-events: none; }
+
+/* caption on hover, riding with the piece */
+.tag {
+  position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap;
+  font-size: 12px; font-weight: 700; line-height: 1; color: var(--almost-white);
+  background: var(--almost-black); padding: 4px 6px; opacity: 0; transition: opacity .15s; pointer-events: none;
+}
+.piece:hover .tag, .piece:focus-visible .tag { opacity: 1; }
+@media (hover: none) { .tag { display: none; } }
+
+/* large view */
+.box {
+  position: fixed; inset: 0; z-index: 50; background: rgba(13,13,13,.97);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 60px var(--side) 24px;
+}
+.big { max-width: 100%; max-height: calc(100vh - 140px); max-height: calc(100svh - 140px); width: auto; height: auto; object-fit: contain; cursor: e-resize; }
+.boxbar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; font-size: 14px; font-weight: 700; }
+.nav { display: flex; gap: 16px; margin-left: 12px; }
+.nav button, .close { background: none; border: 0; padding: 0; color: var(--almost-white); font: inherit; cursor: pointer; }
+.nav button:hover, .close:hover { color: var(--rudra-blue); }
+.close { position: absolute; top: 18px; right: var(--side); font-size: 14px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece, .piece img, .floor { transition: none; }
+}

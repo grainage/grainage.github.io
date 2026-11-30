@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
-import SiteAnalytics from "@/components/SiteAnalytics"
 
 export const metadata: Metadata = {
     title: { default: "Rudra Karpe", template: "%s · Rudra Karpe" },
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </head>
             <body>
                 {children}
-                <SiteAnalytics />
             </body>
         </html>
     )

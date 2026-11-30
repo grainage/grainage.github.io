@@ -191,7 +191,10 @@ export default function ConduitFloor() {
             setVw(window.innerWidth)
             const room = (bar.current?.offsetHeight || 44) + 40
             setBarH(room)
-            setV(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - room)
+            // measure the floor's untransformed top: while a piece is open the pile is slid/scaled with a
+            // transform, and measuring that would feed back into the layout and make the pile jump around
+            const ty = new DOMMatrixReadOnly(getComputedStyle(el).transform === "none" ? undefined : getComputedStyle(el).transform).m42
+            setV(window.innerHeight - (el.getBoundingClientRect().top - ty + window.scrollY) - room)
         }
         const ro = new ResizeObserver(measure)
         ro.observe(el)
@@ -202,6 +205,7 @@ export default function ConduitFloor() {
 
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
     useEffect(() => setMoved({}), [cat, W]) // a new layout (folder or width change) starts tidy again
+    useEffect(() => setOpen(null), [cat]) // a new folder starts with nothing open
     const { spots, H } = useMemo(() => (W ? layout(shown, W, V, cat !== "all") : { spots: new Map<string, Spot>(), H: 600 }), [shown, W, V, cat])
 
     const wide = vw >= 900

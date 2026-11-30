@@ -19,7 +19,7 @@ const blocks = [
 const MOVE = 1100, STAGGER = 120, HOLD_IN = 1300, HOLD_OUT = 700
 // The move is drawn on a stepped clock, like hand-shot animation: FPS frames a second and
 // a little jitter on each frame in between, so it reads as made, not tweened.
-const FPS = 12, JITTER = 0.012
+const FPS = 15, JITTER = 0.012
 const ease = (p: number) => 1 - Math.pow(1 - p, 3)
 
 export default function PcWordmark({ width = "32%" }: { width?: string }) {

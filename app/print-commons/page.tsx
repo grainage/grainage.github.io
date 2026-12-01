@@ -26,6 +26,7 @@ export default function PrintCommons() {
                 desc="A small publishing house for independent zines and experimental print, made by and for artists, designers and writers. I designed its identity: a folding-zine logomark, wordmark and print-inspired palette."
                 descClass="medium-head"
                 facts={["year\ntype", "2026\nvisual identity"]}
+                practice="logo construction, typography"
             />
 
             {/* Every caption sits CAP under its content; sections are SEC apart, so each label

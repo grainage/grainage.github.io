@@ -26,6 +26,7 @@ export default function PaulaScher() {
                 title="Magazine - Paula Scher"
                 desc={"The final assignment for the Typography course during my 2nd year briefed us to select from a list of designers, and create a magazine/booklet showcasing their work and their style. \n\nI was heavily inspired by Paula Scher's Public Theater visual identity, and drew from it a modular and exciting playground of letterforms and copywriting."}
                 facts={["year\ntype", "2025\npublication"]}
+                practice="typography, image manipulation"
             />
 
             <section className={s.col} style={{ gap: 41, padding: "43px var(--side) 0" }}>

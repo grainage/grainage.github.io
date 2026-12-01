@@ -290,7 +290,7 @@ export default function ConduitFloor() {
         <>
             {/* bottom bar: the description in one capsule, then one capsule per folder */}
             <div ref={bar} className={s.bar}>
-                <span className={s.desc}>a channel, a means of transmission, a medium of play and energy, a collection of smaller projects and one-offs<span className={s.hint}>, drag them around</span></span>
+                <span className={s.desc}>a channel, a means of transmission, a medium of play and energy, <span className={s.lead}>a collection of smaller projects and one-offs</span><span className={s.hint}>, drag them around</span></span>
                 <div className={s.chips} role="group" aria-label="Filter by folder">
                     {(["all", ...CATS] as const).map((c) => (
                         <button key={c} className={s.chip} aria-pressed={cat === c} onClick={() => { setOpen(null); setCat(c) }}>

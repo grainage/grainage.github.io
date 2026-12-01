@@ -26,16 +26,26 @@ export function Hero({ src, ratio = 1692 / 1030, position = "center", alt = "" }
     )
 }
 
-/** Title / description / facts row. `facts` is [labels, values]. */
-export function Info({ title, titleClass = "bigish-head", desc, descClass = "body-text", descWidth = 344, facts, extra }: {
+/** Label for the skills line on every project. Rename here and it changes everywhere. */
+export const PRACTICE_LABEL = "practice"
+
+/** Title / description / facts row. `facts` is [labels, values]: one line per label,
+ *  except the last label, which takes all remaining value lines (e.g. collaborators).
+ *  `practice` adds a line after "type". */
+export function Info({ title, titleClass = "bigish-head", desc, descClass = "body-text", descWidth = 344, facts, practice, extra }: {
     title: React.ReactNode
     titleClass?: string
     desc: string
     descClass?: string
     descWidth?: number
     facts: [string, string]
+    practice?: string
     extra?: React.ReactNode
 }) {
+    const labels = facts[0].split("\n")
+    const values = facts[1].split("\n")
+    const rows: [string, string][] = labels.map((l, i) => [l, i < labels.length - 1 ? values[i] : values.slice(i).join("\n")])
+    if (practice) rows.splice(Math.min(2, rows.length), 0, [PRACTICE_LABEL, practice])
     return (
         <section className="info">
             <div className="info-title" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -43,10 +53,14 @@ export function Info({ title, titleClass = "bigish-head", desc, descClass = "bod
                 {extra}
             </div>
             <p className={"info-desc lines " + descClass} style={{ width: descWidth, maxWidth: "100%" }}>{desc}</p>
-            <div className="info-facts">
-                <p className="medium-head lines">{facts[0]}</p>
-                <p className="medium-head lines">{facts[1]}</p>
-            </div>
+            <dl className="info-facts medium-head">
+                {rows.map(([l, v]) => (
+                    <div key={l} style={{ display: "contents" }}>
+                        <dt>{l}</dt>
+                        <dd className="lines">{v}</dd>
+                    </div>
+                ))}
+            </dl>
         </section>
     )
 }

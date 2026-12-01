@@ -30,6 +30,7 @@ export default function Jump() {
                 desc={"I spent the summer of '26 with a graffiti artist in Pune, with the intention to witness and learn graffiti culture. JUMP took me around the city, I absorbed his process and his way of life.\n\nThe intersection of graffiti and design is something that has always intrigued me. This was an attempt to close that gap, and to open my eyes wider to both mediums of expression."}
                 descWidth={373}
                 facts={["year\ntype\ncollaborators", "2026\nlettering, graffiti\nJUMP"]}
+                practice="lettering, typography, documentation"
             />
 
             <section className={s.row + " " + s.rowPhone} style={{ gap: "6.75%", padding: "135px 24px 69px" }}>

@@ -19,6 +19,7 @@ export default function HomerCatalog() {
                     desc={"homer is Frank Ocean's independent luxury jewelry brand. This project is a conceptual product catalog for two of its collections. \n\nI meticulously went through their existing catalogs to understand their visual style and copywriting approach, and re-created it with my own twist(s)."}
                     descClass="medium-head"
                     facts={["year\ntype", "2026\npublication"]}
+                    practice="copywriting, reconstruction, layout"
                 />
             </div>
 

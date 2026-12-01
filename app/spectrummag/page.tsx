@@ -20,6 +20,7 @@ export default function Spectrum() {
                 title="Spectrum Magazine"
                 desc={"A collaboration amongst 4 teenagers, figuring out their lives, wanting to breathe their thoughts out into the aether. We came up with subject matter we wanted to write about, and wrote our own pieces.\n\nAn extremely raw, young and unpolished body of work, with none of us having any particular design sense. Just the excruciating need to write, and be heard."}
                 facts={["year\ntype\ncollaborators", "2023\nwriting, publication\nRudra Karpe\nParth Joshi\nAbhik Gupta\nAryan Verulkar"]}
+                practice="writing, image manipulation, photography"
             />
             {/* The zine out in the world: making it, the two issues, the city, people reading it */}
             <section className={s.col} style={{ padding: "100px var(--side) 0" }}>

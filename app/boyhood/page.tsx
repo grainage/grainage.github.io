@@ -32,6 +32,7 @@ export default function Boyhood() {
                 descClass="medium-head"
                 descWidth={428}
                 facts={["year\ntype\ncover by", "2023 - 2025\nwriting, publication\nParth Joshi"]}
+                practice="photography, writing, poetry, layout, typography"
             />
             <div className={s.row} style={{ padding: "0 var(--side) 40px" }}>
                 <Download />

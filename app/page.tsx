@@ -7,7 +7,7 @@ import styles from "./home.module.css"
 
 type Card = { title: string; category: string; href?: string; image?: string; pos?: string }
 
-// Even 4-column grid, same order as the Framer grid: two full rows of four.
+// Even 4-column grid, same order as the Framer grid: four full rows of four (placeholders fill it out).
 // pos mirrors each Framer tile's image position (object-position).
 const cards: Card[] = [
     { title: "homer catalog", category: "publication", href: "/homer-catalog", image: "dLMpDhCYuqi9V5j0tNlfXDqtI.jpg" },
@@ -17,6 +17,14 @@ const cards: Card[] = [
     { title: "spectrum mag", category: "publication", href: "/spectrummag", image: "QLPPLRwJPWGMS9c5QAbi1nWnCI.jpg", pos: "center bottom" },
     { title: "JUMP the turnstile", category: "lettering, graffiti", href: "/jumptheturnstile", image: "vKbg2yWzJjgY3vlcwaPvHVDmts4.jpg", pos: "right center" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-for-catharsis-cover.webp" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
+    { title: "project title", category: "category" },
     { title: "project title", category: "category" },
 ]
 

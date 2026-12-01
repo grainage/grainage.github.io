@@ -58,5 +58,6 @@ export const PIECES: Piece[] = [
     { id: "type-sketch-02", title: "type sketch", cat: "type-fun", group: "type sketch", w: 640, h: 640 },
     { id: "say-im-still-there", title: "say i'm still there", cat: "type-fun", group: "say i'm still there", w: 640, h: 640 },
     { id: "newgraintag", title: "newgraintag", cat: "type-fun", group: "newgraintag", w: 552, h: 640, cut: true },
+    { id: "lsg", title: "lsg", cat: "type-fun", group: "lsg", w: 640, h: 230, cut: true },
     { id: "elias-hanzer-handstyle", title: "elias hanzer, handstyle", cat: "type-fun", group: "elias hanzer, handstyle", w: 640, h: 640 },
 ]

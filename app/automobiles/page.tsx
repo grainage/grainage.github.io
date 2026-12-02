@@ -42,9 +42,9 @@ export default function Automobiles() {
             <Info
                 title="automobiles"
                 desc={rag([
-                    ["Placeholder description: where and", "when these were shot, and what drew", "you to these cars."],
+                    ["One of my favorite hobbies is spotting", "cars in the cities I visit. This is a", "small yet growing collection of cars", "and automobiles that I love."],
                 ])}
-                facts={["year\ntype", "xxxx\nphotography"]}
+                facts={["year\ntype", "2023 – current\nphotography"]}
                 practice="photography, photo editing"
             />
             <section className={s.col} style={{ gap: 24, padding: "100px var(--side) 0" }}>

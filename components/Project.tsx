@@ -45,7 +45,7 @@ export const PRACTICE_LABEL = "practice"
 export function Info({ title, titleClass = "bigish-head", desc, descClass = "body-text", descWidth = 344, facts, practice, extra }: {
     title: React.ReactNode
     titleClass?: string
-    desc: string
+    desc: React.ReactNode
     descClass?: string
     descWidth?: number
     facts: [string, string]

@@ -14,6 +14,8 @@ type Filter = (typeof FILTERS)[number]
 
 export default function HomeGrid({ cards }: { cards: Card[] }) {
     const [filter, setFilter] = useState<Filter>("all")
+    // Bumped on each filter click: remounts the grid so the tiles fade in (not on first load)
+    const [changes, setChanges] = useState(0)
     const shown = cards.map((c, i) => ({ c, i })).filter(({ c }) => filter === "all" || (!!c.href && c.category.split(/,\s*/).includes(filter)))
     return (
         <>
@@ -22,12 +24,12 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                     {FILTERS.map((f) => (
                         <li key={f}>
                             <button type="button" className={styles.filter + (f === filter ? " " + styles.filterOn : "")}
-                                aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>
+                                aria-pressed={f === filter} onClick={() => { if (f !== filter) { setFilter(f); setChanges((n) => n + 1) } }}>{f}</button>
                         </li>
                     ))}
                 </ul>
-                <div className={styles.grid}>
-                    {shown.map(({ c, i }) => {
+                <div key={changes} className={styles.grid}>
+                    {shown.map(({ c, i }, k) => {
                         // Print Commons plays its logo fold instead of the still image
                         const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.video ? (
                             <video src={m(c.video)} poster={c.image ? m(c.image) : undefined} autoPlay muted loop playsInline aria-label={c.title} className="fill-img" />
@@ -35,7 +37,8 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                             <img src={m(c.image)} alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
                         ) : null
                         return (
-                            <div key={i} className={styles.card}>
+                            <div key={i} className={styles.card + (changes ? " " + styles.cardIn : "")}
+                                style={changes ? { animationDelay: Math.min(k, 8) * 30 + "ms" } : undefined}>
                                 {c.href ? (
                                     <Link href={c.href} className={styles.image}>{img}</Link>
                                 ) : (

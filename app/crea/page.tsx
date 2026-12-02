@@ -1,0 +1,29 @@
+import { HeroVideo, Info, Label, ProjectPage } from "@/components/Project"
+import FilmPlayer from "@/components/FilmPlayer"
+import { m } from "@/lib/media"
+import s from "../project.module.css"
+
+export const metadata = { title: "crea 06" }
+
+export default function Crea() {
+    return (
+        <ProjectPage>
+            <HeroVideo src="crea-hero.mp4" poster="crea-hero-poster.webp" ratio={1776 / 1080}
+                alt="Muted loop: a hand reaching up in warm light above a screen, with the words “crea 06 is happening”" />
+            <Info
+                title="crea 06"
+                desc={"Placeholder description. What crea is, what the film was for, and what I did on it.\n\nA second line about how it was shot and edited."}
+                descWidth={373}
+                facts={["year\ntype\nrole", "2025\nfilm\nrole"]}
+                practice="shooting, editing and color grading"
+            />
+            <section className={s.col} style={{ gap: 96, padding: "87px 24px 120px" }}>
+                <figure style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, width: 1000, maxWidth: "100%", margin: 0 }}>
+                    <FilmPlayer name="crea-film-1" poster={m("crea-film-1-poster.webp")} ratio="16 / 9"
+                        alt="Film of crea 06: students at talks, laptops and a packed room, in warm colour and black and white" />
+                    <figcaption><Label>crea is happening</Label></figcaption>
+                </figure>
+            </section>
+        </ProjectPage>
+    )
+}

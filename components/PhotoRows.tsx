@@ -7,7 +7,7 @@ export type Photo = { thumb: string; full: string; w: number; h: number; alt: st
 /** Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
  *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
  *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
-export default function PhotoRows({ photos, rows, maxWidth = 1400 }: { photos: Photo[]; rows: number[]; maxWidth?: number }) {
+export default function PhotoRows({ photos, rows, maxWidth = 1720 }: { photos: Photo[]; rows: number[]; maxWidth?: number }) {
     const [open, setOpen] = useState<number | null>(null)
     const close = useCallback(() => setOpen(null), [])
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])

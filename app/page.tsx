@@ -17,7 +17,7 @@ const cards: Card[] = [
     { title: "spectrum mag", category: "publication", href: "/spectrummag", image: "QLPPLRwJPWGMS9c5QAbi1nWnCI.jpg", pos: "center bottom" },
     { title: "JUMP the turnstile", category: "lettering, graffiti", href: "/jumptheturnstile", image: "vKbg2yWzJjgY3vlcwaPvHVDmts4.jpg", pos: "right center" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-for-catharsis-cover.webp" },
-    { title: "modus", category: "film", href: "/modus", image: "modus-hero-poster.webp", video: "modus-tile.mp4" },
+    { title: "modus 07", category: "film", href: "/modus", image: "modus-hero-poster.webp", video: "modus-tile.mp4" },
     { title: "project title", category: "category" },
     { title: "project title", category: "category" },
     { title: "project title", category: "category" },

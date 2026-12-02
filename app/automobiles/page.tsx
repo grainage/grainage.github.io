@@ -38,7 +38,7 @@ function toPhoto({ n, w, h, alt }: { n: string; w: number; h: number; alt: strin
 export default function Automobiles() {
     return (
         <ProjectPage>
-            <Hero src="auto-jag-e.webp" ratio={3 / 2} alt="A red Jaguar E-Type at a car meet, people watching from behind" />
+            <Hero src="auto-pullman-bw.webp" ratio={3 / 2} alt="A Mercedes 600 Pullman at a car meet, in black and white" />
             <Info
                 title="automobiles"
                 desc={rag([

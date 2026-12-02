@@ -1,15 +1,11 @@
-.main { padding: 156px 50px 86px; }
+.main { padding: 66px 50px 86px; }
 
-/* Filters: one row of grey words at the right, level with the intro's last line and right above
-   the grid. The active one is white (like the nav). Narrower desktops: the same row in the gap
-   under the intro; phones: two rows of three above the grid (below). */
-.filters { position: absolute; top: 115px; right: 50px; z-index: 4; margin: 0; padding: 0; list-style: none;
-  display: flex; gap: 20px; font-weight: 400; font-size: 13px; line-height: 1.4em; }
+/* Filters: one row of small grey words at the top right, under "contact" in the nav and right above
+   the grid. The active one is white (like the nav). Phones: two rows of three (below). */
+.filters { margin: 0 0 14px; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 20px;
+  font-weight: 400; font-size: 13px; line-height: 1.4em; }
 .filter { background: none; border: 0; padding: 0; font: inherit; color: #8c8c8c; cursor: pointer; transition: color .15s; text-align: left; }
 .filter:hover, .filterOn { color: var(--almost-white); }
-@media (max-width: 1199.98px) {
-  .filters { top: 116px; }
-}
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 /* After a filter click the tiles fade up a few pixels, one after another */
@@ -22,8 +18,8 @@
 
 /* Phone: one column all the way down */
 @media (max-width: 809.98px) {
-  .main { padding: 200px 16px 60px; }
+  .main { padding: 84px 16px 60px; }
   .grid { display: flex; flex-direction: column; gap: 16px; }
   /* Phone: the filters sit above the grid in two rows of three */
-  .filters { position: static; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 20px; margin: 0 0 20px; }
+  .filters { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 20px; margin: 0 0 20px; }
 }

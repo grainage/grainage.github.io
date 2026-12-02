@@ -1,5 +1,4 @@
 import Nav from "@/components/Nav"
-import Intro from "@/components/Intro"
 import HomeGrid, { type Card } from "@/components/HomeGrid"
 
 // Even 4-column grid, same order as the Framer grid: four full rows of four (placeholders fill it out).
@@ -26,8 +25,7 @@ const cards: Card[] = [
 export default function Home() {
     return (
         <>
-            <Nav reveal />
-            <Intro />
+            <Nav />
             <HomeGrid cards={cards} />
         </>
     )

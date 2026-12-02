@@ -1,5 +1,5 @@
 /* ---------- Fonts ----------
-   Neue Haas Unica Pro (body text) and Array (desktop nav, home intro) are licensed web fonts,
+   Neue Haas Unica Pro (body text) and Array (desktop nav, about text) are licensed web fonts,
    bundled from /public/fonts. */
 @font-face {
   font-family: "Neue Haas Unica Pro";
@@ -118,8 +118,6 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .nav .nav-item { color: #8c8c8c; transition: color .15s; }
 .nav a.nav-item:hover, .nav .nav-on { color: var(--almost-white); }
 
-.intro { left: 50px; width: 769px; max-width: 85%; }
-@media (max-width: 809.98px) { .intro { left: 16px; width: 91.79%; max-width: none; } }
 
 /* ---------- Shared project page pieces ---------- */
 .page { padding-top: 50px; }

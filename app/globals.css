@@ -133,6 +133,9 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 }
 .info-title { flex: none; }
 .info-desc { width: 344px; flex: none; text-wrap: pretty; text-wrap: balance; } /* even rag, no orphans */
+/* hand-set line breaks in a description; dropped on narrow phones where the column is narrower */
+.info-desc .rag { display: inline; }
+@media (max-width: 399.98px) { .info-desc .rag { display: none; } }
 .info-facts { display: grid; grid-template-columns: auto auto; column-gap: 50px; flex: none; margin: 0; }
 .info-facts dt, .info-facts dd { margin: 0; }
 .info-facts dd { max-width: 15em; text-wrap: pretty; }

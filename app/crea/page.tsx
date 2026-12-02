@@ -12,9 +12,9 @@ export default function Crea() {
                 alt="Muted loop: a hand reaching up in warm light above a screen, with the words “crea 06 is happening”" />
             <Info
                 title="crea 06"
-                desc={"Placeholder description. What crea is, what the film was for, and what I did on it.\n\nA second line about how it was shot and edited."}
+                desc={"CREA 06 was moving at full speed. I’m a communication design student, and I ended up at one of their meetings through friends. Nobody was really documenting all that momentum, so I stepped in and had a little fun. This is an unofficial teaser I made out of boredom.\n\nCREA is the annual industrial design fest at Karnavati University. Its 2025 theme was “hypersense”."}
                 descWidth={373}
-                facts={["year\ntype\nrole", "2025\nfilm\nrole"]}
+                facts={["year\ntype", "2025\nfilm"]}
                 practice="shooting, editing and color grading"
             />
             <section className={s.col} style={{ gap: 96, padding: "87px 24px 120px" }}>

@@ -11,8 +11,10 @@ const spreads = [
     "Oe1GwyALjrDeVgW76ygsOwQ.jpg", "7oMr9uqdwvc6STgHPhjIgNQG6Q.jpg", "rjIXK12XzfSfovgqY5oPxPfCk.jpg", "QgJjyGtXSjLDDfWtSIPQthHxAI.jpg",
 ]
 
-// Spreads in a 2-column grid; click one to see it full size (previous / next / close).
-const SPREADS: Photo[] = spreads.map((f, i) => ({ thumb: m(f), full: m(f), w: 2048, h: 1448, alt: "Boyhood spread " + (i + 1) }))
+// Spreads in a 2-column grid (2048 px files); click one to see it full size at 3600 px (previous / next / close).
+const SPREADS: Photo[] = spreads.map((f, i) => ({
+    thumb: m(f), full: m(`boyhood-spread-${String(i + 1).padStart(2, "0")}.webp`), w: 2048, h: 1448, alt: "Boyhood spread " + (i + 1),
+}))
 
 // Plain link instead of the Framer "Download" add-on: same label, white text, Rudra Blue on hover.
 function Download() {

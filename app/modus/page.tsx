@@ -15,13 +15,13 @@ export default function Modus() {
     return (
         <ProjectPage>
             <HeroVideo src="modus-hero.mp4" poster="modus-hero-poster.webp" ratio={1920 / 1167}
-                alt="Muted loop: the line 'wir sind alle künstler' drifts over a dark street and the red modus 7 mark stamps in" />
+                alt="Muted loop: a hand with a spray can under red light, then the line “wir sind alle künstler” and the red modus 7 mark" />
             <Info
                 title="modus 07"
                 desc={"modus is Karnavati University’s annual, student-led communication design fest. For modus 07, themed “design underground”, I was co-art director: I curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
                 descWidth={373}
                 facts={["year\ntype\nrole", "2025\nfilm\nco-art director"]}
-                practice="art direction, filmmaking and editing"
+                practice="art direction, shooting, editing and color grading"
             />
             <section className={s.col} style={{ gap: 96, padding: "87px 24px 120px" }}>
                 {FILMS.map((f) => (

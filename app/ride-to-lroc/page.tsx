@@ -45,7 +45,7 @@ export default function RideToLroc() {
             <Info
                 title="ride to LROC"
                 desc={rag([
-                    ["The Ahmedabad chapter of the Indian", "Bull Riders Motorcycle Club (IBRMC)", "rode out to the Little Rann of Kutch,", "about 100 km from the city. I joined", "them as a pillion to document the ride."],
+                    ["The Ahmedabad chapter of the Indian", "Bull Riders Motorcycle Club (IBRMC)", "rode out to the Little Rann of Kutch,", "about 200 km from the city. I joined", "them as a pillion to document the ride."],
                 ])}
                 facts={["year\ntype\nrole\nclub", "2025\nphotography\npillion, documentation\nIBRMC, Ahmedabad chapter"]}
                 practice="photography, photo editing"

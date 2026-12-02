@@ -4,12 +4,12 @@
    Grey words, the active one white (like the nav). Wide screens: two columns of three;
    narrower desktops: one row above the grid; phones: two rows of three above the grid (below). */
 .filters { position: absolute; top: 66px; right: 50px; z-index: 4; margin: 0; padding: 0; list-style: none;
-  display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 32px;
-  font-weight: 400; font-size: 18px; line-height: 1.3em; }
+  display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 24px;
+  font-weight: 400; font-size: 13px; line-height: 1.4em; }
 .filter { background: none; border: 0; padding: 0; font: inherit; color: #8c8c8c; cursor: pointer; transition: color .15s; text-align: left; }
 .filter:hover, .filterOn { color: var(--almost-white); }
 @media (max-width: 1199.98px) {
-  .filters { top: 110px; display: flex; gap: 24px; font-size: 16px; }
+  .filters { top: 116px; display: flex; gap: 20px; }
 }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -22,5 +22,5 @@
   .main { padding: 200px 16px 60px; }
   .grid { display: flex; flex-direction: column; gap: 16px; }
   /* Phone: the filters sit above the grid in two rows of three */
-  .filters { position: static; display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: none; grid-auto-flow: row; justify-content: start; gap: 4px 24px; margin: 0 0 24px; }
+  .filters { position: static; display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: none; grid-auto-flow: row; justify-content: start; gap: 2px 20px; margin: 0 0 20px; }
 }

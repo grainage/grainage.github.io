@@ -9,7 +9,7 @@ export default function Crea() {
     return (
         <ProjectPage>
             <HeroVideo src="crea-hero.mp4" poster="crea-hero-poster.webp" ratio={1776 / 1080}
-                alt="Muted loop: a hand reaching up in warm light above a screen, with the words “crea 06 is happening”" />
+                alt="Muted loop: a student glancing at the camera in orange light, laptops in a busy room, a close-up of an eye, and a speaker grinning up at the camera" />
             <Info
                 title="crea 06"
                 desc={<>{"CREA 06 was moving at full speed. I’m"} <br className="rag" />{"a communication design student, and I"} <br className="rag" />{"ended up at one of their meetings through"} <br className="rag" />{"friends. Nobody was really documenting"} <br className="rag" />{"all that momentum, so I stepped in and"} <br className="rag" />{"had a little fun. This is an unofficial"} <br className="rag" />{"teaser I made out of boredom."}{"\n\n"}{"CREA is the annual industrial"} <br className="rag" />{"design fest at Karnavati University."} <br className="rag" />{"Its 2025 theme was “hypersense”."}</>}

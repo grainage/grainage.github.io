@@ -1,4 +1,4 @@
-import { Book, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
+import { Book, Hero, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
 import LogomarkCycler from "@/components/LogomarkCycler"
 import CharmCursor from "@/components/CharmCursor"
 import s from "../project.module.css"
@@ -16,10 +16,13 @@ export default function HomerCatalog() {
             <div style={{ paddingTop: 24 }}>
                 <Info
                     title={"Homer - Product Catalog\nthe sodium collection\nbeef broccoli life"}
-                    desc={"homer is Frank Ocean's independent luxury jewelry brand. This project is a conceptual product catalog for two of its collections. \n\nI meticulously went through their existing catalogs to understand their visual style and copywriting approach, and re-created it with my own twist(s)."}
+                    desc={rag([
+                    ["homer is Frank Ocean's independent", "luxury jewelry brand. This project", "is a conceptual product catalog for", "two of its collections."],
+                    ["I meticulously went through their", "existing catalogs to understand their", "visual style and copywriting approach,", "and re-created it with my own twist(s)."],
+                ])}
                     descClass="medium-head"
                     facts={["year\ntype", "2026\npublication"]}
-                    practice="copywriting, reconstruction, layout"
+                    practice={"copywriting,\nreconstruction, layout"}
                 />
             </div>
 

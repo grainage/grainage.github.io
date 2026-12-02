@@ -1,4 +1,4 @@
-import { Book, Hero, Info, Pic, ProjectPage } from "@/components/Project"
+import { Book, Hero, Info, Pic, ProjectPage, rag } from "@/components/Project"
 import { BASE, m } from "@/lib/media"
 import s from "../project.module.css"
 
@@ -27,7 +27,10 @@ export default function Jump() {
             <Info
                 title="JUMP the turnstile"
                 extra={<Pic src="sq60zJtJLiOs5YmXWt62a5M2E4.png" ratio={2.05} width={197} contain alt="JUMP tag" />}
-                desc={"I spent the summer of '26 with a graffiti artist in Pune, with the intention to witness and learn graffiti culture. JUMP took me around the city, I absorbed his process and his way of life.\n\nThe intersection of graffiti and design is something that has always intrigued me. This was an attempt to close that gap, and to open my eyes wider to both mediums of expression."}
+                desc={rag([
+                    ["I spent the summer of '26 with a graffiti", "artist in Pune, with the intention to", "witness and learn graffiti culture. JUMP", "took me around the city, I absorbed his", "process and his way of life."],
+                    ["The intersection of graffiti and design is", "something that has always intrigued me.", "This was an attempt to close that gap,", "and to open my eyes wider to both", "mediums of expression."],
+                ])}
                 descWidth={373}
                 facts={["year\ntype\ncollaborators", "2026\nlettering, graffiti\nJUMP"]}
                 practice="lettering, typography, documentation"

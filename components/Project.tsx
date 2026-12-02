@@ -37,6 +37,14 @@ export function HeroVideo({ src, poster, ratio = 1692 / 1030, alt = "" }: { src:
 }
 
 /** Label for the skills line on every project. Rename here and it changes everywhere. */
+/** Hand-set description lines: paragraphs of lines, joined with line breaks that only
+ *  apply where the column is wide enough (see .rag in globals.css). Avoids orphans and keeps the rag even. */
+export function rag(paras: string[][]) {
+    return <>{paras.map((p, i) => (
+        <span key={i}>{i > 0 && "\n\n"}{p.map((l, k) => <span key={k}>{k > 0 && <>{" "}<br className="rag" /></>}{l}</span>)}</span>
+    ))}</>
+}
+
 export const PRACTICE_LABEL = "practice"
 
 /** Title / description / facts row. `facts` is [labels, values]: one line per label,

@@ -1,4 +1,4 @@
-import { C, Info, Label, Pic, ProjectPage } from "@/components/Project"
+import { C, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
 import CharmCursor from "@/components/CharmCursor"
 import PcFoldHero from "@/components/PcFoldHero"
 import PcWordmark from "@/components/PcWordmark"
@@ -23,7 +23,9 @@ export default function PrintCommons() {
             <PcFoldHero />
             <Info
                 title={"Print Commons -\nPublishing House"}
-                desc="A small publishing house for independent zines and experimental print, made by and for artists, designers and writers. I designed its identity: a folding-zine logomark, wordmark and print-inspired palette."
+                desc={rag([
+                    ["A small publishing house for", "independent zines and experimental", "print, made by and for artists,", "designers and writers. I designed", "its identity: a folding-zine logomark,", "wordmark and print-inspired palette."],
+                ])}
                 descClass="medium-head"
                 facts={["year\ntype", "2026\nvisual identity"]}
                 practice="logo construction, typography"

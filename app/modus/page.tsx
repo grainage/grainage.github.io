@@ -1,4 +1,4 @@
-import { HeroVideo, Info, Label, ProjectPage } from "@/components/Project"
+import { HeroVideo, Info, Label, ProjectPage, rag } from "@/components/Project"
 import FilmPlayer from "@/components/FilmPlayer"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
@@ -18,10 +18,13 @@ export default function Modus() {
                 alt="Muted loop: a hand with a spray can under red light, then the line “wir sind alle künstler” and the red modus 7 mark" />
             <Info
                 title="modus 07"
-                desc={"MODUS is Karnavati University’s annual, student-led communication design fest. For MODUS 07, themed “design underground”, I was co-art director.\n\nI curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
+                desc={rag([
+                    ["MODUS is Karnavati University’s annual,", "student-led communication design fest. For", "MODUS 07, themed “design underground”,", "I was co-art director."],
+                    ["I curated references and worked with", "the team leads to keep 50+ students on", "theme. I also shot these films with the", "documentation team and edited them."],
+                ])}
                 descWidth={373}
                 facts={["year\ntype\nrole", "2025\nfilm\nco-art director"]}
-                practice="art direction, shooting, editing and color grading"
+                practice={"art direction, shooting,\nediting and color grading"}
             />
             <section className={s.col} style={{ gap: 96, padding: "87px 24px 120px" }}>
                 {FILMS.map((f) => (

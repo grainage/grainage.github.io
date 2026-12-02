@@ -1,4 +1,4 @@
-import { Book, Hero, Info, Label, Pic, ProjectPage } from "@/components/Project"
+import { Book, Hero, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
 
@@ -24,7 +24,10 @@ export default function PaulaScher() {
             <Hero src="ciMP8DrjdZQ08307ivMZG1ugsg.jpg" ratio={1.67} alt="Paula Scher magazine" />
             <Info
                 title="Magazine - Paula Scher"
-                desc={"The final assignment for the Typography course during my 2nd year briefed us to select from a list of designers, and create a magazine/booklet showcasing their work and their style. \n\nI was heavily inspired by Paula Scher's Public Theater visual identity, and drew from it a modular and exciting playground of letterforms and copywriting."}
+                desc={rag([
+                    ["The final assignment for the Typography", "course during my 2nd year briefed us", "to select from a list of designers, and", "create a magazine/booklet showcasing", "their work and their style."],
+                    ["I was heavily inspired by Paula Scher's", "Public Theater visual identity, and drew", "from it a modular and exciting playground", "of letterforms and copywriting."],
+                ])}
                 facts={["year\ntype", "2025\npublication"]}
                 practice="typography, image manipulation"
             />

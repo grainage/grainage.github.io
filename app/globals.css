@@ -132,10 +132,11 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
   padding: 20px var(--side) 40px;
 }
 .info-title { flex: none; }
-.info-desc { width: 344px; flex: none; text-wrap: pretty; text-wrap: balance; } /* even rag, no orphans */
+.info-desc { width: 344px; flex: none; text-wrap: pretty; } /* no orphans where hand-set lines (rag) are off */
 /* hand-set line breaks in a description; dropped on narrow phones where the column is narrower */
 .info-desc .rag { display: inline; }
-@media (max-width: 399.98px) { .info-desc .rag { display: none; } }
+@media (max-width: 389.98px) { .info-desc .rag { display: none; } }
+@media (max-width: 429.98px) { .info-desc.rag-wide .rag { display: none; } } /* wide columns (boyhood) */
 .info-facts { display: grid; grid-template-columns: auto auto; column-gap: 50px; flex: none; margin: 0; }
 .info-facts dt, .info-facts dd { margin: 0; }
 .info-facts dd { max-width: 15em; text-wrap: pretty; }

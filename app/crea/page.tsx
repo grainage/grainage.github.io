@@ -22,7 +22,7 @@ export default function Crea() {
             />
             <section className={s.col} style={{ gap: 96, padding: "87px 24px 120px" }}>
                 <figure style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, width: 1000, maxWidth: "100%", margin: 0 }}>
-                    <FilmPlayer name="crea-film-1" poster={m("crea-film-1-poster.webp")} ratio="16 / 9"
+                    <FilmPlayer name="crea-film-1" poster={m("crea-film-1-poster.webp")} ratio="16 / 9" duration="1:19"
                         alt="Film of crea 06: students at talks, laptops and a packed room, in warm colour and black and white" />
                     <figcaption><Label>crea is happening</Label></figcaption>
                 </figure>

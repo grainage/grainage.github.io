@@ -1,0 +1,55 @@
+"use client"
+import { useState } from "react"
+import Link from "next/link"
+import PcFoldHero from "@/components/PcFoldHero"
+import { m } from "@/lib/media"
+import styles from "@/app/home.module.css"
+
+export type Card = { title: string; category: string; href?: string; image?: string; video?: string; pos?: string }
+
+// Filters on the home grid. A project shows under a filter when its category mentions the word
+// ("lettering, graffiti" counts as lettering). Placeholders only show with "all".
+const FILTERS = ["all", "publication", "identity", "lettering", "film", "photography"] as const
+type Filter = (typeof FILTERS)[number]
+
+export default function HomeGrid({ cards }: { cards: Card[] }) {
+    const [filter, setFilter] = useState<Filter>("all")
+    const shown = cards.map((c, i) => ({ c, i })).filter(({ c }) => filter === "all" || (!!c.href && c.category.split(/,\s*/).includes(filter)))
+    return (
+        <>
+            <main className={styles.main}>
+                <ul className={styles.filters} aria-label="Filter projects">
+                    {FILTERS.map((f) => (
+                        <li key={f}>
+                            <button type="button" className={styles.filter + (f === filter ? " " + styles.filterOn : "")}
+                                aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>
+                        </li>
+                    ))}
+                </ul>
+                <div className={styles.grid}>
+                    {shown.map(({ c, i }) => {
+                        // Print Commons plays its logo fold instead of the still image
+                        const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.video ? (
+                            <video src={m(c.video)} poster={c.image ? m(c.image) : undefined} autoPlay muted loop playsInline aria-label={c.title} className="fill-img" />
+                        ) : c.image ? (
+                            <img src={m(c.image)} alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
+                        ) : null
+                        return (
+                            <div key={i} className={styles.card}>
+                                {c.href ? (
+                                    <Link href={c.href} className={styles.image}>{img}</Link>
+                                ) : (
+                                    <div className={styles.image + " " + styles.placeholder} />
+                                )}
+                                <div className={styles.caption}>
+                                    <span className="tiny-head">{c.title}</span>
+                                    <span className="tiny-head muted">{c.category}</span>
+                                </div>
+                            </div>
+                        )
+                    })}
+                </div>
+            </main>
+        </>
+    )
+}

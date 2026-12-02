@@ -1,11 +1,6 @@
-import Link from "next/link"
 import Nav from "@/components/Nav"
 import Intro from "@/components/Intro"
-import PcFoldHero from "@/components/PcFoldHero"
-import { m } from "@/lib/media"
-import styles from "./home.module.css"
-
-type Card = { title: string; category: string; href?: string; image?: string; video?: string; pos?: string }
+import HomeGrid, { type Card } from "@/components/HomeGrid"
 
 // Even 4-column grid, same order as the Framer grid: four full rows of four (placeholders fill it out).
 // pos mirrors each Framer tile's image position (object-position).
@@ -33,31 +28,7 @@ export default function Home() {
         <>
             <Nav reveal />
             <Intro />
-            <main className={styles.main}>
-                <div className={styles.grid}>
-                    {cards.map((c, i) => {
-                        // Print Commons plays its logo fold instead of the still image
-                        const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.video ? (
-                            <video src={m(c.video)} poster={c.image ? m(c.image) : undefined} autoPlay muted loop playsInline aria-label={c.title} className="fill-img" />
-                        ) : c.image ? (
-                            <img src={m(c.image)} alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
-                        ) : null
-                        return (
-                            <div key={i} className={styles.card}>
-                                {c.href ? (
-                                    <Link href={c.href} className={styles.image}>{img}</Link>
-                                ) : (
-                                    <div className={styles.image + " " + styles.placeholder} />
-                                )}
-                                <div className={styles.caption}>
-                                    <span className="tiny-head">{c.title}</span>
-                                    <span className="tiny-head muted">{c.category}</span>
-                                </div>
-                            </div>
-                        )
-                    })}
-                </div>
-            </main>
+            <HomeGrid cards={cards} />
         </>
     )
 }

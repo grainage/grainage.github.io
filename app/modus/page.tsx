@@ -18,7 +18,7 @@ export default function Modus() {
                 alt="Muted loop: a hand with a spray can under red light, then the line “wir sind alle künstler” and the red modus 7 mark" />
             <Info
                 title="modus 07"
-                desc={"MODUS is Karnavati University’s annual, student-led communication design fest. For MODUS 07, themed “design underground”, I was co-art director.\nI curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
+                desc={"MODUS is Karnavati University’s annual, student-led communication design fest. For MODUS 07, themed “design underground”, I was co-art director.\n\nI curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
                 descWidth={373}
                 facts={["year\ntype\nrole", "2025\nfilm\nco-art director"]}
                 practice="art direction, shooting, editing and color grading"

@@ -1,9 +1,9 @@
-import { Hero, Info, ProjectPage, rag } from "@/components/Project"
+import { Hero, Info, Label, ProjectPage, rag } from "@/components/Project"
 import PhotoRows, { type Photo } from "@/components/PhotoRows"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
 
-export const metadata = { title: "o2 bts" }
+export const metadata = { title: "o2 BTS" }
 
 // Behind the scenes on the set of o2, in shoot order, ending on the cast and crew photo.
 const PHOTOS: Photo[] = [
@@ -28,6 +28,13 @@ const PHOTOS: Photo[] = [
     { n: 87, w: 1200, h: 900, alt: "The whole cast and crew posing outside the house with the clapperboard" },
 ].map(({ n, w, h, alt }) => ({ thumb: m(`o2-bts-${n}-thumb.webp`), full: m(`o2-bts-${n}.webp`), w, h, alt }))
 
+// The three release posters, in the same order as the folder: main poster, then the two character posters.
+const POSTERS: Photo[] = [
+    { n: "main", alt: "Main poster for o2: a masked man in black and white, split by a red line, Pune Film Movement logo" },
+    { n: "anush", alt: "Character poster for o2: the masked man in black and white" },
+    { n: "shravan", alt: "Character poster for o2: a man in glasses in red light" },
+].map(({ n, alt }) => ({ thumb: m(`o2-poster-${n}-thumb.webp`), full: m(`o2-poster-${n}.webp`), w: 1697, h: 2400, alt }))
+
 // Photos per row. The row with the one portrait shot takes four so all rows come out about the same height.
 const ROWS = [3, 3, 3, 3, 4, 3]
 
@@ -36,16 +43,21 @@ export default function O2Bts() {
         <ProjectPage>
             <Hero src="o2-bts-25.webp" ratio={3 / 2} alt="The crew of o2 setting up the camera in a small room while an actor looks on" />
             <Info
-                title="o2 bts"
+                title="o2 BTS"
                 desc={rag([
-                    ["o2 is a Marathi film directed by Karan", "Shriniketan, a member of Pune Film", "Movement, a film community in Pune."],
+                    ["o2 is a Marathi short film directed by", "Karan Shriniketan, a member of Pune", "Film Movement, a film community in Pune."],
                     ["I was the first AC on the shoot and", "shot behind the scenes throughout,", "alongside Parth Joshi, the second AC.", "I also designed the release posters."],
                 ])}
                 facts={["year\ntype\nrole\ndirector\nsecond AC", "2025\nphotography\nfirst AC\nKaran Shriniketan\nParth Joshi"]}
-                practice="bts photography, poster design"
+                practice="BTS photography, poster design"
             />
-            <section className={s.col} style={{ padding: "100px var(--side) 120px" }}>
+            <section className={s.col} style={{ gap: 24, padding: "100px var(--side) 0" }}>
+                <Label>click any photo to enlarge</Label>
                 <PhotoRows photos={PHOTOS} rows={ROWS} />
+            </section>
+            <section className={s.col} style={{ gap: 24, padding: "130px var(--side) 120px" }}>
+                <PhotoRows photos={POSTERS} rows={[3]} maxWidth={1100} />
+                <Label>film posters</Label>
             </section>
         </ProjectPage>
     )

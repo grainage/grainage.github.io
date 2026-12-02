@@ -5,8 +5,9 @@ import s from "./PhotoRows.module.css"
 export type Photo = { thumb: string; full: string; w: number; h: number; alt: string }
 
 /** Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
- *  Thumbnails load lazily; clicking one opens the full-size photo (Esc or click closes, arrow keys step through). */
-export default function PhotoRows({ photos, rows }: { photos: Photo[]; rows: number[] }) {
+ *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
+ *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
+export default function PhotoRows({ photos, rows, maxWidth = 1400 }: { photos: Photo[]; rows: number[]; maxWidth?: number }) {
     const [open, setOpen] = useState<number | null>(null)
     const close = useCallback(() => setOpen(null), [])
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])
@@ -29,7 +30,7 @@ export default function PhotoRows({ photos, rows }: { photos: Photo[]; rows: num
 
     return (
         <>
-            <div className={s.rows}>
+            <div className={s.rows} style={{ maxWidth }}>
                 {grouped.map((row, r) => (
                     <div key={r} className={s.row}>
                         {row.map(({ p, i }) => (
@@ -44,7 +45,12 @@ export default function PhotoRows({ photos, rows }: { photos: Photo[]; rows: num
             {open !== null && (
                 <div className={s.view} role="dialog" aria-modal="true" aria-label={photos[open].alt} onClick={close}>
                     <img src={photos[open].full} alt={photos[open].alt} />
-                    <p className={s.count + " tiny-head"}>{open + 1} / {photos.length}</p>
+                    <div className={s.bar + " tiny-head"} onClick={(e) => e.stopPropagation()}>
+                        <button type="button" onClick={() => step(-1)}>previous</button>
+                        <span className={s.count}>{open + 1} / {photos.length}</span>
+                        <button type="button" onClick={() => step(1)}>next</button>
+                    </div>
+                    <div className={s.close + " tiny-head"}><button type="button" onClick={close}>close</button></div>
                 </div>
             )}
         </>

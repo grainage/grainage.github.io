@@ -26,6 +26,16 @@ export function Hero({ src, ratio = 1692 / 1030, position = "center", alt = "" }
     )
 }
 
+/** Full-width muted looping hero clip, with a still poster while it loads. */
+export function HeroVideo({ src, poster, ratio = 1692 / 1030, alt = "" }: { src: string; poster: string; ratio?: number; alt?: string }) {
+    return (
+        <div className="hero" style={{ aspectRatio: String(ratio) }}>
+            <video src={m(src)} poster={m(poster)} autoPlay muted loop playsInline preload="auto" aria-label={alt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        </div>
+    )
+}
+
 /** Label for the skills line on every project. Rename here and it changes everywhere. */
 export const PRACTICE_LABEL = "practice"
 

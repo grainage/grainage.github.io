@@ -7,7 +7,7 @@ import { BASE } from "@/lib/media"
  * it starts on a small chunk at the quality the connection can take, then steps up.
  * About a second after the page loads, each film fetches its first seconds at low quality so play starts at once. Safari plays HLS natively; other browsers use hls.js.
  */
-export default function FilmPlayer({ name, poster, alt }: { name: string; poster: string; alt: string }) {
+export default function FilmPlayer({ name, poster, alt, ratio = "4 / 3" }: { name: string; poster: string; alt: string; ratio?: string }) {
     const ref = useRef<HTMLVideoElement>(null)
     useEffect(() => {
         import("hls.js") // fetch the player script early, while the visitor reads the top of the page
@@ -40,6 +40,6 @@ export default function FilmPlayer({ name, poster, alt }: { name: string; poster
     }, [name])
     return (
         <video ref={ref} poster={poster} controls playsInline preload="none" aria-label={alt}
-            style={{ width: "100%", aspectRatio: "4 / 3", display: "block", background: "#000" }} />
+            style={{ width: "100%", aspectRatio: ratio, display: "block", background: "#000" }} />
     )
 }

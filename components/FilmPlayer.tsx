@@ -10,8 +10,8 @@ const small: React.CSSProperties = { fontSize: 13, lineHeight: "16px", letterSpa
  * "play film 1:19" cue. Click plays with sound; while playing only a 1px progress line shows,
  * and hovering (or pausing) brings up a thin text row: pause, time, sound, full screen.
  *
- * Streams as adaptive HLS (480p / 720p / 1080p in 2-second chunks). About a second after the
- * page loads, each film fetches its first seconds at low quality so play starts at once.
+ * Streams as HLS, 1080p only (in 2-second chunks; one size keeps the site small). About a second
+ * after the page loads, each film fetches its first chunk so play starts at once.
  * Safari plays HLS natively; other browsers use hls.js.
  */
 export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3" }: { name: string; poster: string; alt: string; duration: string; ratio?: string }) {
@@ -35,7 +35,7 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
             if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = src; return }
             const { default: Hls } = await import("hls.js")
             if (!Hls.isSupported()) return
-            const h = new Hls({ capLevelToPlayerSize: true, startLevel: 0, maxBufferLength: 4, maxMaxBufferLength: 4 })
+            const h = new Hls({ maxBufferLength: 2, maxMaxBufferLength: 2 })
             h.loadSource(src); h.attachMedia(v)
             v.addEventListener("play", () => { h.config.maxBufferLength = 30; h.config.maxMaxBufferLength = 60 }, { once: true })
             hls = h

@@ -51,10 +51,10 @@ export default function Automobiles() {
                 <Label style={{ color: C.lesser, fontWeight: 400 }}>click any photo to enlarge</Label>
                 <PhotoRows photos={MEET} rows={[3, 4, 3]} />
             </section>
-            {/* The Lancer frames belong to boyhood: set apart, with a label that links there */}
+            {/* The Lancer frames belong to boyhood: set apart, with a "for boyhood" label that links there */}
             <section className={s.col} style={{ gap: 24, padding: "130px var(--side) 120px" }}>
                 <PhotoRows photos={LANCER} rows={[4, 3]} />
-                <Label>from <Link href="/boyhood" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>boyhood</Link></Label>
+                <Label>for <Link href="/boyhood" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>boyhood</Link></Label>
             </section>
         </ProjectPage>
     )

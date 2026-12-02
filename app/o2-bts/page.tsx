@@ -1,4 +1,4 @@
-import { Hero, Info, Label, ProjectPage, rag } from "@/components/Project"
+import { C, Hero, Info, Label, ProjectPage, rag } from "@/components/Project"
 import PhotoRows, { type Photo } from "@/components/PhotoRows"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
@@ -52,7 +52,7 @@ export default function O2Bts() {
                 practice="BTS photography, poster design"
             />
             <section className={s.col} style={{ gap: 24, padding: "100px var(--side) 0" }}>
-                <Label>click any photo to enlarge</Label>
+                <Label style={{ color: C.lesser, fontWeight: 400 }}>click any photo to enlarge</Label>
                 <PhotoRows photos={PHOTOS} rows={ROWS} />
             </section>
             <section className={s.col} style={{ gap: 24, padding: "130px var(--side) 120px" }}>

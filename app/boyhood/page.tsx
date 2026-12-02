@@ -1,4 +1,6 @@
-import { Hero, Info, Pic, ProjectPage, rag } from "@/components/Project"
+import { C, Hero, Info, Label, ProjectPage, rag } from "@/components/Project"
+import PhotoRows, { type Photo } from "@/components/PhotoRows"
+import { m } from "@/lib/media"
 import s from "../project.module.css"
 
 export const metadata = { title: "Boyhood" }
@@ -8,6 +10,9 @@ const spreads = [
     "FdBFRt9SY49M5a6E0ffBEKhiM.jpg", "mYG1WT3lqgTL5FzlX34PNww0bCY.jpg", "Vv9mVBTnlbk4WP289CGzXYULPeQ.jpg", "5Ih2SVzaIwDMro092Uv6Bt7BbA.jpg",
     "Oe1GwyALjrDeVgW76ygsOwQ.jpg", "7oMr9uqdwvc6STgHPhjIgNQG6Q.jpg", "rjIXK12XzfSfovgqY5oPxPfCk.jpg", "QgJjyGtXSjLDDfWtSIPQthHxAI.jpg",
 ]
+
+// Spreads in a 2-column grid; click one to see it full size (previous / next / close).
+const SPREADS: Photo[] = spreads.map((f, i) => ({ thumb: m(f), full: m(f), w: 2048, h: 1448, alt: "Boyhood spread " + (i + 1) }))
 
 // Plain link instead of the Framer "Download" add-on: same label, white text, Rudra Blue on hover.
 function Download() {
@@ -40,10 +45,9 @@ export default function Boyhood() {
             <div className={s.row} style={{ padding: "0 var(--side) 40px" }}>
                 <Download />
             </div>
-            <section className={s.col} style={{ gap: 23, padding: "22px var(--side) 120px" }}>
-                {spreads.map((f, i) => (
-                    <Pic key={f} src={f} ratio={1.41} width={1221} alt={"Boyhood spread " + (i + 1)} style={{ border: "1px solid rgb(89, 89, 89)" }} />
-                ))}
+            <section className={s.col} style={{ gap: 24, padding: "22px var(--side) 120px" }}>
+                <Label style={{ color: C.lesser, fontWeight: 400 }}>click any spread to enlarge</Label>
+                <PhotoRows photos={SPREADS} rows={[2, 2, 2, 2, 2, 2]} frame="1px solid rgb(89, 89, 89)" />
             </section>
         </ProjectPage>
     )

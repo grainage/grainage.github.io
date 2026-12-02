@@ -1,4 +1,4 @@
-import { Hero, Info, Pic, ProjectPage } from "@/components/Project"
+import { Hero, Info, Pic, ProjectPage, rag } from "@/components/Project"
 import s from "../project.module.css"
 
 export const metadata = { title: "Boyhood" }
@@ -28,11 +28,14 @@ export default function Boyhood() {
             <Hero src="QrkslQAG3FWWrZW1Amz09Yavok.jpg" alt="Boyhood" />
             <Info
                 title="boyhood"
-                desc={"This project started in Nov of '23, when I needed a place to express my experiences and feelings. I wanted to write about my childhood, about people I loved and people I lost, about the things that tickled and intrigued me, the things that developed my taste.\n\nInspired by Frank Ocean's “Boys Don’t Cry” Magazine. This is my largest body of work to date, and the closest to my heart."}
-                descClass="medium-head"
+                desc={rag([
+                    ["This project started in Nov of '23, when I needed", "a place to express my experiences and feelings.", "I wanted to write about my childhood, about", "people I loved and people I lost, about the", "things that tickled and intrigued me, the", "things that developed my taste."],
+                    ["Inspired by Frank Ocean's “Boys Don’t Cry”", "Magazine. This is my largest body of work", "to date, and the closest to my heart."],
+                ])}
+                descClass="medium-head rag-wide"
                 descWidth={428}
                 facts={["year\ntype\ncover by", "2023 - 2025\nwriting, publication\nParth Joshi"]}
-                practice="photography, writing, poetry, layout, typography"
+                practice={"photography, writing,\npoetry, layout, typography"}
             />
             <div className={s.row} style={{ padding: "0 var(--side) 40px" }}>
                 <Download />

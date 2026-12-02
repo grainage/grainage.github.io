@@ -49,7 +49,7 @@ export default function O2Bts() {
                     ["I was the first AC on the shoot and", "shot behind the scenes throughout,", "alongside Parth Joshi, the second AC.", "I also designed the release posters."],
                 ])}
                 facts={["year\ntype\nrole\ndirector\nsecond AC", "2025\nphotography\nfirst AC\nKaran Shriniketan\nParth Joshi"]}
-                practice="BTS photography, poster design"
+                practice="BTS photography, photo editing, poster design"
             />
             <section className={s.col} style={{ gap: 24, padding: "100px var(--side) 0" }}>
                 <Label style={{ color: C.lesser, fontWeight: 400 }}>click any photo to enlarge</Label>

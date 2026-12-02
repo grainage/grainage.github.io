@@ -20,7 +20,7 @@ const cards: Card[] = [
     { title: "modus 07", category: "film", href: "/modus", image: "modus-hero-poster.webp", video: "modus-tile.mp4" },
     { title: "crea 06", category: "film", href: "/crea", image: "crea-hero-poster.webp", video: "crea-tile.mp4" },
     { title: "o2 BTS", category: "photography", href: "/o2-bts", image: "o2-bts-25-thumb.webp" },
-    { title: "project title", category: "category" },
+    { title: "ride to LROC", category: "photography", href: "/ride-to-lroc", image: "lroc-13-thumb.webp" },
     { title: "project title", category: "category" },
     { title: "project title", category: "category" },
     { title: "project title", category: "category" },

@@ -12,6 +12,10 @@
 }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+/* After a filter click the tiles fade up a few pixels, one after another */
+.cardIn { animation: cardIn 320ms ease-out both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cardIn { animation: none; } }
 .image { display: block; position: relative; width: 100%; aspect-ratio: 1.5; overflow: hidden; }
 .placeholder { background: rgb(28, 28, 28); }
 .caption { display: flex; flex-wrap: wrap; gap: 10px 40px; }

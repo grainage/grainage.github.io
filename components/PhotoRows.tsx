@@ -7,7 +7,7 @@ export type Photo = { thumb: string; full: string; w: number; h: number; alt: st
 /** Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
  *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
  *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
-export default function PhotoRows({ photos, rows, maxWidth = 1720 }: { photos: Photo[]; rows: number[]; maxWidth?: number }) {
+export default function PhotoRows({ photos, rows, maxWidth = 1720, frame }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string }) {
     const [open, setOpen] = useState<number | null>(null)
     const close = useCallback(() => setOpen(null), [])
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])
@@ -35,7 +35,7 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720 }: { photos: P
                     <div key={r} className={s.row}>
                         {row.map(({ p, i }) => (
                             <button key={p.full} type="button" className={s.fig} onClick={() => setOpen(i)}
-                                style={{ flexGrow: p.w / p.h, aspectRatio: `${p.w} / ${p.h}` }} aria-label={"Open photo: " + p.alt}>
+                                style={{ flexGrow: p.w / p.h, aspectRatio: `${p.w} / ${p.h}`, outline: frame, outlineOffset: frame ? -1 : undefined }} aria-label={"Open photo: " + p.alt}>
                                 <img className={s.media} src={p.thumb} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
                             </button>
                         ))}

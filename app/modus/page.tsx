@@ -7,7 +7,7 @@ export const metadata = { title: "modus 07" }
 
 const FILMS = [
     { n: 1, title: "modus is coming - teaser", alt: "Black and white teaser film of a lettering workshop: people drawing on the floor" },
-    { n: 2, title: "modus flashmob", alt: "Film of the Art Mandi logo reveal: a flash mob dance in a college courtyard" },
+    { n: 2, title: "art-mandi logo reveal", alt: "Film of the Art Mandi logo reveal: a flash mob dance in a college courtyard" },
     { n: 3, title: "wir sind alle künstler", sub: "we are all artists", alt: "Film following a group of friends through a day, ending on the modus 7 mark" },
 ]
 
@@ -18,7 +18,7 @@ export default function Modus() {
                 alt="Muted loop: a hand with a spray can under red light, then the line “wir sind alle künstler” and the red modus 7 mark" />
             <Info
                 title="modus 07"
-                desc={"modus is Karnavati University’s annual, student-led communication design fest. For modus 07, themed “design underground”, I was co-art director: I curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
+                desc={"MODUS is Karnavati University’s annual, student-led communication design fest. For MODUS 07, themed “design underground”, I was co-art director.\nI curated references and worked with the team leads to keep 50+ students on theme. I also shot these films with the documentation team and edited them."}
                 descWidth={373}
                 facts={["year\ntype\nrole", "2025\nfilm\nco-art director"]}
                 practice="art direction, shooting, editing and color grading"

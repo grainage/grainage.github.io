@@ -37,7 +37,7 @@ function Sec({ label }: { label: string }) {
     )
 }
 
-// Statement across the top, then four equal columns.
+// Statement across the top, then columns: portrait, contact, based in, languages and tools; experience; education.
 export default function About() {
     return (
         <>
@@ -54,10 +54,10 @@ export default function About() {
                             <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
                         </div>
+                        <Sec label="based in" /><Sec label="languages" /><Sec label="tools" />
                     </div>
                     <div className={s.col}><Sec label="experience" /></div>
                     <div className={s.col}><Sec label="education" /></div>
-                    <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
                 </div>
             </main>
         </>

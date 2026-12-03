@@ -1,4 +1,4 @@
-import { HeroVideo, Info, Label, ProjectPage } from "@/components/Project"
+import { HeroVideo, Info, Label, ProjectPage, rag } from "@/components/Project"
 import FilmPlayer from "@/components/FilmPlayer"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
@@ -12,7 +12,7 @@ export default function Goa() {
                 alt="Muted loop: waves breaking at tall rocks under a stormy sky, a grey sea under heavy clouds, then a curving shoreline" />
             <Info
                 title="goa '26"
-                desc="Description coming soon. Placeholder text."
+                desc={rag([["the video archive for goa", "of summer '26"]])}
                 descWidth={373}
                 facts={["year\ntype", "2026\nfilm"]}
                 practice={"shooting, editing\nand color grading"}

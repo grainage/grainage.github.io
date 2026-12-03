@@ -10,7 +10,7 @@ function toPhoto([n, w, h, alt]: [number, number, number, string]): Photo {
     return { thumb: m(id + "-thumb.webp"), full: m(id + ".webp"), w, h, alt }
 }
 
-// Portraits and moments, 2022 on. Each series is its own grid; a gap separates them.
+// Portraits and moments, 2022 on. Each series is its own grid (at most 4 photos a row); a gap separates them.
 // Each entry: [file number, thumb width, thumb height, alt text]
 const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     {
@@ -24,7 +24,7 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
             [7, 1200, 800, "A figure in white lying on cracked, dry ground"],
             [8, 900, 1200, "A person leaning against a tree on a dirt path, in black and white"],
         ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 3, 2],
+        rows: [4, 4],
     },
     {
         photos: ([
@@ -99,6 +99,9 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
 ]
 
+// Phones: two photos per row (an odd last one gets its own row)
+const pairs = (n: number) => [...Array(Math.floor(n / 2)).fill(2), ...(n % 2 ? [1] : [])]
+
 export default function People() {
     return (
         <ProjectPage>
@@ -112,9 +115,9 @@ export default function People() {
                 practice="photography, photo editing"
             />
             {GROUPS.map((g, i) => (
-                <section key={i} className={s.col} style={{ gap: 24, padding: (i === 0 ? "100px" : "130px") + " var(--side) " + (i === GROUPS.length - 1 ? "120px" : "0") }}>
+                <section key={i} className={s.col} style={{ gap: 24, padding: (i === 0 ? "100px" : "80px") + " var(--side) " + (i === GROUPS.length - 1 ? "120px" : "0") }}>
                     {i === 0 && <Label style={{ color: C.lesser, fontWeight: 400 }}>click any photo to enlarge</Label>}
-                    <PhotoRows photos={g.photos} rows={g.rows} maxWidth={g.maxWidth} />
+                    <PhotoRows photos={g.photos} rows={g.rows} maxWidth={g.maxWidth} phoneRows={pairs(g.photos.length)} />
                 </section>
             ))}
         </ProjectPage>

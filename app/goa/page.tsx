@@ -8,8 +8,8 @@ export const metadata = { title: "goa '26" }
 export default function Goa() {
     return (
         <ProjectPage>
-            <HeroVideo src="goa-hero-1.mp4" poster="goa-hero-1-poster.webp" ratio={1800 / 924}
-                alt="Muted loop: a dark storm cloud sweeping over a deep blue sea, then waves breaking against tall rocks under a grey sky" />
+            <HeroVideo src="goa-hero-2.mp4" poster="goa-hero-2-poster.webp" ratio={1800 / 924}
+                alt="Muted loop: waves breaking at tall rocks under a stormy sky, a grey sea under heavy clouds, then a curving shoreline" />
             <Info
                 title="goa '26"
                 desc="Description coming soon. Placeholder text."

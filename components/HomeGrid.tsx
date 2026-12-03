@@ -41,6 +41,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                     ))}
                 </ul>
                 <div key={changes} className={styles.grid}>
+                    {/* prefetch off: prefetching a project also preloads its full-size hero image (~1.7 MB across all tiles) */}
                     {shown.map(({ c, i }, k) => {
                         // Print Commons plays its logo fold instead of the still image
                         const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.video ? (
@@ -52,7 +53,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                             <div key={i} className={styles.card + (changes ? " " + styles.cardIn : "")}
                                 style={changes ? { animationDelay: Math.min(k, 8) * 30 + "ms" } : undefined}>
                                 {c.href ? (
-                                    <Link href={c.href} className={styles.image}>{img}</Link>
+                                    <Link href={c.href} prefetch={false} className={styles.image}>{img}</Link>
                                 ) : (
                                     <div className={styles.image + " " + styles.placeholder} />
                                 )}

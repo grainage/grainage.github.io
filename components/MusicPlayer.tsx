@@ -88,7 +88,7 @@ export default function MusicPlayer(props: Props) {
             <style>{`
                 @keyframes mpSpin { to { transform: rotate(360deg) } }
                 @keyframes mpBar { to { height: 100% } }
-                .mp-btn:hover { background: rgba(243,243,243,0.1) !important }
+                @media (hover: hover) and (pointer: fine) { .mp-btn:hover { background: rgba(243,243,243,0.1) !important } }
                 .mp-btn:focus-visible { outline: 1px solid ${INK}; outline-offset: 2px }
                 @media (prefers-reduced-motion: reduce) { .mp-spin, .mp-bar { animation: none !important } }
             `}</style>

@@ -5,7 +5,8 @@
 .filters { margin: 0 0 14px; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 20px;
   font-weight: 400; font-size: 13px; line-height: 1.4em; }
 .filter { background: none; border: 0; padding: 0; font: inherit; color: #8c8c8c; cursor: pointer; transition: color .15s; text-align: left; }
-.filter:hover, .filterOn { color: var(--almost-white); }
+.filterOn { color: var(--almost-white); }
+@media (hover: hover) and (pointer: fine) { .filter:hover { color: var(--almost-white); } }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 /* After a filter click the tiles fade up a few pixels, one after another */

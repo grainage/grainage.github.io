@@ -25,6 +25,6 @@
 .bar { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 32px; cursor: default; }
 
 .bar button, .close button { background: none; border: 0; padding: 8px; color: rgb(243, 243, 243); font: inherit; cursor: pointer; }
-.bar button:hover, .close button:hover { color: rgb(163, 163, 163); }
+@media (hover: hover) and (pointer: fine) { .bar button:hover, .close button:hover { color: rgb(163, 163, 163); } }
 .count { color: rgb(163, 163, 163); min-width: 4em; text-align: center; }
 .close { position: absolute; top: 8px; right: 16px; }

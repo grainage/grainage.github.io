@@ -30,7 +30,7 @@ export function Hero({ src, ratio = 1692 / 1030, position = "center", alt = "" }
 export function HeroVideo({ src, poster, ratio = 1692 / 1030, alt = "" }: { src: string; poster: string; ratio?: number; alt?: string }) {
     return (
         <div className="hero" style={{ aspectRatio: String(ratio) }}>
-            <video src={m(src)} poster={m(poster)} autoPlay muted loop playsInline preload="auto" aria-label={alt}
+            <video src={m(src)} poster={m(poster)} autoPlay muted loop playsInline preload="metadata" aria-label={alt}
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </div>
     )

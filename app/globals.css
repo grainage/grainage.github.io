@@ -57,6 +57,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { -webkit-tap-highlight-color: transparent; } /* no grey flash on phone taps */
 body {
   background: var(--almost-black);
   color: var(--almost-white);
@@ -67,7 +68,13 @@ body {
 }
 body.light { background: var(--almost-white); color: var(--almost-black); }
 a { color: inherit; text-decoration: none; }
+/* Selected text: white block, near-black text (like a print proof) */
+::selection { background: var(--almost-white); color: var(--almost-black); }
+body.light ::selection { background: var(--almost-black); color: var(--almost-white); }
 img { display: block; max-width: 100%; }
+/* Fade-in for images still loading (set by the script in layout.tsx) */
+img[data-fade] { transition: opacity .2s ease; }
+img[data-fade="0"] { opacity: 0; }
 p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 
 /* ---------- Text styles (same names as the Framer presets) ---------- */
@@ -82,7 +89,7 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 
 .muted { color: var(--lesser-white); }
 .download-link { color: var(--almost-white); transition: color .2s; }
-.download-link:hover { color: var(--rudra-blue); }
+@media (hover: hover) and (pointer: fine) { .download-link:hover { color: var(--rudra-blue); } }
 
 /* ---------- Cursor (Homer page only) ---------- */
 #rk-charm { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .2s ease; will-change: transform; display: none; }
@@ -115,7 +122,8 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 }
 .nav-hidden { opacity: 0; pointer-events: none; }
 .nav .nav-item { color: #8c8c8c; transition: color .15s; }
-.nav a.nav-item:hover, .nav .nav-on { color: var(--almost-white); }
+.nav .nav-on { color: var(--almost-white); }
+@media (hover: hover) and (pointer: fine) { .nav a.nav-item:hover { color: var(--almost-white); } }
 
 
 /* ---------- Shared project page pieces ---------- */

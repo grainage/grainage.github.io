@@ -1,0 +1,13 @@
+.wrap { padding: 84px var(--side) 86px; }
+.bio { max-width: 1000px; line-height: 1; text-wrap: pretty; }
+.cols { margin-top: 72px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
+.col { display: grid; gap: 32px; align-content: start; }
+.photo { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.contact { display: grid; gap: 2px; margin-top: -12px; }
+.contact a { color: var(--almost-white); }
+.sec { display: grid; gap: 12px; }
+@media (max-width: 809.98px) {
+  .wrap { padding-top: 110px; }
+  .cols { margin-top: 32px; grid-template-columns: 1fr; row-gap: 32px; }
+  .photo { width: 56%; }
+}

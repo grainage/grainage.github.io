@@ -14,13 +14,13 @@ const cards: Card[] = [
     { title: "modus 07", category: "film", href: "/modus", image: "modus-hero-poster.webp", video: "modus-tile.mp4" },
     { title: "boyhood", category: "publication", href: "/boyhood", image: "boyhood-thumb.webp" },
     { title: "team headshots", category: "photography", href: "/team-headshots", image: "headshots-hero-thumb.webp" },
-    { title: "automobiles", category: "photography", href: "/automobiles", image: "auto-pullman-bw-thumb.webp" },
+    { title: "goa '26", category: "film", href: "/goa", image: "goa-hero-2-poster.webp", video: "goa-tile-2.mp4" },
     { title: "o2 BTS", category: "photography", href: "/o2-bts", image: "o2-bts-25-thumb.webp" },
     { title: "ride to LROC", category: "photography", href: "/ride-to-lroc", image: "lroc-13-thumb.webp" },
     { title: "street", category: "photography", href: "/street", image: "street-15-thumb.webp" },
     { title: "spectrum mag", category: "publication", href: "/spectrummag", image: "spectrum-thumb.webp" },
     { title: "wind", category: "film", href: "/wind", image: "wind-hero-2-poster.webp", video: "wind-tile-2.mp4" },
-    { title: "goa '26", category: "film", href: "/goa", image: "goa-hero-2-poster.webp", video: "goa-tile-2.mp4" },
+    { title: "automobiles", category: "photography", href: "/automobiles", image: "auto-pullman-bw-thumb.webp" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-thumb.webp" },
 ]
 

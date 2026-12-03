@@ -28,23 +28,6 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
     {
         photos: ([
-            [9, 1200, 800, "A man making a frame with his fingers toward the camera at dusk, street lights behind"],
-            [10, 1200, 800, "A man with bleached hair in a dark t-shirt under a deep blue sky"],
-            [11, 1200, 800, "A man with curly hair sticking out his tongue, holding a phone, under a blue evening sky"],
-        ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3],
-    },
-    {
-        photos: ([
-            [12, 800, 1200, "A young man with short hair and thick black glasses looking at the camera, in black and white"],
-            [13, 900, 1200, "Portrait of a young man in black-framed glasses and a checked shirt, in black and white"],
-            [14, 900, 1200, "A man in glasses sitting on a roadside ledge, hand to his mouth, in black and white"],
-            [15, 900, 1200, "A pair of glasses hanging from the collar of a checked shirt, in black and white"],
-        ] as [number, number, number, string][]).map(toPhoto),
-        rows: [4],
-    },
-    {
-        photos: ([
             [16, 1200, 800, "A man in a blue shirt with a backpack, seen from behind, looking out at a dusk sky"],
             [17, 1200, 800, "Two friends seen from behind, one in white with a satchel, against a violet dusk sky"],
             [18, 1200, 800, "A man in glasses and a white shirt looking up at the dusk sky"],
@@ -63,14 +46,30 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
     {
         photos: ([
-            [25, 800, 1200, "Two friends at a party under green light, one in a Loki t-shirt, a balloon behind them"],
-            [26, 1200, 800, "A person hiding their face behind a blue balloon in a warmly lit room"],
-            [27, 800, 1200, "A girl laughing with her eyes closed, a green light flare across the frame"],
-            [28, 1200, 800, "Two people curled up together on a sofa, one in a red blazer"],
-            [29, 800, 1200, "A man in a white shirt and glasses leaning back, lit in yellow and green"],
-            [30, 800, 1200, "A man in glasses and a green varsity jacket holding up a magazine in a neon-lit bar"],
+            [44, 800, 1200, "A shirtless man covering his mouth with both hands, wide-eyed, in black and white"],
+            [45, 800, 1200, "A woman's face in dark light, hair across her cheek, lit in warm orange"],
+            [46, 1200, 900, "A tangle of dark hair on a white tiled floor beside two feet, in black and white"],
+            [48, 1200, 800, "Two people sitting close, an arm and a hand resting on a knee, in black and white"],
+            [41, 1200, 800, "A golden retriever with its eyes closed, being petted at a birthday gathering, in black and white"],
         ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 3],
+        rows: [3, 2],
+    },
+    {
+        photos: ([
+            [9, 1200, 800, "A man making a frame with his fingers toward the camera at dusk, street lights behind"],
+            [10, 1200, 800, "A man with bleached hair in a dark t-shirt under a deep blue sky"],
+            [11, 1200, 800, "A man with curly hair sticking out his tongue, holding a phone, under a blue evening sky"],
+        ] as [number, number, number, string][]).map(toPhoto),
+        rows: [3],
+    },
+    {
+        photos: ([
+            [12, 800, 1200, "A young man with short hair and thick black glasses looking at the camera, in black and white"],
+            [13, 900, 1200, "Portrait of a young man in black-framed glasses and a checked shirt, in black and white"],
+            [14, 900, 1200, "A man in glasses sitting on a roadside ledge, hand to his mouth, in black and white"],
+            [15, 900, 1200, "A pair of glasses hanging from the collar of a checked shirt, in black and white"],
+        ] as [number, number, number, string][]).map(toPhoto),
+        rows: [4],
     },
     {
         photos: ([
@@ -89,13 +88,14 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
     {
         photos: ([
-            [44, 800, 1200, "A shirtless man covering his mouth with both hands, wide-eyed, in black and white"],
-            [45, 800, 1200, "A woman's face in dark light, hair across her cheek, lit in warm orange"],
-            [46, 1200, 900, "A tangle of dark hair on a white tiled floor beside two feet, in black and white"],
-            [48, 1200, 800, "Two people sitting close, an arm and a hand resting on a knee, in black and white"],
-            [41, 1200, 800, "A golden retriever with its eyes closed, being petted at a birthday gathering, in black and white"],
+            [25, 800, 1200, "Two friends at a party under green light, one in a Loki t-shirt, a balloon behind them"],
+            [26, 1200, 800, "A person hiding their face behind a blue balloon in a warmly lit room"],
+            [27, 800, 1200, "A girl laughing with her eyes closed, a green light flare across the frame"],
+            [28, 1200, 800, "Two people curled up together on a sofa, one in a red blazer"],
+            [29, 800, 1200, "A man in a white shirt and glasses leaning back, lit in yellow and green"],
+            [30, 800, 1200, "A man in glasses and a green varsity jacket holding up a magazine in a neon-lit bar"],
         ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 2],
+        rows: [3, 3],
     },
 ]
 

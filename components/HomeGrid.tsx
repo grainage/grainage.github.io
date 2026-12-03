@@ -20,10 +20,12 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     useEffect(() => {
         const f = new URLSearchParams(window.location.search).get("filter") as Filter | null
         if (f && f !== "all" && FILTERS.includes(f)) setFilter(f)
+        try { sessionStorage.setItem("homeFilter", f && FILTERS.includes(f) ? f : "all"); sessionStorage.setItem("fromHome", "0") } catch {}
     }, [])
     const pick = (f: Filter) => {
         if (f === filter) return
         setFilter(f); setChanges((n) => n + 1)
+        try { sessionStorage.setItem("homeFilter", f) } catch {}
         const url = new URL(window.location.href)
         if (f === "all") url.searchParams.delete("filter"); else url.searchParams.set("filter", f)
         window.history.replaceState(window.history.state, "", url)
@@ -53,7 +55,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                             <div key={i} className={styles.card + (changes ? " " + styles.cardIn : "")}
                                 style={changes ? { animationDelay: Math.min(k, 8) * 30 + "ms" } : undefined}>
                                 {c.href ? (
-                                    <Link href={c.href} prefetch={false} className={styles.image}>{img}</Link>
+                                    <Link href={c.href} prefetch={false} className={styles.image} onClick={() => { try { sessionStorage.setItem("fromHome", "1") } catch {} }}>{img}</Link>
                                 ) : (
                                     <div className={styles.image + " " + styles.placeholder} />
                                 )}

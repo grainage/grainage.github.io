@@ -129,7 +129,7 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
   padding: 20px var(--side) 40px;
 }
 .info-title { flex: none; }
-.info-desc { width: 344px; flex: none; text-wrap: pretty; } /* no orphans where hand-set lines (rag) are off */
+.info-desc { width: fit-content; max-width: min(var(--dw, 344px), 100%); flex: none; text-wrap: pretty; } /* no orphans where hand-set lines (rag) are off */
 /* hand-set line breaks in a description; dropped on narrow phones where the column is narrower */
 .info-desc .rag { display: inline; }
 @media (max-width: 389.98px) { .info-desc .rag { display: none; } }

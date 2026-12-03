@@ -23,7 +23,7 @@ export default function Goa() {
                         alt="Film of a trip to Goa: a rainy drive, friends and dogs on a beach, a dark stormy sea, a night street, a pool and waves breaking on rocks" />
                     <figcaption><Label>goa '26</Label></figcaption>
                 </figure>
-                <p className="body-text" style={{ width: 1000, maxWidth: "100%", margin: "0 0 72px", fontSize: 16, color: "#8c8c8c", whiteSpace: "nowrap" }}>
+                <p className="body-text" style={{ width: 1000, maxWidth: "100%", margin: "0 auto 72px", textAlign: "center", fontSize: 16, color: "#8c8c8c", whiteSpace: "nowrap" }}>
                     {["to forget", "like sweeping dust", "and gushing waves", "is our duty together", "of all we have remained"].map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}
                 </p>
             </section>

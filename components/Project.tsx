@@ -70,7 +70,7 @@ export function Info({ title, titleClass = "bigish-head", desc, descClass = "bod
                 <h1 className={titleClass + " lines"}>{title}</h1>
                 {extra}
             </div>
-            <p className={"info-desc lines " + descClass} style={{ width: descWidth, maxWidth: "100%" }}>{desc}</p>
+            <p className={"info-desc lines " + descClass} style={{ "--dw": descWidth + "px" } as React.CSSProperties}>{desc}</p>
             <dl className="info-facts medium-head">
                 {rows.map(([l, v]) => (
                     <div key={l} style={{ display: "contents" }}>

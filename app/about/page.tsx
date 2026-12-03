@@ -4,7 +4,7 @@ import s from "./about.module.css"
 export const metadata = { title: "about" }
 
 const MAIL = "karperudra2525@gmail.com"
-const BIO = "is primarily a visual & experimental designer, dipping toes into any medium of work that sparks curiosity. I have an intrinsic passion for exercising the practices of art and design with an untethered approach. Self-expression is at the core of my design philosophy."
+const BIO = "I'm a visual and experimental designer, dipping toes into any medium of work that sparks curiosity. I have an intrinsic passion for exercising the practices of art and design with an untethered approach. Self-expression is at the core of my design philosophy."
 
 type Row = { years?: string; text: string[] }
 const SECTIONS: Record<string, Row[]> = {
@@ -43,7 +43,7 @@ export default function About() {
             <Nav />
             <main className={s.wrap}>
                 <h1 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>about</h1>
-                <p className={"base-head " + s.bio}>Rudra Karpe <span className="muted">{BIO}</span></p>
+                <p className={"base-head " + s.bio}>Hey, I'm Rudra! <span className="muted">{BIO}</span></p>
                 <div className={"medium-head " + s.cols}>
                     <div className={s.col}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

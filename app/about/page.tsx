@@ -44,7 +44,7 @@ export default function About() {
             <Nav />
             <main className={s.wrap}>
                 <h1 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>about</h1>
-                <p className={"base-head " + s.bio}>Hey, I'm Rudra! <span className="muted">{BIO}</span></p>
+                <p className={"base-head " + s.bio}>Hey, I'm Rudra! {BIO}</p>
                 <div className={"medium-head " + s.cols}>
                     <div className={s.col}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,9 +55,9 @@ export default function About() {
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
                         </div>
                     </div>
-                    <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
-                    <div className={s.col}><Sec label="education" /></div>
                     <div className={s.col}><Sec label="experience" /></div>
+                    <div className={s.col}><Sec label="education" /></div>
+                    <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
                 </div>
             </main>
         </>

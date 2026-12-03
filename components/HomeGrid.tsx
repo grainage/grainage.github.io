@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import PcFoldHero from "@/components/PcFoldHero"
 import { m } from "@/lib/media"
@@ -16,6 +16,18 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     const [filter, setFilter] = useState<Filter>("all")
     // Bumped on each filter click: remounts the grid so the tiles fade in (not on first load)
     const [changes, setChanges] = useState(0)
+    // The filter lives in the URL (?filter=film) so Back from a project returns to the same filter
+    useEffect(() => {
+        const f = new URLSearchParams(window.location.search).get("filter") as Filter | null
+        if (f && f !== "all" && FILTERS.includes(f)) setFilter(f)
+    }, [])
+    const pick = (f: Filter) => {
+        if (f === filter) return
+        setFilter(f); setChanges((n) => n + 1)
+        const url = new URL(window.location.href)
+        if (f === "all") url.searchParams.delete("filter"); else url.searchParams.set("filter", f)
+        window.history.replaceState(window.history.state, "", url)
+    }
     const shown = cards.map((c, i) => ({ c, i })).filter(({ c }) => filter === "all" || (!!c.href && c.category.split(/,\s*/).includes(filter)))
     return (
         <>
@@ -24,7 +36,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                     {FILTERS.map((f) => (
                         <li key={f}>
                             <button type="button" className={styles.filter + (f === filter ? " " + styles.filterOn : "")}
-                                aria-pressed={f === filter} onClick={() => { if (f !== filter) { setFilter(f); setChanges((n) => n + 1) } }}>{f}</button>
+                                aria-pressed={f === filter} onClick={() => pick(f)}>{f}</button>
                         </li>
                     ))}
                 </ul>

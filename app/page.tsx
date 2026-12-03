@@ -18,8 +18,8 @@ const cards: Card[] = [
     { title: "o2 BTS", category: "photography", href: "/o2-bts", image: "o2-bts-25-thumb.webp" },
     { title: "ride to LROC", category: "photography", href: "/ride-to-lroc", image: "lroc-13-thumb.webp" },
     { title: "wind", category: "film", href: "/wind", image: "wind-hero-2-poster.webp", video: "wind-tile-2.mp4" },
+    { title: "goa '26", category: "film", href: "/goa", image: "goa-hero-1-poster.webp", video: "goa-tile-1.mp4" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-for-catharsis-cover.webp" },
-    { title: "project title", category: "category" },
     { title: "project title", category: "category" },
 ]
 

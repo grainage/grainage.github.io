@@ -109,7 +109,7 @@ export default function People() {
             <Info
                 title="people"
                 desc={rag([
-                    ["Placeholder description: who these", "people are, and how and why you", "photographed them."],
+                    ["people i lived and loved with,", "people i saw the world with,", "people i always felt like", "pointing the camera towards.", "a growing place in my heart for", "people that are and once were."],
                 ])}
                 facts={["year\ntype", "2022 – current\nphotography"]}
                 practice="photography, photo editing"

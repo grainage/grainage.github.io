@@ -17,9 +17,9 @@ export default function HeadshotSheet() {
     return (
         <>
             <div className={s.toggle + " tiny-head"} role="group" aria-label="Colour or black and white">
-                <button type="button" aria-pressed={!bw} onClick={() => setBw(false)}>colour</button>
+                <button type="button" aria-pressed={bw} onClick={() => setBw(true)}>b&amp;w</button>
                 <span aria-hidden="true">/</span>
-                <button type="button" aria-pressed={bw} onClick={() => setBw(true)}>black &amp; white</button>
+                <button type="button" aria-pressed={!bw} onClick={() => setBw(false)}>color</button>
             </div>
             <PhotoRows photos={photos(bw)} rows={Array(4).fill(7)} phoneRows={Array(7).fill(4)} />
         </>

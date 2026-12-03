@@ -1,4 +1,5 @@
-import { Book, Hero, Info, Pic, ProjectPage, rag } from "@/components/Project"
+import { Book, Hero, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
+import FilmPlayer from "@/components/FilmPlayer"
 import { BASE, m } from "@/lib/media"
 import s from "../project.module.css"
 
@@ -52,6 +53,13 @@ export default function Jump() {
                 <img src={BASE + "/media/jump-banknote.webp"} alt="JUMP banknote" loading="lazy" width={1440} height={756} style={{ width: 640, maxWidth: "100%", height: "auto", display: "block" }} />
                 <Pic src="wkBrydlm79Gy3RRNrfXCtRAyAWI.png" ratio={2.28} width={812} contain />
                 <Pic src="2dgammdIOVdhiMVXvg5UEfCM6Q.png" ratio={2.42} width={763} contain />
+            </section>
+
+            <section className={s.col} style={{ padding: "150px 24px 0" }}>
+                <figure style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, width: 1000, maxWidth: "100%", margin: 0 }}>
+                    <FilmPlayer name="jump-film-1" poster={m("jump-film-1-poster.webp")} alt="Black and white night film under a flyover: a figure kneels on a ledge painting a graffiti piece as a car blurs past" duration="1:07" />
+                    <figcaption><Label>grbridge</Label></figcaption>
+                </figure>
             </section>
 
             <section style={{ padding: "150px 24px 90px" }}>

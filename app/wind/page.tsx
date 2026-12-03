@@ -8,7 +8,7 @@ export const metadata = { title: "wind" }
 export default function Wind() {
     return (
         <ProjectPage>
-            <HeroVideo src="wind-hero.mp4" poster="wind-hero-poster.webp" ratio={1800 / 1080}
+            <HeroVideo src="wind-hero-2.mp4" poster="wind-hero-2-poster.webp" ratio={1800 / 1080}
                 alt="Muted loop: wind moving through tall grass, a person running through green brush with arms up, then grass on a windy slope" />
             <Info
                 title="wind"

@@ -49,10 +49,9 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
             [17, 1200, 800, "Two friends seen from behind, one in white with a satchel, against a violet dusk sky"],
             [18, 1200, 800, "A man in glasses and a white shirt looking up at the dusk sky"],
             [19, 1200, 800, "A deep blue and violet dusk sky over a dark horizon"],
-            [20, 1200, 800, "Dry bushes lit orange against a pink sunset sky"],
             [21, 1200, 800, "Tall dry grass glowing orange and pink against a magenta sky"],
         ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 3],
+        rows: [3, 2],
     },
     {
         photos: ([
@@ -83,16 +82,6 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
     {
         photos: ([
-            [34, 1200, 800, "A man with a towel over his shoulder taking a mirror selfie in a washroom, in black and white"],
-            [35, 1200, 800, "A man in a printed t-shirt taking a mirror selfie in a washroom, in black and white"],
-            [36, 1200, 800, "A man in a dark graphic t-shirt taking a mirror selfie in a washroom, in black and white"],
-            [37, 1200, 800, "A man in a dark shirt holding a camera up in a washroom mirror, in black and white"],
-            [38, 1200, 800, "A man in a checked shirt with a backpack taking a mirror selfie in a washroom, in black and white"],
-        ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 2],
-    },
-    {
-        photos: ([
             [39, 1200, 800, "A shirtless person pulling a pastel shirt up over their head, the sea behind"],
             [40, 1200, 800, "A blurred overhead shot of a head and a hand in a patterned top, in black and white"],
         ] as [number, number, number, string][]).map(toPhoto),
@@ -100,21 +89,13 @@ const GROUPS: { photos: Photo[]; rows: number[]; maxWidth?: number }[] = [
     },
     {
         photos: ([
-            [41, 1200, 800, "A golden retriever with its eyes closed, being petted at a birthday gathering, in black and white"],
-            [42, 1200, 800, "A smiling man lying on a sofa holding a dog's jaw, in black and white"],
-        ] as [number, number, number, string][]).map(toPhoto),
-        rows: [2], maxWidth: 1100,
-    },
-    {
-        photos: ([
-            [43, 800, 1200, "A man's face in silhouette against a bright window, in black and white"],
             [44, 800, 1200, "A shirtless man covering his mouth with both hands, wide-eyed, in black and white"],
             [45, 800, 1200, "A woman's face in dark light, hair across her cheek, lit in warm orange"],
             [46, 1200, 900, "A tangle of dark hair on a white tiled floor beside two feet, in black and white"],
-            [47, 1200, 800, "Three friends sitting in a studio, one in a checked shirt smiling, in black and white"],
             [48, 1200, 800, "Two people sitting close, an arm and a hand resting on a knee, in black and white"],
+            [41, 1200, 800, "A golden retriever with its eyes closed, being petted at a birthday gathering, in black and white"],
         ] as [number, number, number, string][]).map(toPhoto),
-        rows: [3, 3],
+        rows: [3, 2],
     },
 ]
 

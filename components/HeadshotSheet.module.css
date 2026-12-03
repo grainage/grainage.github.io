@@ -1,0 +1,4 @@
+.toggle { display: flex; align-items: center; gap: 8px; color: rgb(163, 163, 163); }
+.toggle button { background: none; border: 0; padding: 8px 0; font: inherit; color: inherit; cursor: pointer; }
+.toggle button[aria-pressed="true"] { color: rgb(243, 243, 243); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .toggle button[aria-pressed="false"]:hover { color: rgb(243, 243, 243); } }

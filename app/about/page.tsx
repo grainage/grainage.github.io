@@ -17,6 +17,7 @@ const SECTIONS: Record<string, Row[]> = {
         { years: "2010 – 2020", text: ["Amanora School, Ryan Education,", "primary and high school"] },
     ],
     experience: [
+        { years: "Aug – Nov 2026", role: ["Graphic Design Intern,", "Ideakicks"], text: ["Social Media Posts,", "Branding Guidelines,", "Marketing Strategy"] },
         { years: "2025", role: ["Art Director, Annual", "Communication Design Showcase"], text: ["Narrative decisions, direction,", "cinematography and editing for", "social media and video collaterals."] },
         { years: "2025 – 2026", role: ["Member of College", "Photography Club"], text: ["Shooting college events, editing and", "colour grading images and videos."] },
     ],

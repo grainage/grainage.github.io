@@ -9,10 +9,10 @@ export default function Wind() {
     return (
         <ProjectPage>
             <HeroVideo src="wind-hero.mp4" poster="wind-hero-poster.webp" ratio={1800 / 1080}
-                alt="Muted loop: friends gather on a misty cliff above a lake, one with hands behind their head" />
+                alt="Muted loop: wind moving through tall grass, a person running through green brush with arms up, then grass on a windy slope" />
             <Info
                 title="wind"
-                desc={rag([["Description coming soon.", "Placeholder text."]])}
+                desc={rag([["an impromptu drive", "to a spot in tifanwadi"]])}
                 descWidth={373}
                 facts={["year\ntype", "2025\nfilm"]}
                 practice={"shooting, editing\nand color grading"}

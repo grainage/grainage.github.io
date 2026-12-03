@@ -1,4 +1,4 @@
-.fig { margin: 0; padding: 0; border: 0; background: none; flex-basis: 0; min-width: 0; cursor: zoom-in; display: block; }
+.fig { position: relative; margin: 0; padding: 0; border: 0; background: none; flex-basis: 0; min-width: 0; cursor: zoom-in; display: block; }
 .media { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Justified rows, full width; on phones one photo per line, uncropped. */
@@ -28,3 +28,8 @@
 @media (hover: hover) and (pointer: fine) { .bar button:hover, .close button:hover { color: rgb(163, 163, 163); } }
 .count { color: rgb(163, 163, 163); min-width: 4em; text-align: center; }
 .close { position: absolute; top: 8px; right: 16px; }
+
+/* Second version laid over the first: fades in once loaded, out again when switched back */
+.over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+.overOn .over[data-l="1"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .over { transition: none; } }

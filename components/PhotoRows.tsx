@@ -2,13 +2,16 @@
 import { useCallback, useEffect, useState } from "react"
 import s from "./PhotoRows.module.css"
 
-export type Photo = { thumb: string; full: string; w: number; h: number; alt: string }
+export type Photo = { thumb: string; full: string; w: number; h: number; alt: string; over?: { thumb: string; full: string } }
 
 /** `leadWidth` caps a single-photo first row (a lead frame) narrower than the rows below it.
  *  Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
  *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
  *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
-export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows, leadWidth }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[]; leadWidth?: number }) {
+export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows, leadWidth, overOn = false }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[]; leadWidth?: number; overOn?: boolean }) {
+    // Photos with `over` carry a second version laid on top: it loads the first time `overOn` is true, then fades in as each image arrives.
+    const [wanted, setWanted] = useState(false)
+    useEffect(() => { if (overOn) setWanted(true) }, [overOn])
     const [open, setOpen] = useState<number | null>(null)
     const close = useCallback(() => setOpen(null), [])
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])
@@ -36,9 +39,10 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneR
             {group(lens).map((row, r) => (
                 <div key={r} className={s.row} style={leadWidth && r === 0 && row.length === 1 ? { maxWidth: leadWidth, width: "100%", alignSelf: "center" } : undefined}>
                     {row.map(({ p, i }) => (
-                        <button key={p.full} type="button" className={s.fig} onClick={() => setOpen(i)}
+                        <button key={p.full} type="button" className={s.fig + (overOn ? " " + s.overOn : "")} onClick={() => setOpen(i)}
                             style={{ flexGrow: p.w / p.h, aspectRatio: `${p.w} / ${p.h}`, outline: frame, outlineOffset: frame ? -1 : undefined }} aria-label={"Open photo: " + p.alt}>
                             <img className={s.media} src={p.thumb} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                            {p.over && wanted && <img className={s.over} ref={(el) => { if (el && el.complete && el.naturalWidth) el.dataset.l = "1" }} onLoad={(e) => { e.currentTarget.dataset.l = "1" }} src={p.over.thumb} alt="" aria-hidden="true" width={p.w} height={p.h} loading="lazy" decoding="async" />}
                         </button>
                     ))}
                 </div>
@@ -52,7 +56,7 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneR
             {phoneRows && render(phoneRows, s.phoneOnly)}
             {open !== null && (
                 <div className={s.view} role="dialog" aria-modal="true" aria-label={photos[open].alt} onClick={close}>
-                    <img src={photos[open].full} alt={photos[open].alt} />
+                    <img src={overOn && photos[open].over ? photos[open].over!.full : photos[open].full} alt={photos[open].alt} />
                     <div className={s.bar + " tiny-head"} onClick={(e) => e.stopPropagation()}>
                         <button type="button" onClick={() => step(-1)}>previous</button>
                         <span className={s.count}>{open + 1} / {photos.length}</span>

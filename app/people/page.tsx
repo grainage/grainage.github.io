@@ -105,7 +105,7 @@ const pairs = (n: number) => [...Array(Math.floor(n / 2)).fill(2), ...(n % 2 ? [
 export default function People() {
     return (
         <ProjectPage>
-            <Hero src="people-01.webp" ratio={3 / 2} alt="A woman resting her chin on her hand, looking off to the side, in black and white" />
+            <Hero src="people-hero.webp" ratio={3 / 2} alt="A close-up of a girl's face with fairy lights glowing behind her, in black and white" />
             <Info
                 title="people"
                 desc={rag([

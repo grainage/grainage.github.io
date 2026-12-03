@@ -1,4 +1,4 @@
-import { Book, Hero, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
+import { Book, Hero, Info, Pic, ProjectPage, rag } from "@/components/Project"
 import FilmPlayer from "@/components/FilmPlayer"
 import { BASE, m } from "@/lib/media"
 import s from "../project.module.css"
@@ -58,7 +58,6 @@ export default function Jump() {
             <section className={s.col} style={{ padding: "150px 24px 0" }}>
                 <figure style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, width: 1000, maxWidth: "100%", margin: 0 }}>
                     <FilmPlayer name="jump-film-1" poster={m("jump-film-1-poster.webp")} alt="Black and white night film under a flyover: a figure kneels on a ledge painting a graffiti piece as a car blurs past" duration="1:07" />
-                    <figcaption><Label>grbridge</Label></figcaption>
                 </figure>
             </section>
 

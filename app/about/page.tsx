@@ -6,7 +6,7 @@ export const metadata = { title: "about" }
 const MAIL = "karperudra2525@gmail.com"
 const BIO = "I'm a visual and experimental designer, dipping toes into any medium of work that sparks curiosity. I have an intrinsic passion for exercising the practices of art and design with an untethered approach. Self-expression is at the core of my design philosophy."
 
-type Row = { years?: string; text: string[] }
+type Row = { years?: string; text: string[]; role?: string[] }
 const SECTIONS: Record<string, Row[]> = {
     "based in": [{ text: ["Ahmedabad, where I study.", "Originally from Pune."] }],
     languages: [{ text: ["English, Hindi, Marathi."] }],
@@ -17,8 +17,8 @@ const SECTIONS: Record<string, Row[]> = {
         { years: "2010 – 2020", text: ["Amanora School, Ryan Education,", "primary and high school"] },
     ],
     experience: [
-        { years: "2025", text: ["Art Director, Annual Communication", "Design Showcase. Narrative decisions,", "direction, cinematography and editing", "for social media and video collaterals."] },
-        { years: "2025 – 2026", text: ["Member, college photography club.", "Shooting college events, editing and", "colour grading images and videos."] },
+        { years: "2025", role: ["Art Director, Annual", "Communication Design Showcase"], text: ["Narrative decisions, direction,", "cinematography and editing for", "social media and video collaterals."] },
+        { years: "2025 – 2026", role: ["Member of College", "Photography Club"], text: ["Shooting college events, editing and", "colour grading images and videos."] },
     ],
 }
 
@@ -29,7 +29,8 @@ function Sec({ label }: { label: string }) {
             {SECTIONS[label].map((r, i) => (
                 <p key={i}>
                     {r.years && <span className="muted">{r.years}<br /></span>}
-                    {r.text.map((t, j) => <span key={j}>{t}{j < r.text.length - 1 && <br />}</span>)}
+                    {r.role && <span>{r.role.map((t, j) => <span key={j}>{t}{j < r.role!.length - 1 && <br />}</span>)}<br /></span>}
+                    <span className={r.role ? s.desc : undefined}>{r.text.map((t, j) => <span key={j}>{t}{j < r.text.length - 1 && <br />}</span>)}</span>
                 </p>
             ))}
         </section>

@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav"
+import BackTo from "@/components/BackTo"
 import InteractiveBook, { BookPageCount } from "@/components/InteractiveBook"
 import { m, ms } from "@/lib/media"
 
@@ -12,6 +13,7 @@ export function ProjectPage({ light = false, flush = false, children }: { light?
             <Nav />
             <main className="page" style={{ paddingTop: flush ? 0 : 50, background: light ? C.white : C.black, color: light ? C.black : C.white, minHeight: "100vh" }}>
                 {children}
+                <BackTo light={light} />
             </main>
         </>
     )

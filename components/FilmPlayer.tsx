@@ -10,8 +10,8 @@ const small: React.CSSProperties = { fontSize: 13, lineHeight: "16px", letterSpa
  * "play film 1:19" cue. Click plays with sound; while playing only a 1px progress line shows,
  * and hovering (or pausing) brings up a thin text row: pause, time, sound, full screen.
  *
- * Streams as HLS, 1080p only (in 2-second chunks; one size keeps the site small). About a second
- * after the page loads, each film fetches its first chunk so play starts at once.
+ * Streams as HLS, 1080p only (in 2-second chunks; one size keeps the site small). Once the hero clip is
+ * playing and the film is near the screen, each film fetches its first chunk so play starts at once.
  * Safari plays HLS natively; other browsers use hls.js.
  */
 export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3" }: { name: string; poster: string; alt: string; duration: string; ratio?: string }) {
@@ -20,6 +20,7 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
     const [playing, setPlaying] = useState(false)
     const [hover, setHover] = useState(false)
     const [, tick] = useState(0)
+    const startRef = useRef<() => void>(() => {})
 
     useEffect(() => {
         import("hls.js") // prefetch
@@ -40,12 +41,23 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
             v.addEventListener("play", () => { h.config.maxBufferLength = 30; h.config.maxMaxBufferLength = 60 }, { once: true })
             hls = h
         }
-        const t = window.setTimeout(start, 1200)
+        startRef.current = start
+        // Wait for the page's hero clip to be playing (else films fight it for bandwidth), and
+        // only pre-load once the film is within about a screen of view. Fallback after ~10 s.
+        let heroDone = false, near = false
+        const go = () => { if (heroDone && near) start() }
+        const hero = document.querySelector<HTMLVideoElement>(".hero video")
+        const heroReady = () => { heroDone = true; go() }
+        if (!hero || (!hero.paused && hero.readyState >= 2) || hero.readyState >= 4) heroDone = true
+        else { hero.addEventListener("playing", heroReady, { once: true }); hero.addEventListener("canplaythrough", heroReady, { once: true }) }
+        const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; go() }, { rootMargin: "100% 0px" })
+        io.observe(v)
+        const t = window.setTimeout(start, 10000)
         const on = () => setPlaying(true), off = () => setPlaying(false), up = () => tick((n) => n + 1)
         v.addEventListener("play", on); v.addEventListener("pause", off)
         v.addEventListener("timeupdate", up); v.addEventListener("volumechange", up)
         return () => {
-            window.clearTimeout(t); hls?.destroy()
+            window.clearTimeout(t); io.disconnect(); hero?.removeEventListener("playing", heroReady); hero?.removeEventListener("canplaythrough", heroReady); hls?.destroy()
             v.removeEventListener("play", on); v.removeEventListener("pause", off)
             v.removeEventListener("timeupdate", up); v.removeEventListener("volumechange", up)
         }
@@ -55,6 +67,7 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
         const v = ref.current
         if (!v) return
         if (!started) setStarted(true)
+        startRef.current()
         if (v.paused) v.play().catch(() => {}); else v.pause()
     }
     const v = ref.current

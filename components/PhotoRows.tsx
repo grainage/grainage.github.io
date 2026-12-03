@@ -4,10 +4,11 @@ import s from "./PhotoRows.module.css"
 
 export type Photo = { thumb: string; full: string; w: number; h: number; alt: string }
 
-/** Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
+/** `leadWidth` caps a single-photo first row (a lead frame) narrower than the rows below it.
+ *  Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
  *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
  *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
-export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[] }) {
+export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows, leadWidth }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[]; leadWidth?: number }) {
     const [open, setOpen] = useState<number | null>(null)
     const close = useCallback(() => setOpen(null), [])
     const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])
@@ -33,7 +34,7 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneR
     const render = (lens: number[], cls: string) => (
         <div className={s.rows + " " + cls} style={{ maxWidth }}>
             {group(lens).map((row, r) => (
-                <div key={r} className={s.row}>
+                <div key={r} className={s.row} style={leadWidth && r === 0 && row.length === 1 ? { maxWidth: leadWidth, width: "100%", alignSelf: "center" } : undefined}>
                     {row.map(({ p, i }) => (
                         <button key={p.full} type="button" className={s.fig} onClick={() => setOpen(i)}
                             style={{ flexGrow: p.w / p.h, aspectRatio: `${p.w} / ${p.h}`, outline: frame, outlineOffset: frame ? -1 : undefined }} aria-label={"Open photo: " + p.alt}>

@@ -10,7 +10,7 @@ type Row = { years?: string; text: string[]; role?: string[] }
 const SECTIONS: Record<string, Row[]> = {
     "based in": [{ text: ["Ahmedabad, where I study.", "Originally from Pune."] }],
     languages: [{ text: ["English, Hindi, Marathi."] }],
-    tools: [{ text: ["DaVinci Resolve, InDesign, Lightroom,", "Photoshop, Illustrator, Figma, FL Studio."] }],
+    tools: [{ text: ["DaVinci Resolve, InDesign,", "Lightroom, Photoshop, Illustrator,", "Figma, FL Studio."] }],
     education: [
         { years: "2024 – now", text: ["B.Des (Hons.) Communication Design,", "Unitedworld Institute of Design"] },
         { years: "2021 – 2023", text: ["Symbiosis College of Arts", "and Commerce, 11th and 12th grade"] },
@@ -38,7 +38,7 @@ function Sec({ label }: { label: string }) {
     )
 }
 
-// Statement across the top, then four equal columns.
+// Statement across the top, then three equal columns.
 export default function About() {
     return (
         <>
@@ -55,10 +55,10 @@ export default function About() {
                             <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
                         </div>
+                        <Sec label="based in" />
                     </div>
                     <div className={s.col}><Sec label="experience" /></div>
-                    <div className={s.col}><Sec label="education" /></div>
-                    <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
+                    <div className={s.col}><Sec label="education" /><Sec label="tools" /><Sec label="languages" /></div>
                 </div>
             </main>
         </>

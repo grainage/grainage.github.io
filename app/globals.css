@@ -76,7 +76,6 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .tiny-head { font-weight: 700; font-size: 12px; line-height: 1em; }
 .medium-head { font-weight: 400; font-size: 18px; line-height: 1.3em; }
 .bigish-head { font-weight: 400; font-size: 24px; line-height: 1em; }
-.big-head { font-weight: 700; font-size: 36px; line-height: 1em; }
 .scroll-label { font-weight: 700; font-size: 16px; line-height: 1em; }
 .body-text { font-weight: 400; font-size: 18px; line-height: 1.1em; }
 .lines { white-space: pre-line; }

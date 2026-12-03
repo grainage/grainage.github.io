@@ -4,7 +4,6 @@
 // only the Framer property controls were removed.
 
 import * as React from "react"
-import { RenderTarget } from "@/lib/framer-shim"
 
 interface BookProps {
     width?: number
@@ -258,7 +257,6 @@ export default function InteractiveBook(props: BookProps) {
     const needW = spreadOpen ? pw * 2 : pw
     const [fit, setFit] = React.useState({ scale: 1, dx: 0 })
     React.useEffect(() => {
-        if (RenderTarget.current() === RenderTarget.canvas) { setFit({ scale: 1, dx: 0 }); return }
         const update = () => {
             const el = rootRef.current
             if (!el) return

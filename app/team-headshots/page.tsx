@@ -7,7 +7,7 @@ export const metadata = { title: "team headshots" }
 export default function TeamHeadshots() {
     return (
         <ProjectPage>
-            <Hero src="headshots-14.webp" ratio={3 / 2} position="center 30%" alt="A smiling team member in glasses against a white wall" />
+            <Hero src="headshots-hero.webp" ratio={3 / 2} alt="Two black and white headshots side by side: a frowning team member in a knit sweater and a team member with curly hair in a striped shirt" />
             <Info
                 title="team headshots"
                 desc={rag([["headshots of the entire team", "during my internship at ideakicks."]])}

@@ -98,11 +98,11 @@ const split = (n: number, per: number) => {
 export default function Street() {
     return (
         <ProjectPage>
-            <Hero src="street-11.webp" ratio={3 / 2} alt="An old man in thick black glasses and a checked shirt looking up, a market stall behind him" />
+            <Hero src="street-15.webp" ratio={3 / 2} position="center 35%" alt="A man holding a goat in his arms in the middle of a crowd" />
             <Info
                 title="street"
-                desc={rag([["description to come,", "hand-set line by line."]])}
-                facts={["year\ntype", "xxxx\nphotography"]}
+                desc={rag([["images from the street,", "reflections of the self."]])}
+                facts={["year\ntype", "2022 – current\nphotography"]}
                 practice="photography, photo editing"
             />
             {CHAPTERS.map((c, i) => {

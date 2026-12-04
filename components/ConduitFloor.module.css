@@ -14,6 +14,8 @@
 .cut img { --b: 1px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(-1 * var(--b)) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(-1 * var(--b)) 0 #fff)
   drop-shadow(var(--b) var(--b) 0 #fff) drop-shadow(calc(-1 * var(--b)) var(--b) 0 #fff) drop-shadow(var(--b) calc(-1 * var(--b)) 0 #fff) drop-shadow(calc(-1 * var(--b)) calc(-1 * var(--b)) 0 #fff)
   drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+/* rectangular stickers without the white border */
+.plain img { filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
 /* holo foil, Pokemon-card style: angled rainbow bands (color-dodge) + fine sparkle + a glare that follows the pointer, all clipped to the sticker shape */
 .foil, .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0;
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; transition: opacity .3s ease; }

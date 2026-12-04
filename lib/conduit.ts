@@ -1,7 +1,7 @@
 // Conduit: smaller one-off pieces, from the Drive folder "repository".
 // Folder = category, file name = caption (variation numbers dropped). Pieces sharing a group sit together in one pile.
 // Images: /public/conduit/<id>-s.webp (640px, used on the floor) and <id>-l.webp (1600px, opened on click).
-export type Piece = { id: string; title: string; cat: Cat; group: string; w: number; h: number; cut?: boolean }
+export type Piece = { id: string; title: string; cat: Cat; group: string; w: number; h: number; cut?: boolean; plain?: boolean }
 export type Cat = "flyer" | "poster" | "sketch" | "sticker" | "type-fun"
 export const CATS: Cat[] = ["flyer", "poster", "sketch", "sticker", "type-fun"]
 
@@ -37,9 +37,9 @@ export const PIECES: Piece[] = [
     { id: "licensegrainage-01", title: "licensegrainage", cat: "sticker", group: "licensegrainage", w: 640, h: 228, cut: true },
     { id: "licensegrainage-02", title: "licensegrainage", cat: "sticker", group: "licensegrainage", w: 640, h: 234, cut: true },
     { id: "licensegrainage-03", title: "licensegrainage", cat: "sticker", group: "licensegrainage", w: 640, h: 360, cut: true },
-    { id: "slap-sticker", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 154, cut: true },
-    { id: "slap-sticker-2", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true },
-    { id: "slap-sticker-3", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true },
+    { id: "slap-sticker", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 154, cut: true, plain: true },
+    { id: "slap-sticker-2", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true, plain: true },
+    { id: "slap-sticker-3", title: "slap sticker", cat: "sticker", group: "slap sticker", w: 640, h: 164, cut: true, plain: true },
     { id: "homer-02", title: "homer", cat: "sticker", group: "homer", w: 640, h: 420, cut: true },
     { id: "go-slower-stay-longer-01", title: "go slower stay longer", cat: "type-fun", group: "go slower stay longer", w: 640, h: 640 },
     { id: "go-slower-stay-longer-02", title: "go slower stay longer", cat: "type-fun", group: "go slower stay longer", w: 640, h: 640 },

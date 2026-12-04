@@ -4,8 +4,8 @@
    the grid. The active one is white (like the nav). Phones: two rows of three (below). */
 /* Filter row: project count (updates with the filter) at the left, filters at the right. It stays under the nav while scrolling. */
 .filterRow { position: sticky; top: 50px; z-index: 4; background: var(--almost-black); display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 6px; padding: 8px 0; }
-.count { font-size: 13px; line-height: 1.4em; color: #8c8c8c; font-variant-numeric: tabular-nums; }
-.filters { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 20px;
+.count { margin-left: auto; font-size: 13px; line-height: 1.4em; color: #8c8c8c; font-variant-numeric: tabular-nums; }
+.filters { margin: 0; padding: 0; list-style: none; display: flex; justify-content: flex-start; gap: 20px;
   font-weight: 400; font-size: 13px; line-height: 1.4em; }
 .filter { background: none; border: 0; padding: 0; font: inherit; color: #8c8c8c; cursor: pointer; transition: color .15s; text-align: left; }
 .filterOn { color: var(--almost-white); }
@@ -26,6 +26,6 @@
   .grid { display: flex; flex-direction: column; gap: 16px; }
   /* Phone: the filters sit above the grid in two rows of three */
   .filterRow { flex-direction: column; top: 68px; margin: 0 0 12px; }
-  .count { margin-bottom: 6px; }
+  .count { margin: 6px 0 0; }
   .filters { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 20px; margin: 0; }
 }

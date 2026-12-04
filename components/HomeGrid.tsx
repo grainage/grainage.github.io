@@ -35,7 +35,6 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
         <>
             <main className={styles.main}>
                 <div className={styles.filterRow}>
-                <span className={styles.count}>{shown.length} projects</span>
                 <ul className={styles.filters} aria-label="Filter projects">
                     {FILTERS.map((f) => (
                         <li key={f}>
@@ -44,6 +43,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                         </li>
                     ))}
                 </ul>
+                <span className={styles.count}>{shown.length} projects</span>
                 </div>
                 <div key={changes} className={styles.grid}>
                     {/* prefetch off: prefetching a project also preloads its full-size hero image (~1.7 MB across all tiles) */}

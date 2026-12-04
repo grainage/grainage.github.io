@@ -23,8 +23,8 @@
 .count { font-size: 13px; line-height: 1.4em; color: #8c8c8c; font-variant-numeric: tabular-nums; }
 /* 1 peek: three rows plus the top ~40px of row 4 fit the screen; tiles get a bit shorter on short screens */
 @media (min-width: 810px) { .peek .image { max-height: calc((100svh - 248px) / 3); } }
-/* mix: on short screens tiles shrink a little so the third row and its titles fit above the fold */
-@media (min-width: 810px) { .capfit .image { max-height: max(150px, calc((100svh - 226px) / 3)); } }
+/* mix: on short screens tiles shrink a little so exactly three rows and their titles fit, with row 4 fully below the fold */
+@media (min-width: 810px) { .capfit .image { max-height: max(150px, calc((100svh - 216px) / 3)); } }
 /* 3 fade to black at the bottom edge of the first screen */
 .fadeEdge { position: fixed; left: 0; right: 0; bottom: 0; height: 100px; z-index: 5; pointer-events: none;
   background: linear-gradient(to bottom, rgba(13,13,13,0), rgba(13,13,13,.6)); transition: opacity .4s ease; }

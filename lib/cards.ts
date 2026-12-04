@@ -23,5 +23,6 @@ export const cards: Card[] = [
     { title: "automobiles", category: "photography", href: "/automobiles", image: "auto-pullman-bw-thumb.webp" },
     { title: "sachin-jigar", category: "photography", href: "/sachin-jigar", image: "sachin-jigar-5-thumb.webp" },
     { title: "swaying", category: "photography", href: "/swaying", image: "swaying-06-thumb.webp" },
+    { title: "dream", category: "film", href: "/dream", image: "dream-hero-1-poster.webp", video: "dream-tile-1.mp4" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-thumb.webp" },
 ]

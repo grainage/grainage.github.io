@@ -85,14 +85,21 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 c.restore()
                 // printed ring text, set along the outer edge like a real disc
                 const arc = (txt: string, rad: number, mid: number, size: number, flip = false) => {
-                    c.save(); c.translate(r, r); c.font = `700 ${size}px Array, Helvetica, Arial, sans-serif`; c.fillStyle = "rgba(255,255,255,0.92)"; c.textAlign = "center"; c.textBaseline = "middle"
-                    const step = (size * 0.62) / rad; let a = mid - (step * (txt.length - 1)) / 2
-                    const chars = flip ? [...txt].reverse() : [...txt]
-                    for (const ch of chars) { c.save(); c.rotate(flip ? a - Math.PI / 2 : a + Math.PI / 2); c.translate(0, flip ? rad : -rad); c.fillText(ch, 0, 0); c.restore(); a += step }
+                    c.save(); c.translate(r, r); c.font = `700 ${size}px Array, Helvetica, Arial, sans-serif`; c.fillStyle = "rgba(255,255,255,0.92)"; c.textAlign = "left"; c.textBaseline = "middle"
+                    const chars = [...txt], track = size * 0.06
+                    // optical spacing: each glyph advances by its own kerned width (pair measure minus next glyph), plus light tracking
+                    const adv = chars.map((ch, i) => i < chars.length - 1 ? c.measureText(ch + chars[i + 1]).width - c.measureText(chars[i + 1]).width + track : c.measureText(ch).width)
+                    const total = adv.reduce((x, y) => x + y, 0) - track
+                    let pos = -total / 2
+                    for (let i = 0; i < chars.length; i++) {
+                        const w = c.measureText(chars[i]).width, a = mid + (flip ? -1 : 1) * ((pos + w / 2) / rad)
+                        c.save(); c.rotate(a + (flip ? -Math.PI / 2 : Math.PI / 2)); c.translate(0, flip ? rad : -rad); c.textAlign = "center"; c.fillText(chars[i], 0, 0); c.restore()
+                        pos += adv[i]
+                    }
                     c.restore()
                 }
                 arc("MEMOS FOR CATHARSIS", r * 0.9, -Math.PI / 2, 40)
-                arc("2024 · AUDIO MEMOS", r * 0.9, Math.PI / 2, 30, true)
+                arc("2024", r * 0.9, Math.PI / 2, 34, true)
                 c.beginPath(); c.arc(r, r, r - 3, 0, Math.PI * 2); c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 4; c.stroke()
                 discTex.needsUpdate = true; draw()
             }

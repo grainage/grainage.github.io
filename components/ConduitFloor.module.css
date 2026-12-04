@@ -14,13 +14,20 @@
 .cut img { --b: 1px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(-1 * var(--b)) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(-1 * var(--b)) 0 #fff)
   drop-shadow(var(--b) var(--b) 0 #fff) drop-shadow(calc(-1 * var(--b)) var(--b) 0 #fff) drop-shadow(var(--b) calc(-1 * var(--b)) 0 #fff) drop-shadow(calc(-1 * var(--b)) calc(-1 * var(--b)) 0 #fff)
   drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
-/* holo foil: a soft rainbow sheen clipped to the sticker's own shape (mask = the same image), slides with the pointer */
-.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
-  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
-  background: linear-gradient(115deg, #ff6ec7, #ffd86e, #6effa8, #6ec8ff, #b06eff, #ff6ec7) var(--fx, 30%) var(--fy, 30%) / 300% 300%;
-  transition: background-position .25s ease-out, opacity .3s ease; }
-@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil { opacity: .3; } }
-@media (prefers-reduced-motion: reduce) { .foil { transition: none; } }
+/* rectangular stickers without the white border */
+.plain img { filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+/* holo foil, Pokemon-card style: angled rainbow bands (color-dodge) + fine sparkle + a glare that follows the pointer, all clipped to the sticker shape */
+.foil, .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; transition: opacity .3s ease; }
+.foil { mix-blend-mode: color-dodge; filter: brightness(.85) contrast(1.2) saturate(1.3);
+  background:
+    repeating-linear-gradient(-50deg, #ff4fd8 0%, #ffe14f 9%, #4fc3ff 18%, #9b6bff 27%, #ff4fd8 36%) var(--fx, 50%) var(--fy, 50%) / 260% 260%; }
+.glare { mix-blend-mode: overlay;
+  background: radial-gradient(farthest-corner circle at var(--fx, 50%) var(--fy, 50%), rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 30%, rgba(0,0,0,.35) 90%); }
+@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil, .bigwrap:hover .foil { opacity: .38; } .piece:hover .glare, .held .glare, .bigwrap:hover .glare { opacity: .4; } }
+.tilt { display: block; position: relative; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; will-change: transform; }
+.bigwrap { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; position: relative; display: block; width: fit-content; max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { .foil, .glare { transition: none; } }
 .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:focus-visible img { transform: scale(1.04); }
 @media (hover: hover) and (pointer: fine) { .piece:hover { z-index: 9999 !important; } .piece:hover img { transform: scale(1.04); } }

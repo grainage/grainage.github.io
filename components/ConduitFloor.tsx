@@ -321,6 +321,7 @@ export default function ConduitFloor() {
                             onPointerDown={(e) => down(e, p.id)}
                             onPointerMove={(e) => { move(e); if (p.cut && e.pointerType !== "touch") foilAt(e) }}
                             onPointerUp={up}
+                            onPointerLeave={p.cut ? foilOff : undefined}
                             onPointerCancel={up}
                             onClick={() => {
                                 if (justDragged.current) { justDragged.current = false; return }
@@ -330,8 +331,8 @@ export default function ConduitFloor() {
                             aria-hidden={!on || undefined}
                             aria-label={`${p.title}, ${p.cat}`}
                         >
-                            <img src={src(p, "s")} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable={false} />
-                            {p.cut && <><span className={s.foil} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /><span className={s.glare} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /></>}
+                            <span className={s.tilt}><img src={src(p, "s")} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable={false} />
+                            {p.cut && <><span className={s.foil} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /><span className={s.glare} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /></>}</span>
                             <span className={s.tag}>{p.title}</span>
                         </button>
                     )
@@ -352,7 +353,7 @@ export default function ConduitFloor() {
                     </button>
                     {/* caption row is as wide as the image, so the count sits flush with its right edge */}
                     <div className={s.figure}>
-                        <span className={s.bigwrap} onPointerMove={cur.cut ? foilAt : undefined}>
+                        <span className={s.bigwrap} onPointerMove={cur.cut ? foilAt : undefined} onPointerLeave={cur.cut ? foilOff : undefined}>
                             <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />
                             {cur.cut && <><span className={s.foil} style={{ ["--m" as string]: `url(${src(cur, "l")})` }} aria-hidden="true" /><span className={s.glare} style={{ ["--m" as string]: `url(${src(cur, "l")})` }} aria-hidden="true" /></>}
                         </span>
@@ -374,6 +375,15 @@ function foilAt(e: React.PointerEvent) {
     const r = el.getBoundingClientRect()
     el.style.setProperty("--fx", `${Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)).toFixed(0)}%`)
     el.style.setProperty("--fy", `${Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100)).toFixed(0)}%`)
+    // the sticker leans toward the pointer (like tilting a real foil sticker in your hand)
+    const nx = Math.min(1, Math.max(-1, ((e.clientX - r.left) / r.width - 0.5) * 2))
+    const ny = Math.min(1, Math.max(-1, ((e.clientY - r.top) / r.height - 0.5) * 2))
+    el.style.setProperty("--ry", `${(nx * 14).toFixed(1)}deg`)
+    el.style.setProperty("--rx", `${(-ny * 14).toFixed(1)}deg`)
+}
+function foilOff(e: React.PointerEvent) {
+    const el = e.currentTarget as HTMLElement
+    el.style.removeProperty("--rx"); el.style.removeProperty("--ry")
 }
 
 // Pieces that are filtered out fade away where they last lay instead of jumping to 0,0.

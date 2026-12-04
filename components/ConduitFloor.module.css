@@ -24,7 +24,8 @@
 .glare { mix-blend-mode: overlay;
   background: radial-gradient(farthest-corner circle at var(--fx, 50%) var(--fy, 50%), rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 30%, rgba(0,0,0,.35) 90%); }
 @media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil, .bigwrap:hover .foil { opacity: .6; } .piece:hover .glare, .held .glare, .bigwrap:hover .glare { opacity: .6; } }
-.bigwrap { position: relative; display: block; width: fit-content; max-width: 100%; }
+.tilt { display: block; position: relative; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; will-change: transform; }
+.bigwrap { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; position: relative; display: block; width: fit-content; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .foil, .glare { transition: none; } }
 .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:focus-visible img { transform: scale(1.04); }

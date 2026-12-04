@@ -156,7 +156,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             lid.add(front3, frontGloss, leafGloss, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
-            { // faint blue glow behind the case and a soft floor shadow
+            { // soft floor shadow (the blue glow is a CSS gradient on the container, so it fades out before the edges)
                 const mk = (stops: [number, string][], w: number, h: number, x: number, y: number, z: number, rx = 0) => {
                     const cv2 = document.createElement("canvas"); cv2.width = cv2.height = 256
                     const c = cv2.getContext("2d")!, g = c.createRadialGradient(128, 128, 0, 128, 128, 128)
@@ -164,7 +164,6 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                     const t = new T.CanvasTexture(cv2); const mm = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }))
                     mm.position.set(x, y, z); mm.rotation.x = rx; mm.renderOrder = 0; scene.add(mm)
                 }
-                mk([[0, "rgba(70,120,255,0.16)"], [0.5, "rgba(50,90,230,0.06)"], [1, "rgba(40,80,220,0)"]], 6.5, 5.2, 0, 0, -1.5)
                 mk([[0, "rgba(0,0,0,0.28)"], [1, "rgba(0,0,0,0)"]], 3.4, 1.1, 0, -H * 0.72, -0.2, -Math.PI / 2)
             }
             const key = new T.DirectionalLight(0xffffff, 0.2); key.position.set(2, 3, 4); scene.add(key)
@@ -246,7 +245,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
     return (
         <div style={{ width: "100%", maxWidth: 900, display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
             <div ref={wrap} data-cd role="img" aria-label="3D CD case: click to open it and see the disc, drag to rotate"
-                style={{ width: "100%", aspectRatio: String(RATIO * 1.05), userSelect: "none" }} />
+                style={{ width: "100%", aspectRatio: String(RATIO * 1.05), userSelect: "none", background: "radial-gradient(closest-side at 50% 46%, rgba(70,120,255,0.15), rgba(50,90,230,0.06) 55%, rgba(40,80,220,0) 100%)" }} />
             <div style={{ display: "flex", gap: 24 }} className="scroll-label">
                 <button onClick={() => setOpen(api.current?.toggle() ?? false)} style={btn}>{open ? "close case" : "open case"}</button>
                 <span style={{ opacity: 0.5 }}>click or drag</span>

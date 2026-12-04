@@ -21,7 +21,7 @@ export default function HeadshotSheet() {
                 <span aria-hidden="true">/</span>
                 <button type="button" aria-pressed={!bw} onClick={() => setBw(false)}>color</button>
             </div>
-            <PhotoRows photos={photos} overOn={!bw} rows={[14, 14]} maxWidth={1240} phoneRows={Array(7).fill(4)} />
+            <PhotoRows photos={photos} overOn={!bw} rows={Array(4).fill(7)} maxWidth={620} phoneRows={Array(7).fill(4)} />
         </>
     )
 }

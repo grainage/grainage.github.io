@@ -14,12 +14,12 @@
 .cut img { --b: 1px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(-1 * var(--b)) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(-1 * var(--b)) 0 #fff)
   drop-shadow(var(--b) var(--b) 0 #fff) drop-shadow(calc(-1 * var(--b)) var(--b) 0 #fff) drop-shadow(var(--b) calc(-1 * var(--b)) 0 #fff) drop-shadow(calc(-1 * var(--b)) calc(-1 * var(--b)) 0 #fff)
   drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
-/* holo foil: a soft rainbow sheen clipped to the sticker's own shape (mask = the same image), slides with the pointer */
-.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+/* holo foil: the sticker's own colours, blown up, over-saturated and slid with the pointer, plus a white sheen band; clipped to the sticker shape */
+.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: 0; filter: saturate(2.6) contrast(1.3) brightness(1.2);
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
-  background: linear-gradient(115deg, #ff6ec7, #ffd86e, #6effa8, #6ec8ff, #b06eff, #ff6ec7) var(--fx, 30%) var(--fy, 30%) / 300% 300%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.85) 48%, rgba(255,255,255,.2) 56%, transparent 70%) var(--fx, 30%) var(--fy, 30%) / 260% 260% no-repeat, var(--m) var(--fx, 30%) var(--fy, 30%) / 320% 320% no-repeat;
   transition: background-position .25s ease-out, opacity .3s ease; }
-@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil { opacity: .3; } }
+@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) { .foil { transition: none; } }
 .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:focus-visible img { transform: scale(1.04); }

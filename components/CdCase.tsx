@@ -7,7 +7,7 @@ const DEPTH = 0.08 // case thickness as a fraction of its width
 
 /** Clickable, drag-to-rotate 3D CD case (three.js, loaded only when it scrolls into view).
  *  Click: the lid swings open on its hinge and shows the printed disc. */
-export default function CdCase({ front, back, disc }: { front: string; back: string; disc: string }) {
+export default function CdCase({ front, back, disc, liner }: { front: string; back: string; disc: string; liner: string }) {
     const wrap = useRef<HTMLDivElement>(null)
     const api = useRef<{ turn: (to: "front" | "back") => void; toggle: () => boolean } | null>(null)
     const [open, setOpen] = useState(false)
@@ -83,6 +83,16 @@ export default function CdCase({ front, back, disc }: { front: string; back: str
                 c.beginPath(); c.arc(r, r, r * 0.3, 0, Math.PI * 2); c.arc(r, r, r * 0.125, 0, Math.PI * 2, true); c.fillStyle = "rgba(205,212,218,0.8)"; c.fill("evenodd")
                 c.beginPath(); c.arc(r, r, r * 0.34, 0, Math.PI * 2); c.strokeStyle = "rgba(255,255,255,0.5)"; c.lineWidth = 3; c.stroke()
                 c.restore()
+                // printed ring text, set along the outer edge like a real disc
+                const arc = (txt: string, rad: number, mid: number, size: number, flip = false) => {
+                    c.save(); c.translate(r, r); c.font = `700 ${size}px Array, Helvetica, Arial, sans-serif`; c.fillStyle = "rgba(255,255,255,0.92)"; c.textAlign = "center"; c.textBaseline = "middle"
+                    const step = (size * 0.62) / rad; let a = mid - (step * (txt.length - 1)) / 2
+                    const chars = flip ? [...txt].reverse() : [...txt]
+                    for (const ch of chars) { c.save(); c.rotate(flip ? a - Math.PI / 2 : a + Math.PI / 2); c.translate(0, flip ? rad : -rad); c.fillText(ch, 0, 0); c.restore(); a += step }
+                    c.restore()
+                }
+                arc("MEMOS FOR CATHARSIS", r * 0.9, -Math.PI / 2, 40)
+                arc("2024 · AUDIO MEMOS", r * 0.9, Math.PI / 2, 30, true)
                 c.beginPath(); c.arc(r, r, r - 3, 0, Math.PI * 2); c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 4; c.stroke()
                 discTex.needsUpdate = true; draw()
             }
@@ -92,14 +102,39 @@ export default function CdCase({ front, back, disc }: { front: string; back: str
             const hub = new T.Mesh(new T.CylinderGeometry(hole * 1.5, hole * 1.5, 0.03, 40), new T.MeshStandardMaterial({ color: 0xaab0b5, roughness: 0.4 }))
             hub.rotation.x = Math.PI / 2; hub.position.z = 0.02
             discGrp.add(body, face, hub)
-            base.add(back3, baseRim, tray, discGrp)
+            // printed tray card: the cover art, darkened, behind the disc
+            const trayCv = document.createElement("canvas"); trayCv.width = 1024; trayCv.height = Math.round(1024 / (RATIO))
+            const trayTex = new T.CanvasTexture(trayCv); trayTex.colorSpace = T.SRGBColorSpace; trayTex.anisotropy = renderer.capabilities.getMaxAnisotropy()
+            const trayImg = new Image(); trayImg.onload = () => {
+                const c = trayCv.getContext("2d")!, w = trayCv.width, h = trayCv.height
+                const k = Math.max(w / trayImg.width, h / trayImg.height)
+                c.drawImage(trayImg, (w - trayImg.width * k) / 2, (h - trayImg.height * k) / 2, trayImg.width * k, trayImg.height * k)
+                c.fillStyle = "rgba(0,6,30,0.45)"; c.fillRect(0, 0, w, h)
+                c.fillStyle = "rgba(255,255,255,0.9)"; c.font = "700 26px Array, Helvetica, Arial, sans-serif"
+                c.save(); c.translate(34, h - 34); c.rotate(-Math.PI / 2); c.fillText("MEMOS FOR CATHARSIS", 0, 0); c.restore()
+                trayTex.needsUpdate = true; draw()
+            }; trayImg.src = m(disc)
+            const trayCard = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshStandardMaterial({ map: trayTex, roughness: 0.6 }))
+            trayCard.position.z = -D / 2 + 0.0251
+            base.add(back3, baseRim, tray, trayCard, discGrp)
 
             // lid: hinged on the left edge, front art outside, pale inner leaf inside
             const lid = new T.Group(); lid.position.set(-W / 2, 0, D / 2)
             const front3 = new T.Mesh(new T.PlaneGeometry(W, H), faceMat(front)); front3.position.set(W / 2, 0, 0.001); front3.renderOrder = 1
             const lidRim = rim(Dl); lidRim.position.set(W / 2, 0, -Dl)
-            const leaf = new T.Mesh(new T.BoxGeometry(W * 0.93, H * 0.93, 0.012), new T.MeshStandardMaterial({ color: 0xd3d9de, roughness: 0.65 }))
-            leaf.position.set(W / 2, 0, -0.02)
+            // inner leaf: the liner note, printed like the booklet page
+            const leafCv = document.createElement("canvas"); leafCv.width = 1024; leafCv.height = Math.round(1024 / RATIO)
+            const leafTex = new T.CanvasTexture(leafCv); leafTex.colorSpace = T.SRGBColorSpace; leafTex.anisotropy = renderer.capabilities.getMaxAnisotropy()
+            const leafImg = new Image(); leafImg.onload = () => {
+                const c = leafCv.getContext("2d")!, w = leafCv.width, h = leafCv.height
+                c.drawImage(leafImg, leafImg.width * 0.5, 2, 1, 1, 0, 0, 1, 1); const px = c.getImageData(0, 0, 1, 1).data
+                c.fillStyle = `rgb(${px[0]},${px[1]},${px[2]})`; c.fillRect(0, 0, w, h)
+                const k = Math.min(w / leafImg.width, h / leafImg.height) * 1.0
+                c.drawImage(leafImg, (w - leafImg.width * k) / 2, (h - leafImg.height * k) / 2, leafImg.width * k, leafImg.height * k)
+                leafTex.needsUpdate = true; draw()
+            }; leafImg.src = m(liner)
+            const leaf = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshStandardMaterial({ map: leafTex, roughness: 0.55 }))
+            leaf.rotation.y = Math.PI; leaf.position.set(W / 2, 0, -0.016)
             lid.add(front3, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
@@ -176,7 +211,7 @@ export default function CdCase({ front, back, disc }: { front: string; back: str
         const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect() } }, { rootMargin: "600px" })
         io.observe(host)
         return () => { io.disconnect(); dispose() }
-    }, [front, back, disc])
+    }, [front, back, disc, liner])
 
     return (
         <div style={{ width: "100%", maxWidth: 900, display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>

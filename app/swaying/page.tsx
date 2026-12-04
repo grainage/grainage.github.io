@@ -61,7 +61,7 @@ export default function Swaying() {
             <Info
                 title="swaying"
                 desc={rag([
-                    ["Dance lets us drop the pain and", "illusions we build around ourselves.", "Eyes closed, lost in the music,", "bodies twisting, caring for nothing", "else. Worship or party, it is the", "same feeling, caught in a second."],
+                    ["eyes closed, lost in the music,", "letting go of everything we carry.", "a worship or a celebration,", "the same freedom either way,", "held for less than a second."],
                 ])}
                 facts={["year\ntype", "2024 – 2025\nphotography"]}
                 practice="photography, photo editing"

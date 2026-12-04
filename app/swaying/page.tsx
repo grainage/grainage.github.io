@@ -17,8 +17,8 @@ const CHAPTERS: { name: string; photos: E[] }[] = [
     {
         name: "garba",
         photos: [
-            [1, 1200, 800, "A man in an embroidered jacket and a bright turban dancing, one arm raised, among other dancers at night"],
             [2, 1200, 800, "Two dancers in colourful traditional dress and a woman in a red skirt, strings of lights glowing behind"],
+            [1, 1200, 800, "A man in an embroidered jacket and a bright turban dancing, one arm raised, among other dancers at night"],
             [3, 1200, 800, "A man in a mirror-work jacket and turban, arms up, wrapped in streaks of light"],
             [4, 1200, 800, "A woman in a red skirt dancing with one arm raised, the crowd smeared into colour around her"],
             [5, 1200, 800, "A spinning dancer stretched into a blur of colour under strings of flags"],

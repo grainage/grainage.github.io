@@ -319,7 +319,7 @@ export default function ConduitFloor() {
                             className={s.piece + (p.cut ? " " + s.cut : " " + s.paper) + (on ? "" : " " + s.out) + (dragging === p.id ? " " + s.held : "")}
                             style={{ width: at.w, transform: `translate(${at.x - at.w / 2 + (on && moved[p.id] ? moved[p.id].x : 0)}px, ${at.y - at.h / 2 + (on && moved[p.id] ? moved[p.id].y : 0)}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1, ["--fd" as string]: `${Math.min(n, 24) * 18}ms` }}
                             onPointerDown={(e) => down(e, p.id)}
-                            onPointerMove={move}
+                            onPointerMove={(e) => { move(e); if (p.cut && e.pointerType !== "touch") foilAt(e) }}
                             onPointerUp={up}
                             onPointerCancel={up}
                             onClick={() => {
@@ -331,6 +331,7 @@ export default function ConduitFloor() {
                             aria-label={`${p.title}, ${p.cat}`}
                         >
                             <img src={src(p, "s")} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable={false} />
+                            {p.cut && <span className={s.foil} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" />}
                             <span className={s.tag}>{p.title}</span>
                         </button>
                     )
@@ -362,6 +363,14 @@ export default function ConduitFloor() {
             )}
         </>
     )
+}
+
+// Holo foil follows the pointer: sets 0-100 % position on the piece, the CSS does the rest.
+function foilAt(e: React.PointerEvent) {
+    const el = e.currentTarget as HTMLElement
+    const r = el.getBoundingClientRect()
+    el.style.setProperty("--fx", `${Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)).toFixed(0)}%`)
+    el.style.setProperty("--fy", `${Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100)).toFixed(0)}%`)
 }
 
 // Pieces that are filtered out fade away where they last lay instead of jumping to 0,0.

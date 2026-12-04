@@ -6,7 +6,7 @@ import s from "../project.module.css"
 
 export const metadata = { title: "swaying" }
 
-// 17 photographs of people dancing, in three chapters. Each chapter opens on one large lead frame (listed first), the rest follow in rows.
+// 16 photographs of people dancing, in three chapters. Each chapter opens on one large lead frame (listed first), the rest follow in rows.
 // Each entry: [file number, thumb width, thumb height, alt text]
 type E = [number, number, number, string]
 const toPhoto = ([n, w, h, alt]: E): Photo => {
@@ -35,7 +35,6 @@ const CHAPTERS: { name: string; photos: E[] }[] = [
             [10, 1200, 800, "A man in an AC/DC t-shirt with his arms over his head, a lamp glowing above, a woman beside him"],
             [11, 1200, 800, "A man with wet hair dancing eyes closed in a crowd of raised hands"],
             [12, 1200, 800, "A crowd of faces and hands pressed together, a man in a blue cap mid-shout"],
-            [13, 1200, 800, "Two men in glasses and dark shirts side by side, one with a hand to his mouth, in red light"],
             [14, 1200, 800, "The same two men, in a cooler light, a hand at one man's mouth"],
         ],
     },

@@ -2,7 +2,8 @@
 
 /* Filters: one row of small grey words at the top right, under "contact" in the nav and right above
    the grid. The active one is white (like the nav). Phones: two rows of three (below). */
-.filters { margin: 0 0 14px; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 20px;
+.filterRow { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 14px; }
+.filters { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 20px;
   font-weight: 400; font-size: 13px; line-height: 1.4em; }
 .filter { background: none; border: 0; padding: 0; font: inherit; color: #8c8c8c; cursor: pointer; transition: color .15s; text-align: left; }
 .filterOn { color: var(--almost-white); }
@@ -18,7 +19,38 @@
 .caption { display: flex; flex-wrap: wrap; gap: 10px 40px; }
 
 /* Phone: one column all the way down */
+/* ---- PREVIEW cues (?cue=1..7 / combo) ---- */
+.count { font-size: 13px; line-height: 1.4em; color: #8c8c8c; font-variant-numeric: tabular-nums; }
+/* 1 peek: three rows plus the top ~40px of row 4 fit the screen; tiles get a bit shorter on short screens */
+@media (min-width: 810px) { .peek .image { max-height: calc((100svh - 248px) / 3); } }
+/* 3 fade to black at the bottom edge of the first screen */
+.fadeEdge { position: fixed; left: 0; right: 0; bottom: 0; height: 140px; z-index: 5; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(13,13,13,0), var(--almost-black)); transition: opacity .4s ease; }
+/* 4 small scroll cue */
+.hint { position: fixed; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; pointer-events: none;
+  font-family: var(--font-array); font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--almost-white);
+  transition: opacity .4s ease; }
+.hint::before { content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 70px; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,13,0), rgba(13,13,13,.85)); }
+.cueGone { opacity: 0; }
+/* 5 fixed counter */
+.counter { position: fixed; right: 50px; bottom: 18px; z-index: 5; pointer-events: none; padding: 5px 8px; background: var(--almost-black);
+  font-family: var(--font-array); font-weight: 600; font-size: 12px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--almost-white); }
+/* 6 sticky filter row */
+.sticky .filterRow { position: sticky; top: 50px; z-index: 4; background: var(--almost-black); margin: 0 0 6px; padding: 8px 0 8px; }
+/* 7 rows rise in as they enter (stagger by column) */
+.riseWait { opacity: 0; transform: translateY(18px); }
+.risen { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s ease-out; }
+.risen:nth-child(4n+2) { transition-delay: 70ms; }
+.risen:nth-child(4n+3) { transition-delay: 140ms; }
+.risen:nth-child(4n) { transition-delay: 210ms; }
+@media (prefers-reduced-motion: reduce) { .riseWait { opacity: 1; transform: none; } }
+
 @media (max-width: 809.98px) {
+  .counter { right: 16px; }
+  .filterRow { flex-direction: column; margin: 0 0 20px; }
+  .filters { margin: 0 !important; }
+  .count { margin-bottom: 6px; }
+  .sticky .filterRow { top: 68px; }
   .main { padding: 84px 16px 60px; }
   .grid { display: flex; flex-direction: column; gap: 16px; }
   /* Phone: the filters sit above the grid in two rows of three */

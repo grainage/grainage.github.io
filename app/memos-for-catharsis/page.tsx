@@ -11,9 +11,9 @@ export default function MemosForCatharsis() {
             <Hero src="memos-for-catharsis-cover.webp" ratio={3 / 2} alt="memos for catharsis cover: a rally car in the snow, lit blue" />
             <Info
                 title="memos for catharsis"
-                desc={rag([
+                desc={<>{rag([
                     ["Voice memos and found audio, from my life", "and from the internet, layered into an abstract", "narrative using existing music. An experiment", "with sound, not music."],
-                ])}
+                ])}<br /><br /><a href="https://youtu.be/8-SKT2nrInY?si=PT4rCO7CIRZZhUVu" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>full visualizer</a></>}
                 descWidth={400}
                 facts={["year\ntype", "2024\naudio memos"]}
                 practice="audio and image manipulation"

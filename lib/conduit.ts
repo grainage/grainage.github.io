@@ -9,6 +9,8 @@ export const PIECES: Piece[] = [
     { id: "optikal-asylum-ticket", title: "optikal asylum ticket", cat: "flyer", group: "optikal", w: 640, h: 350 },
     { id: "optikal-asylum-instagram-story", title: "optikal asylum instagram story", cat: "flyer", group: "optikal", w: 360, h: 640 },
     { id: "optikal-asylum-instagram-post", title: "optikal asylum instagram post", cat: "flyer", group: "optikal", w: 640, h: 640 },
+    { id: "dj-bala-live-set", title: "dj bala live set", cat: "flyer", group: "dj bala", w: 512, h: 640 },
+    { id: "dj-bala-live-set-2", title: "dj bala live set", cat: "flyer", group: "dj bala", w: 512, h: 640 },
     { id: "alwayshere", title: "alwayshere", cat: "poster", group: "alwayshere", w: 480, h: 640 },
     { id: "haku", title: "haku", cat: "poster", group: "haku", w: 480, h: 640 },
     { id: "loveletgo-type", title: "loveletgo type", cat: "poster", group: "loveletgo", w: 640, h: 320 },
@@ -31,7 +33,7 @@ export const PIECES: Piece[] = [
     { id: "smartfartfella", title: "smartfartfella", cat: "sketch", group: "fella", w: 576, h: 640 },
     { id: "beakid", title: "beakid", cat: "sketch", group: "beakid", w: 480, h: 640 },
     { id: "beakid-2", title: "beakid", cat: "sketch", group: "beakid", w: 480, h: 640 },
-    { id: "humankid", title: "humankid", cat: "sticker", group: "humankid", w: 634, h: 486, cut: true },
+    { id: "humankid", title: "humankid logo", cat: "sticker", group: "humankid", w: 634, h: 486, cut: true },
     { id: "cigarettes", title: "cigarettes", cat: "sticker", group: "cigarettes", w: 640, h: 429, cut: true },
     { id: "i-won-t-heal-unless-i-cry", title: "i won't heal unless i cry", cat: "sticker", group: "i won't heal unless i cry", w: 640, h: 345, cut: true },
     { id: "licensegrainage-01", title: "licensegrainage", cat: "sticker", group: "licensegrainage", w: 640, h: 228, cut: true },
@@ -60,4 +62,5 @@ export const PIECES: Piece[] = [
     { id: "newgraintag", title: "newgraintag", cat: "type-fun", group: "newgraintag", w: 552, h: 640, cut: true, plain: true },
     { id: "lsg", title: "lsg", cat: "type-fun", group: "lsg", w: 640, h: 230, cut: true, plain: true },
     { id: "elias-hanzer-handstyle", title: "elias hanzer, handstyle", cat: "type-fun", group: "elias hanzer, handstyle", w: 640, h: 640 },
+    { id: "dj-bala-logo", title: "dj bala logo", cat: "sticker", group: "dj bala", w: 640, h: 258, cut: true },
 ]

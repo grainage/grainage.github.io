@@ -8,8 +8,8 @@ export const metadata = { title: "DEAL!" }
 export default function Deal() {
     return (
         <ProjectPage>
-            <HeroVideo src="deal-hero-1.mp4" poster="deal-hero-1-poster.webp" ratio={1920 / 1080}
-                alt="Muted black and white loop: an overhead view of a dark table covered in Monopoly Deal cards with a bell in the middle, hands dealing cards" />
+            <HeroVideo src="deal-hero-2.mp4" poster="deal-hero-2-poster.webp" ratio={1920 / 1080}
+                alt="Muted black and white loop: a player in lamplight holding cards, then a low view of a bell on the table with hands dropping cards" />
             <Info
                 title="DEAL!"
                 desc={rag([["an extremely serious", "game of Monopoly Go!"]])}

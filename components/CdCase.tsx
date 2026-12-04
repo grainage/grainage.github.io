@@ -37,9 +37,10 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const tex = (f: string) => { const t = loader.load(m(f), () => draw()); t.colorSpace = T.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t }
             const faceMat = (f: string) => new T.MeshBasicMaterial({ map: tex(f), transparent: true })
             // gloss: black, additive, reflection only. Gives a soft moving highlight without veiling the art
+            // a thin glint that slides across the cover as it rotates (additive, so the art's own colours are untouched)
             const sheenCv = document.createElement("canvas"); sheenCv.width = 512; sheenCv.height = 4
             { const c = sheenCv.getContext("2d")!, g = c.createLinearGradient(0, 0, 512, 0)
-              g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.3, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.42)"); g.addColorStop(0.7, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)")
+              g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.42, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.2)"); g.addColorStop(0.58, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)")
               c.fillStyle = g; c.fillRect(0, 0, 512, 4) }
             const sheenTex = new T.CanvasTexture(sheenCv); sheenTex.wrapS = T.RepeatWrapping; sheenTex.center.set(0.5, 0.5); sheenTex.rotation = 0.6; sheenTex.repeat.set(0.8, 1)
             const glossMat = new T.MeshBasicMaterial({ map: sheenTex, blending: T.AdditiveBlending, transparent: true, depthWrite: false })
@@ -153,6 +154,17 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             lid.add(front3, frontGloss, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
+            { // faint blue glow behind the case and a soft floor shadow
+                const mk = (stops: [number, string][], w: number, h: number, x: number, y: number, z: number, rx = 0) => {
+                    const cv2 = document.createElement("canvas"); cv2.width = cv2.height = 256
+                    const c = cv2.getContext("2d")!, g = c.createRadialGradient(128, 128, 0, 128, 128, 128)
+                    stops.forEach(([o, col]) => g.addColorStop(o, col)); c.fillStyle = g; c.fillRect(0, 0, 256, 256)
+                    const t = new T.CanvasTexture(cv2); const mm = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }))
+                    mm.position.set(x, y, z); mm.rotation.x = rx; mm.renderOrder = 0; scene.add(mm)
+                }
+                mk([[0, "rgba(70,120,255,0.16)"], [0.5, "rgba(50,90,230,0.06)"], [1, "rgba(40,80,220,0)"]], 6.5, 5.2, 0, 0, -1.5)
+                mk([[0, "rgba(0,0,0,0.28)"], [1, "rgba(0,0,0,0)"]], 3.4, 1.1, 0, -H * 0.72, -0.2, -Math.PI / 2)
+            }
             const key = new T.DirectionalLight(0xffffff, 0.2); key.position.set(2, 3, 4); scene.add(key)
 
             const s = { ry: -0.5, rx: 0.14, vy: 0, vx: 0, drag: false, lx: 0, ly: 0, sx: 0, sy: 0, st: 0, goal: null as number | null, t: 0, tt: 0 }

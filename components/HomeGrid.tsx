@@ -71,7 +71,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     const shown = cards.map((c, i) => ({ c, i })).filter(({ c }) => filter === "all" || (!!c.href && c.category.split(/,\s*/).includes(filter)))
     return (
         <>
-            <main className={styles.main + (on.peek ? " " + styles.peek : "") + (on.sticky ? " " + styles.sticky : "")}>
+            <main className={styles.main + (on.peek ? " " + styles.peek : "") + (on.sticky ? " " + styles.sticky : "") + (cue === "mix" ? " " + styles.capfit : "")}>
                 <div className={styles.filterRow}>
                 {on.count && <span className={styles.count}>{shown.length} projects</span>}
                 <ul className={styles.filters} aria-label="Filter projects">

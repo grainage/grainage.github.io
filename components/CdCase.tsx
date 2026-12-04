@@ -155,7 +155,8 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const leafGloss = gloss(); leafGloss.rotation.y = Math.PI; leafGloss.position.set(W / 2, 0, -0.019)
             lid.add(front3, frontGloss, leafGloss, lidRim, leaf)
 
-            const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
+            const grp = new T.Group(); grp.add(base, lid)
+            const pivot = new T.Group(); pivot.add(grp); scene.add(pivot) // the pivot sits at the middle of the open case, so it turns about its new centre
             { // soft floor shadow (the blue glow is a CSS gradient on the container, so it fades out before the edges)
                 const mk = (stops: [number, string][], w: number, h: number, x: number, y: number, z: number, rx = 0) => {
                     const cv2 = document.createElement("canvas"); cv2.width = cv2.height = 256
@@ -173,10 +174,10 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const draw = () => {
                 const e = s.t * s.t * (3 - 2 * s.t)
                 lid.rotation.y = -e * Math.PI
-                grp.position.x = e * W * 0.5
-                grp.rotation.set(s.rx, s.ry, 0)
+                grp.position.x = e * W * 0.5 // slides the open case's middle onto the pivot
+                pivot.rotation.set(s.rx, s.ry, 0)
                 glossMat.uniforms.uC.value = -s.ry * 0.9 + s.rx * 0.3 + e * 0.1
-                grp.updateMatrixWorld()
+                pivot.updateMatrixWorld(true)
                 const half = Math.tan((camera.fov * Math.PI) / 360)
                 const fit = (H * (1.3 + 0.55 * e)) / (2 * half)
                 const fitW = (W * (1.12 + 1.05 * e)) / (2 * half * camera.aspect)

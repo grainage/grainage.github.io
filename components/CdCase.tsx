@@ -131,7 +131,8 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const trayCard = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshBasicMaterial({ map: trayTex }))
             trayCard.position.z = -D / 2 + 0.0251
             const backGloss = gloss(); backGloss.position.z = -D / 2 - 0.003; backGloss.rotation.y = Math.PI
-            base.add(back3, backGloss, baseRim, tray, trayCard, discGrp)
+            const trayGloss = gloss(); trayGloss.position.z = -D / 2 + 0.09
+            base.add(back3, backGloss, trayGloss, baseRim, tray, trayCard, discGrp)
 
             // lid: hinged on the left edge, front art outside, pale inner leaf inside
             const lid = new T.Group(); lid.position.set(-W / 2, 0, D / 2)
@@ -151,7 +152,8 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const leaf = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshBasicMaterial({ map: leafTex }))
             leaf.rotation.y = Math.PI; leaf.position.set(W / 2, 0, -0.016)
             const frontGloss = gloss(); frontGloss.position.set(W / 2, 0, 0.003)
-            lid.add(front3, frontGloss, lidRim, leaf)
+            const leafGloss = gloss(); leafGloss.rotation.y = Math.PI; leafGloss.position.set(W / 2, 0, -0.019)
+            lid.add(front3, frontGloss, leafGloss, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
             { // faint blue glow behind the case and a soft floor shadow
@@ -174,7 +176,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 lid.rotation.y = -e * Math.PI
                 grp.position.x = e * W * 0.5
                 grp.rotation.set(s.rx, s.ry, 0)
-                sheenTex.offset.x = -s.ry * 0.3 + s.rx * 0.2 + 0.5
+                sheenTex.offset.x = -s.ry * 0.3 + s.rx * 0.2 + 0.5 + e * 0.12
                 grp.updateMatrixWorld()
                 const half = Math.tan((camera.fov * Math.PI) / 360)
                 const fit = (H * (1.3 + 0.55 * e)) / (2 * half)

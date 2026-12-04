@@ -35,7 +35,15 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const W = 2, H = W / RATIO, D = W * DEPTH, Dl = D * 0.4, Db = D - Dl
             const loader = new T.TextureLoader()
             const tex = (f: string) => { const t = loader.load(m(f), () => draw()); t.colorSpace = T.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t }
-            const faceMat = (f: string) => new T.MeshPhysicalMaterial({ map: tex(f), transparent: true, roughness: 0.75, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.6, envMapIntensity: 0.45 })
+            const faceMat = (f: string) => new T.MeshBasicMaterial({ map: tex(f), transparent: true })
+            // gloss: black, additive, reflection only. Gives a soft moving highlight without veiling the art
+            const sheenCv = document.createElement("canvas"); sheenCv.width = 512; sheenCv.height = 4
+            { const c = sheenCv.getContext("2d")!, g = c.createLinearGradient(0, 0, 512, 0)
+              g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.3, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.42)"); g.addColorStop(0.7, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)")
+              c.fillStyle = g; c.fillRect(0, 0, 512, 4) }
+            const sheenTex = new T.CanvasTexture(sheenCv); sheenTex.wrapS = T.RepeatWrapping; sheenTex.center.set(0.5, 0.5); sheenTex.rotation = 0.6; sheenTex.repeat.set(0.8, 1)
+            const glossMat = new T.MeshBasicMaterial({ map: sheenTex, blending: T.AdditiveBlending, transparent: true, depthWrite: false })
+            const gloss = () => { const g = new T.Mesh(new T.PlaneGeometry(W * 0.94, H * 0.94), glossMat); g.renderOrder = 2; return g }
 
             // clear plastic rims (rounded, hollow) with light-catching edge lines
             const rr = (w: number, h: number, r: number, path: import("three").Path) => {
@@ -104,7 +112,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 discTex.needsUpdate = true; draw()
             }
             const img = new Image(); img.onload = () => paint(img); img.src = m(disc)
-            const face = new T.Mesh(new T.CircleGeometry(R, 96), new T.MeshPhysicalMaterial({ map: discTex, transparent: true, roughness: 0.65, metalness: 0.05, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.5 }))
+            const face = new T.Mesh(new T.CircleGeometry(R, 96), new T.MeshBasicMaterial({ map: discTex, transparent: true }))
             face.position.z = 0.0125; face.renderOrder = 2
             const hub = new T.Mesh(new T.CylinderGeometry(hole * 1.5, hole * 1.5, 0.03, 40), new T.MeshStandardMaterial({ color: 0xaab0b5, roughness: 0.4 }))
             hub.rotation.x = Math.PI / 2; hub.position.z = 0.02
@@ -119,9 +127,10 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 c.fillStyle = "rgba(0,6,30,0.45)"; c.fillRect(0, 0, w, h)
                 trayTex.needsUpdate = true; draw()
             }; trayImg.src = m(disc)
-            const trayCard = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshStandardMaterial({ map: trayTex, roughness: 0.6 }))
+            const trayCard = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshBasicMaterial({ map: trayTex }))
             trayCard.position.z = -D / 2 + 0.0251
-            base.add(back3, baseRim, tray, trayCard, discGrp)
+            const backGloss = gloss(); backGloss.position.z = -D / 2 - 0.003; backGloss.rotation.y = Math.PI
+            base.add(back3, backGloss, baseRim, tray, trayCard, discGrp)
 
             // lid: hinged on the left edge, front art outside, pale inner leaf inside
             const lid = new T.Group(); lid.position.set(-W / 2, 0, D / 2)
@@ -138,9 +147,10 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 c.drawImage(leafImg, (w - leafImg.width * k) / 2, (h - leafImg.height * k) / 2, leafImg.width * k, leafImg.height * k)
                 leafTex.needsUpdate = true; draw()
             }; leafImg.src = m(liner)
-            const leaf = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshStandardMaterial({ map: leafTex, roughness: 0.55 }))
+            const leaf = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshBasicMaterial({ map: leafTex }))
             leaf.rotation.y = Math.PI; leaf.position.set(W / 2, 0, -0.016)
-            lid.add(front3, lidRim, leaf)
+            const frontGloss = gloss(); frontGloss.position.set(W / 2, 0, 0.003)
+            lid.add(front3, frontGloss, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
             const key = new T.DirectionalLight(0xffffff, 0.2); key.position.set(2, 3, 4); scene.add(key)
@@ -152,6 +162,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 lid.rotation.y = -e * Math.PI
                 grp.position.x = e * W * 0.5
                 grp.rotation.set(s.rx, s.ry, 0)
+                sheenTex.offset.x = -s.ry * 0.3 + s.rx * 0.2 + 0.5
                 grp.updateMatrixWorld()
                 const half = Math.tan((camera.fov * Math.PI) / 360)
                 const fit = (H * (1.3 + 0.55 * e)) / (2 * half)

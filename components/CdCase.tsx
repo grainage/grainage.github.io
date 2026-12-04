@@ -23,7 +23,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js")
             const renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-            renderer.toneMapping = T.ACESFilmicToneMapping
+            renderer.toneMapping = T.NoToneMapping
             host.appendChild(renderer.domElement)
             const cv = renderer.domElement
             cv.style.cssText = "width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer"
@@ -35,7 +35,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const W = 2, H = W / RATIO, D = W * DEPTH, Dl = D * 0.4, Db = D - Dl
             const loader = new T.TextureLoader()
             const tex = (f: string) => { const t = loader.load(m(f), () => draw()); t.colorSpace = T.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t }
-            const faceMat = (f: string) => new T.MeshPhysicalMaterial({ map: tex(f), transparent: true, roughness: 0.4, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.15, envMapIntensity: 0.55 })
+            const faceMat = (f: string) => new T.MeshPhysicalMaterial({ map: tex(f), transparent: true, roughness: 0.75, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.6, envMapIntensity: 0.45 })
 
             // clear plastic rims (rounded, hollow) with light-catching edge lines
             const rr = (w: number, h: number, r: number, path: import("three").Path) => {
@@ -47,8 +47,8 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 return path
             }
             const RW = W * 0.995, RH = H * 0.99, wall = 0.01, bv = 0.006
-            const plastic = new T.MeshPhysicalMaterial({ color: 0xdfe6ea, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.05, clearcoat: 0.5, clearcoatRoughness: 0.02, envMapIntensity: 0.25, specularIntensity: 0.6, side: T.DoubleSide, depthWrite: false })
-            const hlMat = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false })
+            const plastic = new T.MeshPhysicalMaterial({ color: 0xdfe6ea, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.05, clearcoat: 0.3, clearcoatRoughness: 0.25, envMapIntensity: 0.2, specularIntensity: 0.4, side: T.DoubleSide, depthWrite: false })
+            const hlMat = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, depthWrite: false })
             const rim = (depth: number) => {
                 const ring = rr(RW, RH, 0.07, new T.Shape()) as import("three").Shape
                 ring.holes.push(rr(RW - wall * 2, RH - wall * 2, 0.055, new T.Path()))
@@ -69,7 +69,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const discGrp = new T.Group(); discGrp.position.set(0.03, 0, -D / 2 + 0.05)
             const metal = new T.Shape(); metal.absarc(0, 0, R, 0, Math.PI * 2, false)
             const hp = new T.Path(); hp.absarc(0, 0, hole, 0, Math.PI * 2, true); metal.holes.push(hp)
-            const body = new T.Mesh(new T.ExtrudeGeometry(metal, { depth: 0.012, bevelEnabled: false, curveSegments: 64 }), new T.MeshStandardMaterial({ color: 0xd8dce0, metalness: 1, roughness: 0.25, envMapIntensity: 1.1 }))
+            const body = new T.Mesh(new T.ExtrudeGeometry(metal, { depth: 0.012, bevelEnabled: false, curveSegments: 64 }), new T.MeshStandardMaterial({ color: 0xd8dce0, metalness: 1, roughness: 0.4, envMapIntensity: 0.7 }))
             // printed face
             const cvs = document.createElement("canvas"); cvs.width = cvs.height = 1024
             const discTex = new T.CanvasTexture(cvs); discTex.colorSpace = T.SRGBColorSpace; discTex.anisotropy = renderer.capabilities.getMaxAnisotropy()
@@ -104,7 +104,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 discTex.needsUpdate = true; draw()
             }
             const img = new Image(); img.onload = () => paint(img); img.src = m(disc)
-            const face = new T.Mesh(new T.CircleGeometry(R, 96), new T.MeshPhysicalMaterial({ map: discTex, transparent: true, roughness: 0.35, metalness: 0.15, clearcoat: 0.7, clearcoatRoughness: 0.1, envMapIntensity: 0.9 }))
+            const face = new T.Mesh(new T.CircleGeometry(R, 96), new T.MeshPhysicalMaterial({ map: discTex, transparent: true, roughness: 0.65, metalness: 0.05, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.5 }))
             face.position.z = 0.0125; face.renderOrder = 2
             const hub = new T.Mesh(new T.CylinderGeometry(hole * 1.5, hole * 1.5, 0.03, 40), new T.MeshStandardMaterial({ color: 0xaab0b5, roughness: 0.4 }))
             hub.rotation.x = Math.PI / 2; hub.position.z = 0.02
@@ -143,7 +143,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             lid.add(front3, lidRim, leaf)
 
             const grp = new T.Group(); grp.add(base, lid); scene.add(grp)
-            const key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(2, 3, 4); scene.add(key)
+            const key = new T.DirectionalLight(0xffffff, 0.2); key.position.set(2, 3, 4); scene.add(key)
 
             const s = { ry: -0.5, rx: 0.14, vy: 0, vx: 0, drag: false, lx: 0, ly: 0, sx: 0, sy: 0, st: 0, goal: null as number | null, t: 0, tt: 0 }
             let raf = 0, visible = true

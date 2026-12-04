@@ -110,8 +110,6 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 const k = Math.max(w / trayImg.width, h / trayImg.height)
                 c.drawImage(trayImg, (w - trayImg.width * k) / 2, (h - trayImg.height * k) / 2, trayImg.width * k, trayImg.height * k)
                 c.fillStyle = "rgba(0,6,30,0.45)"; c.fillRect(0, 0, w, h)
-                c.fillStyle = "rgba(255,255,255,0.9)"; c.font = "700 26px Array, Helvetica, Arial, sans-serif"
-                c.save(); c.translate(34, h - 34); c.rotate(-Math.PI / 2); c.fillText("MEMOS FOR CATHARSIS", 0, 0); c.restore()
                 trayTex.needsUpdate = true; draw()
             }; trayImg.src = m(disc)
             const trayCard = new T.Mesh(new T.PlaneGeometry(W * 0.93, H * 0.93), new T.MeshStandardMaterial({ map: trayTex, roughness: 0.6 }))

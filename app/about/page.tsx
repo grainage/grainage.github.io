@@ -30,15 +30,15 @@ function Sec({ label }: { label: string }) {
             {SECTIONS[label].map((r, i) => (
                 <p key={i}>
                     {r.years && <span className="muted">{r.years}<br /></span>}
-                    {r.role && <span>{r.role.map((t, j) => <span key={j}>{t}{j < r.role!.length - 1 && <br />}</span>)}<br /></span>}
-                    <span className={r.role ? s.desc : undefined}>{r.text.map((t, j) => <span key={j}>{t}{j < r.text.length - 1 && <br />}</span>)}</span>
+                    {r.role && <span>{r.role.map((t, j) => <span key={j}>{t}{j < r.role!.length - 1 && <>{" "}<br className={s.soft} /></>}</span>)}<br /></span>}
+                    <span className={r.role ? s.desc : undefined}>{r.text.map((t, j) => <span key={j}>{t}{j < r.text.length - 1 && <>{" "}<br className={s.soft} /></>}</span>)}</span>
                 </p>
             ))}
         </section>
     )
 }
 
-// Statement across the top, then columns: portrait, contact, based in, languages and tools; experience; education.
+// Statement across the top, then columns: portrait and contact; based in, languages and tools; experience; education.
 export default function About() {
     return (
         <>
@@ -55,8 +55,8 @@ export default function About() {
                             <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
                         </div>
-                        <Sec label="based in" /><Sec label="languages" /><Sec label="tools" />
                     </div>
+                    <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
                     <div className={s.col}><Sec label="experience" /></div>
                     <div className={s.col}><Sec label="education" /></div>
                 </div>

@@ -7,6 +7,12 @@
 .contact a { color: var(--almost-white); }
 .desc { display: inline-block; margin-top: 6px; font-size: 15px; line-height: 1.3em; color: var(--lesser-white); }
 .sec { display: grid; gap: 12px; }
+@media (max-width: 1199.98px) and (min-width: 810px) {
+  .cols { grid-template-columns: 1.25fr 1fr 1.1fr 1.1fr; column-gap: 24px; }
+  .soft { display: none; }
+  .col p { text-wrap: pretty; }
+  .contact a { overflow-wrap: anywhere; }
+}
 @media (max-width: 809.98px) {
   .wrap { padding-top: 110px; }
   .cols { margin-top: 32px; grid-template-columns: 1fr; row-gap: 32px; }

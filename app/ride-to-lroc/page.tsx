@@ -41,7 +41,7 @@ const ROWS = [3, 3, 3, 3, 3, 4, 2, 3, 2]
 export default function RideToLroc() {
     return (
         <ProjectPage>
-            <Hero src="lroc-13.webp" ratio={5244 / 2194} alt="A line of motorcycles riding across the flat, empty Little Rann of Kutch" />
+            <Hero src="lroc-13.webp" ratio={3 / 2} position="72% center" alt="A line of motorcycles riding across the flat, empty Little Rann of Kutch" />
             <Info
                 title="ride to LROC"
                 desc={rag([

@@ -11,11 +11,11 @@
 .piece img[data-fade] { transition: transform .2s ease, opacity .9s ease var(--fd, 0ms); } /* keeps the sitewide 0.2 s fade from shortening it */
 .paper img { box-shadow: 0 2px 3px rgba(0,0,0,.45), 0 10px 22px rgba(0,0,0,.4); background: rgb(28,28,28); }
 /* die-cut sticker: a white border that follows the transparent outline (8 hard drop-shadows), then the soft shadow */
-.cut img { --b: 2.5px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(-1 * var(--b)) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(-1 * var(--b)) 0 #fff)
+.cut img { --b: 1px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(-1 * var(--b)) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(-1 * var(--b)) 0 #fff)
   drop-shadow(var(--b) var(--b) 0 #fff) drop-shadow(calc(-1 * var(--b)) var(--b) 0 #fff) drop-shadow(var(--b) calc(-1 * var(--b)) 0 #fff) drop-shadow(calc(-1 * var(--b)) calc(-1 * var(--b)) 0 #fff)
   drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
 /* holo foil: a soft rainbow sheen clipped to the sticker's own shape (mask = the same image), slides with the pointer */
-.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .38;
+.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .22;
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
   background: linear-gradient(115deg, #ff6ec7, #ffd86e, #6effa8, #6ec8ff, #b06eff, #ff6ec7) var(--fx, 30%) var(--fy, 30%) / 300% 300%;
   transition: background-position .25s ease-out; }

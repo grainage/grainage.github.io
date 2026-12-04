@@ -26,13 +26,8 @@ export default function MemosForCatharsis() {
                 </div>
                 <Label>announcement posts</Label>
             </section>
-            <section className={s.col} style={{ gap: 24, padding: "120px 24px 0" }}>
-                <CdCase front="memos-cd-front.webp" back="memos-cd-back.webp" disc="memos-for-catharsis-cover.webp" liner="memos-liner-note-hires.webp" />
-            </section>
             <section className={s.col} style={{ gap: 24, padding: "120px 24px 120px" }}>
-                <Pic src="memos-for-catharsis-liner-note.webp" ratio={1398 / 982} width={1000}
-                    alt="Liner note: Dear listener, this is not an album, a mixtape, a collection of music or any traditional form of musical work. This is memos for catharsis." />
-                <Label>liner note</Label>
+                <CdCase front="memos-cd-front.webp" back="memos-cd-back.webp" disc="memos-for-catharsis-cover.webp" liner="memos-liner-note-hires.webp" />
             </section>
         </ProjectPage>
     )

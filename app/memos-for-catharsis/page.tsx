@@ -27,7 +27,7 @@ export default function MemosForCatharsis() {
                 <Label>announcement posts</Label>
             </section>
             <section className={s.col} style={{ gap: 24, padding: "120px 24px 0" }}>
-                <CdCase front="memos-cd-front.webp" back="memos-cd-back.webp" disc="memos-for-catharsis-cover.webp" liner="memos-for-catharsis-liner-note.webp" />
+                <CdCase front="memos-cd-front.webp" back="memos-cd-back.webp" disc="memos-for-catharsis-cover.webp" liner="memos-liner-note-hires.webp" />
             </section>
             <section className={s.col} style={{ gap: 24, padding: "120px 24px 120px" }}>
                 <Pic src="memos-for-catharsis-liner-note.webp" ratio={1398 / 982} width={1000}

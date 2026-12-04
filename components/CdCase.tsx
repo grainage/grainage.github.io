@@ -128,13 +128,13 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const front3 = new T.Mesh(new T.PlaneGeometry(W, H), faceMat(front)); front3.position.set(W / 2, 0, 0.001); front3.renderOrder = 1
             const lidRim = rim(Dl); lidRim.position.set(W / 2, 0, -Dl)
             // inner leaf: the liner note, printed like the booklet page
-            const leafCv = document.createElement("canvas"); leafCv.width = 1024; leafCv.height = Math.round(1024 / RATIO)
+            const leafCv = document.createElement("canvas"); leafCv.width = 1600; leafCv.height = Math.round(1600 / RATIO)
             const leafTex = new T.CanvasTexture(leafCv); leafTex.colorSpace = T.SRGBColorSpace; leafTex.anisotropy = renderer.capabilities.getMaxAnisotropy()
             const leafImg = new Image(); leafImg.onload = () => {
                 const c = leafCv.getContext("2d")!, w = leafCv.width, h = leafCv.height
                 c.drawImage(leafImg, leafImg.width * 0.5, 2, 1, 1, 0, 0, 1, 1); const px = c.getImageData(0, 0, 1, 1).data
                 c.fillStyle = `rgb(${px[0]},${px[1]},${px[2]})`; c.fillRect(0, 0, w, h)
-                const k = Math.min(w / leafImg.width, h / leafImg.height) * 1.0
+                const k = Math.max(w / leafImg.width, h / leafImg.height)
                 c.drawImage(leafImg, (w - leafImg.width * k) / 2, (h - leafImg.height * k) / 2, leafImg.width * k, leafImg.height * k)
                 leafTex.needsUpdate = true; draw()
             }; leafImg.src = m(liner)
@@ -149,13 +149,13 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             let raf = 0, visible = true
             const draw = () => {
                 const e = s.t * s.t * (3 - 2 * s.t)
-                lid.rotation.y = -e * 1.75
-                grp.position.x = e * W * 0.36
+                lid.rotation.y = -e * Math.PI
+                grp.position.x = e * W * 0.5
                 grp.rotation.set(s.rx, s.ry, 0)
                 grp.updateMatrixWorld()
                 const half = Math.tan((camera.fov * Math.PI) / 360)
                 const fit = (H * (1.3 + 0.55 * e)) / (2 * half)
-                const fitW = (W * (1.12 + 1.0 * e)) / (2 * half * camera.aspect)
+                const fitW = (W * (1.12 + 1.05 * e)) / (2 * half * camera.aspect)
                 camera.position.set(0, 0, Math.max(fit, fitW)); camera.updateProjectionMatrix()
                 renderer.render(scene, camera)
             }

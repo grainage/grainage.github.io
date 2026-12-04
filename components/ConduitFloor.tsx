@@ -354,7 +354,7 @@ export default function ConduitFloor() {
                     {/* caption row is as wide as the image, so the count sits flush with its right edge */}
                     <div className={s.figure}>
                         <span className={s.bigwrap} onPointerMove={cur.cut ? foilAt : undefined} onPointerLeave={cur.cut ? foilOff : undefined}>
-                            <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big} onClick={() => step(1)} />
+                            <img key={cur.id} src={src(cur, "l")} alt={cur.title} className={s.big + (cur.cut && !cur.plain ? " " + s.bigcut : "")} onClick={() => step(1)} />
                             {cur.cut && <><span className={s.foil} style={{ ["--m" as string]: `url(${src(cur, "l")})` }} aria-hidden="true" /><span className={s.glare} style={{ ["--m" as string]: `url(${src(cur, "l")})` }} aria-hidden="true" /></>}
                         </span>
                         <div className={s.boxbar}>

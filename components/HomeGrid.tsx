@@ -34,8 +34,8 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     const [cue, setCue] = useState("")
     useEffect(() => { setCue(new URLSearchParams(window.location.search).get("cue") || "") }, [])
     const on = {
-        peek: cue === "1" || cue === "combo", count: cue === "2" || cue === "combo" || cue === "mix", fade: cue === "3" || cue === "mix", hint: cue === "4",
-        counter: cue === "5", sticky: cue === "6" || cue === "mix", rise: cue === "7" || cue === "combo",
+        peek: cue === "1" || cue === "combo", count: cue === "2" || cue === "combo" || cue === "mix" || cue === "mix4", fade: cue === "3" || cue === "mix" || cue === "mix4", hint: cue === "4" || cue === "mix4",
+        counter: cue === "5", sticky: cue === "6" || cue === "mix" || cue === "mix4", rise: cue === "7" || cue === "combo",
     }
     const [scrolled, setScrolled] = useState(false)
     const [atEnd, setAtEnd] = useState(false)
@@ -71,7 +71,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     const shown = cards.map((c, i) => ({ c, i })).filter(({ c }) => filter === "all" || (!!c.href && c.category.split(/,\s*/).includes(filter)))
     return (
         <>
-            <main className={styles.main + (on.peek ? " " + styles.peek : "") + (on.sticky ? " " + styles.sticky : "") + (cue === "mix" ? " " + styles.capfit : "")}>
+            <main className={styles.main + (on.peek ? " " + styles.peek : "") + (on.sticky ? " " + styles.sticky : "") + (cue === "mix" || cue === "mix4" ? " " + styles.capfit : "")}>
                 <div className={styles.filterRow}>
                 {on.count && <span className={styles.count}>{shown.length} projects</span>}
                 <ul className={styles.filters} aria-label="Filter projects">

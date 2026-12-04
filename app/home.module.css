@@ -33,6 +33,8 @@
   font-family: var(--font-array); font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--almost-white);
   transition: opacity .4s ease; }
 .hint::before { content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 70px; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,13,0), rgba(13,13,13,.85)); }
+.fadeEdge ~ .hint::before { display: none; }
+.fadeEdge ~ .hint { bottom: 6px; }
 .cueGone { opacity: 0; }
 /* 5 fixed counter */
 .counter { position: fixed; right: 50px; bottom: 18px; z-index: 5; pointer-events: none; padding: 5px 8px; background: var(--almost-black);

@@ -331,7 +331,7 @@ export default function ConduitFloor() {
                             aria-label={`${p.title}, ${p.cat}`}
                         >
                             <img src={src(p, "s")} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable={false} />
-                            {p.cut && <span className={s.foil} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" />}
+                            {p.cut && <><span className={s.foil} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /><span className={s.glare} style={{ ["--m" as string]: `url(${src(p, "s")})` }} aria-hidden="true" /></>}
                             <span className={s.tag}>{p.title}</span>
                         </button>
                     )

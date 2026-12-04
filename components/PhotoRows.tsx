@@ -8,7 +8,7 @@ export type Photo = { thumb: string; full: string; w: number; h: number; alt: st
  *  Justified rows of photos: each photo's width follows its shape, so a row is one height and nothing is cropped.
  *  Thumbnails load lazily; clicking one opens the full-size photo, with previous / next buttons
  *  (arrow keys work too; Esc, close or a click outside the buttons closes it). */
-export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows, leadWidth, overOn = false }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[]; leadWidth?: number; overOn?: boolean }) {
+export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneRows, leadWidth, overOn = false, fillTo }: { photos: Photo[]; rows: number[]; maxWidth?: number; frame?: string; phoneRows?: number[]; leadWidth?: number; overOn?: boolean; fillTo?: number }) {
     // Photos with `over` carry a second version laid on top: it loads the first time `overOn` is true, then fades in as each image arrives.
     const [wanted, setWanted] = useState(false)
     useEffect(() => { if (overOn) setWanted(true) }, [overOn])
@@ -45,6 +45,7 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneR
                             {p.over && wanted && <img className={s.over} ref={(el) => { if (el && el.complete && el.naturalWidth) el.dataset.l = "1" }} onLoad={(e) => { e.currentTarget.dataset.l = "1" }} src={p.over.thumb} alt="" aria-hidden="true" width={p.w} height={p.h} loading="lazy" decoding="async" />}
                         </button>
                     ))}
+                    {fillTo && cls !== s.phoneOnly && row.length < fillTo && Array.from({ length: fillTo - row.length }, (_, k) => <div key={"pad" + k} aria-hidden="true" style={{ flexGrow: 2 / 3, flexBasis: 0, minWidth: 0 }} />)}
                 </div>
             ))}
         </div>

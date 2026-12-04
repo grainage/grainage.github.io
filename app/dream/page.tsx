@@ -8,8 +8,8 @@ export const metadata = { title: "dream" }
 export default function Dream() {
     return (
         <ProjectPage>
-            <HeroVideo src="dream-hero-1.mp4" poster="dream-hero-1-poster.webp" ratio={1176 / 654}
-                alt="Muted loop: the silhouette of a young man in glasses in profile against a deep blue dusk sky" />
+            <HeroVideo src="dream-hero-2.mp4" poster="dream-hero-2-poster.webp" ratio={1212 / 674}
+                alt="Muted loop: the a man in a white shirt with a sling bag walking among swaying trees at dusk" />
             <Info
                 title="dream"
                 desc={rag([[

@@ -34,8 +34,8 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     const [cue, setCue] = useState("")
     useEffect(() => { setCue(new URLSearchParams(window.location.search).get("cue") || "") }, [])
     const on = {
-        peek: cue === "1" || cue === "combo", count: cue === "2" || cue === "combo", fade: cue === "3", hint: cue === "4",
-        counter: cue === "5", sticky: cue === "6", rise: cue === "7" || cue === "combo",
+        peek: cue === "1" || cue === "combo", count: cue === "2" || cue === "combo" || cue === "mix", fade: cue === "3" || cue === "mix", hint: cue === "4",
+        counter: cue === "5", sticky: cue === "6" || cue === "mix", rise: cue === "7" || cue === "combo",
     }
     const [scrolled, setScrolled] = useState(false)
     const [atEnd, setAtEnd] = useState(false)

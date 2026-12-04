@@ -205,6 +205,8 @@ export default function ConduitFloor() {
 
     const shown = useMemo(() => PIECES.filter((p) => cat === "all" || p.cat === cat), [cat])
     useEffect(() => setMoved({}), [cat, W]) // a new layout (folder or width change) starts tidy again
+    // preview: /conduit?foil=cd swaps the foil for the CD-back style
+    useEffect(() => { if (new URLSearchParams(location.search).get("foil") === "cd") document.documentElement.dataset.foil = "cd" }, [])
     useEffect(() => setOpen(null), [cat]) // a new folder starts with nothing open
     // Changing folder while a piece is open: the pile's slide-aside is dropped in the same frame, without
     // animating, so it doesn't fight the pieces moving to their new places.
@@ -378,6 +380,7 @@ function foilAt(e: React.PointerEvent) {
     // the sticker leans toward the pointer (like tilting a real foil sticker in your hand)
     const nx = Math.min(1, Math.max(-1, ((e.clientX - r.left) / r.width - 0.5) * 2))
     const ny = Math.min(1, Math.max(-1, ((e.clientY - r.top) / r.height - 0.5) * 2))
+    el.style.setProperty("--fa", `${(nx * 70 + ny * 40).toFixed(0)}deg`) // CD style: wedge angle follows the tilt
     el.style.setProperty("--ry", `${(nx * 14).toFixed(1)}deg`)
     el.style.setProperty("--rx", `${(-ny * 14).toFixed(1)}deg`)
 }

@@ -30,6 +30,14 @@
 @media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil, .bigwrap:hover .foil { opacity: .38; } .piece:hover .glare, .held .glare, .bigwrap:hover .glare { opacity: .4; } }
 .tilt { display: block; position: relative; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; will-change: transform; }
 .bigwrap { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; position: relative; display: block; width: fit-content; max-width: 100%; }
+/* CD-back style (preview, /conduit?foil=cd): rainbow wedges fanning out from the sticker's centre like light off a disc, plus fine grooves and a bright cross of glare that sweep round as the sticker tilts */
+:global(html[data-foil="cd"]) .foil { mix-blend-mode: hard-light; filter: saturate(1.5) contrast(1.1);
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.22) 0 1px, transparent 1px 4px),
+    repeating-conic-gradient(from var(--fa, 0deg) at 50% 50%, #ff4fb0 0deg, #ffb84f 18deg, #e8ff4f 32deg, #4fffb0 48deg, #4fb8ff 64deg, #8a4fff 80deg, #4a3a6a 92deg, #ff4fb0 104deg); }
+:global(html[data-foil="cd"]) .glare { mix-blend-mode: overlay;
+  background: conic-gradient(from var(--fa, 0deg) at 50% 50%, transparent 0 38deg, rgba(255,255,255,.95) 50deg, transparent 62deg 128deg, rgba(255,255,255,.55) 140deg, transparent 152deg 218deg, rgba(255,255,255,.95) 230deg, transparent 242deg 308deg, rgba(255,255,255,.55) 320deg, transparent 332deg); }
+@media (hover: hover) and (pointer: fine) { :global(html[data-foil="cd"]) .piece:hover .foil, :global(html[data-foil="cd"]) .held .foil, :global(html[data-foil="cd"]) .bigwrap:hover .foil { opacity: .6; } :global(html[data-foil="cd"]) .piece:hover .glare, :global(html[data-foil="cd"]) .held .glare, :global(html[data-foil="cd"]) .bigwrap:hover .glare { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .foil, .glare { transition: none; } }
 .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:focus-visible img { transform: scale(1.04); }

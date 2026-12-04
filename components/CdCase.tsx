@@ -37,13 +37,13 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const tex = (f: string) => { const t = loader.load(m(f), () => draw()); t.colorSpace = T.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t }
             const faceMat = (f: string) => new T.MeshBasicMaterial({ map: tex(f), transparent: true })
             // gloss: black, additive, reflection only. Gives a soft moving highlight without veiling the art
-            // a thin glint that slides across the cover as it rotates (additive, so the art's own colours are untouched)
-            const sheenCv = document.createElement("canvas"); sheenCv.width = 512; sheenCv.height = 4
-            { const c = sheenCv.getContext("2d")!, g = c.createLinearGradient(0, 0, 512, 0)
-              g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.42, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.2)"); g.addColorStop(0.58, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)")
-              c.fillStyle = g; c.fillRect(0, 0, 512, 4) }
-            const sheenTex = new T.CanvasTexture(sheenCv); sheenTex.wrapS = T.RepeatWrapping; sheenTex.center.set(0.5, 0.5); sheenTex.rotation = 0.6; sheenTex.repeat.set(0.8, 1)
-            const glossMat = new T.MeshBasicMaterial({ map: sheenTex, blending: T.AdditiveBlending, transparent: true, depthWrite: false })
+            // one glint, defined in world space: it sweeps across whatever surfaces it crosses, so on the opened case it is a single band across both halves
+            const glossMat = new T.ShaderMaterial({
+                uniforms: { uC: { value: 0 } },
+                transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+                vertexShader: "varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+                fragmentShader: "varying vec3 vW; uniform float uC; void main(){ float d = dot(vW.xy, normalize(vec2(1.0,0.55))); float a = (1.0 - smoothstep(0.0, 0.2, abs(d - uC))); a = a*a*0.2; gl_FragColor = vec4(vec3(1.0), a); }",
+            })
             const gloss = () => { const g = new T.Mesh(new T.PlaneGeometry(W * 0.94, H * 0.94), glossMat); g.renderOrder = 2; return g }
 
             // clear plastic rims (rounded, hollow) with light-catching edge lines
@@ -175,7 +175,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
                 lid.rotation.y = -e * Math.PI
                 grp.position.x = e * W * 0.5
                 grp.rotation.set(s.rx, s.ry, 0)
-                sheenTex.offset.x = -s.ry * 0.3 + s.rx * 0.2 + 0.5 + e * 0.12
+                glossMat.uniforms.uC.value = -s.ry * 0.9 + s.rx * 0.3 + e * 0.1
                 grp.updateMatrixWorld()
                 const half = Math.tan((camera.fov * Math.PI) / 360)
                 const fit = (H * (1.3 + 0.55 * e)) / (2 * half)

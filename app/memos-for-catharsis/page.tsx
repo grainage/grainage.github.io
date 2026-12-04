@@ -8,7 +8,7 @@ export const metadata = { title: "memos for catharsis" }
 export default function MemosForCatharsis() {
     return (
         <ProjectPage>
-            <Hero src="memos-for-catharsis-cover.webp" ratio={3 / 2} alt="memos for catharsis cover: a rally car in the snow, lit blue" />
+            <Hero src="memos-hero-cassette.webp" ratio={3 / 2} alt="A blue Denon cassette tape on a blue background with white chalk-like rings" />
             <Info
                 title="memos for catharsis"
                 desc={<>{rag([

@@ -3,6 +3,9 @@ import CdCase from "@/components/CdCase"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
 
+const VOICES = ["Beetlejuice and his manager. Instagram", "Instagram video", "Abhik Gupta", "Rex Orange County. Instagram video", "Parth Joshi. His unnamed family friends", "sign crushes motorist", "Loiter Squad. YouTube", "ultimatesonicfan6000. YouTube", "Parth Joshi", "Rex Orange County. Instagram live", "A group of my friends", "Aryan Verulkar", "Frank Ocean. Instagram", "Unnamed", "A group of my friends"]
+const MUSIC = ["The Swan That Lures The Deer - jamie’s youtube channel", "The Swan That Lures The Deer - jamie’s youtube channel", "Nanou2 - Aphex Twin", "All I Want For Christmas Is You - Mariah Carey (Cover by Rex Orange County)", "Ww - Other Nothing", "fight club - sign crushes motorist", "#3 - Aphex Twin", "Zelda’s Lullaby - The Legend of Zelda", "Instrumental 3 - florist", "Still Crazy After All These Years - Paul Simon (Cover by Rex Orange County)", "Karen 3 - Småland", "Gymnopédie No.1 - Erik Satie", "Unnamed snippet - Frank Ocean", "Running Around - Buddy Ross", "Jyoti - r mccarthy"]
+
 export const metadata = { title: "memos for catharsis" }
 
 export default function MemosForCatharsis() {
@@ -28,6 +31,23 @@ export default function MemosForCatharsis() {
             </section>
             <section className={s.col} style={{ gap: 24, padding: "120px 24px 120px" }}>
                 <CdCase front="memos-cd-front.webp" back="memos-cd-back.webp" disc="memos-for-catharsis-cover.webp" liner="memos-liner-note-hires.webp" />
+            </section>
+            <section className={s.col} style={{ gap: 64, padding: "0 24px 140px" }}>
+                <div className={s.credits}>
+                    <div>
+                        <p className="scroll-label muted">voices</p>
+                        <ol>{VOICES.map((v, i) => <li key={i}><span className="muted">{i + 1}</span>{v}</li>)}</ol>
+                    </div>
+                    <div>
+                        <p className="scroll-label muted">music</p>
+                        <ol>{MUSIC.map((v, i) => <li key={i}><span className="muted">{i + 1}</span>{v}</li>)}</ol>
+                    </div>
+                </div>
+                <div className={s.disclaimer}>
+                    <p className="scroll-label muted">disclaimer</p>
+                    <p className="body-text">In this project, none of the music appearing is self-produced. Nor do I own the rights to any of them. The people whose voices appear have consented to being featured. All requested and due credits have been presented to my best conscience. I do not intend to make any profits through this project.</p>
+                    <p className="body-text">I want to express my deepest gratitude to any and every person who has (at any point in time) taken the time and attention out of their lives to offer to Memos For Catharsis.</p>
+                </div>
             </section>
         </ProjectPage>
     )

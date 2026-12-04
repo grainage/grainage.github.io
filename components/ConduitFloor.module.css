@@ -20,10 +20,11 @@
 .foil { mix-blend-mode: color-dodge; filter: brightness(.85) contrast(1.5) saturate(1.8);
   background:
     radial-gradient(circle at center, #fff 0 .7px, transparent 1.3px) var(--fx, 50%) var(--fy, 50%) / 5px 5px,
-    repeating-linear-gradient(-50deg, #ff4fd8 0%, #ffe14f 7%, #4fffa0 14%, #4fc3ff 21%, #9b6bff 28%, #ff4fd8 35%) var(--fx, 50%) var(--fy, 50%) / 260% 260%; }
+    repeating-linear-gradient(-50deg, #ff4fd8 0%, #ffe14f 9%, #4fc3ff 18%, #9b6bff 27%, #ff4fd8 36%) var(--fx, 50%) var(--fy, 50%) / 260% 260%; }
 .glare { mix-blend-mode: overlay;
   background: radial-gradient(farthest-corner circle at var(--fx, 50%) var(--fy, 50%), rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 30%, rgba(0,0,0,.35) 90%); }
-@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil { opacity: .6; } .piece:hover .glare, .held .glare { opacity: .6; } }
+@media (hover: hover) and (pointer: fine) { .piece:hover .foil, .held .foil, .bigwrap:hover .foil { opacity: .6; } .piece:hover .glare, .held .glare, .bigwrap:hover .glare { opacity: .6; } }
+.bigwrap { position: relative; display: block; width: fit-content; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .foil, .glare { transition: none; } }
 .piece:focus-visible { z-index: 9999 !important; outline: none; }
 .piece:focus-visible img { transform: scale(1.04); }

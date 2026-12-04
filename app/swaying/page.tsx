@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { C, Hero, Info, Label, ProjectPage, rag } from "@/components/Project"
 import PhotoRows, { type Photo } from "@/components/PhotoRows"
 import { m } from "@/lib/media"
@@ -57,7 +58,7 @@ const split = (n: number, per: number) => {
 export default function Swaying() {
     return (
         <ProjectPage>
-            <Hero src="swaying-03.webp" ratio={3 / 2} alt="A man in a mirror-work jacket and turban, arms up, wrapped in streaks of light" />
+            <Hero src="swaying-06.webp" ratio={3 / 2} alt="A woman dancing in black and white, an arm thrown up, a blur of dancers behind" />
             <Info
                 title="swaying"
                 desc={rag([
@@ -71,11 +72,20 @@ export default function Swaying() {
                 const lead = photos[0]
                 const rest = photos.length - 1
                 return (
-                    <section key={c.name} className={s.col} style={{ gap: 24, padding: (i === 0 ? "100px" : "140px") + " var(--side) " + (i === CHAPTERS.length - 1 ? "140px" : "0") }}>
+                    <Fragment key={c.name}>
+                    <section className={s.col} style={{ gap: 24, padding: (i === 0 ? "100px" : "140px") + " var(--side) " + (i === CHAPTERS.length - 1 ? "140px" : "0") }}>
                         {i === 0 && <Label style={{ color: C.lesser, fontWeight: 400 }}>click any photo to enlarge</Label>}
                         <Label style={{ fontWeight: 400, color: C.lesser }}>{c.name}</Label>
                         <PhotoRows photos={photos} rows={[1, ...split(rest, 4)]} phoneRows={[1, ...split(rest, 2)]} leadWidth={lead.h > lead.w ? 720 : 1300} />
                     </section>
+                    {i === 0 && (
+                        <div className={s.col} style={{ padding: "60px var(--side) 0" }}>
+                            <Label style={{ fontWeight: 400 }}>
+                                <a href="https://www.instagram.com/p/DJv7W-WIVii/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>Featured in the Photoworks Lab Open Call</a>
+                            </Label>
+                        </div>
+                    )}
+                    </Fragment>
                 )
             })}
         </ProjectPage>

@@ -317,7 +317,7 @@ export default function ConduitFloor() {
                         <button
                             key={p.id}
                             className={s.piece + (p.cut ? " " + s.cut : " " + s.paper) + (on ? "" : " " + s.out) + (dragging === p.id ? " " + s.held : "")}
-                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2 + (on && moved[p.id] ? moved[p.id].x : 0)}px, ${at.y - at.h / 2 + (on && moved[p.id] ? moved[p.id].y : 0)}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1 }}
+                            style={{ width: at.w, transform: `translate(${at.x - at.w / 2 + (on && moved[p.id] ? moved[p.id].x : 0)}px, ${at.y - at.h / 2 + (on && moved[p.id] ? moved[p.id].y : 0)}px) rotate(${at.a}deg)` + (on ? "" : " scale(.9)"), zIndex: top[p.id] || at.z || n + 1, ["--fd" as string]: `${Math.min(n, 24) * 18}ms` }}
                             onPointerDown={(e) => down(e, p.id)}
                             onPointerMove={move}
                             onPointerUp={up}

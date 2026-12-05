@@ -4,7 +4,21 @@ import s from "./about.module.css"
 export const metadata = { title: "about" }
 
 const MAIL = "karperudra2525@gmail.com"
-const BIO = "I'm a visual and experimental designer, dipping toes into any medium of work that sparks curiosity. I have an intrinsic passion for exercising the practices of art and design with an untethered approach. Self-expression is at the core of my design philosophy."
+// Hand-set: wide screens break after "d" and "b", phones after "p" and "b". Words unchanged.
+const BIO: [string, "d" | "p" | "b" | ""][] = [
+    ["Hey, I'm Rudra! I'm a visual and", "p"],
+    ["experimental designer,", "d"],
+    ["dipping", "p"],
+    ["toes into any medium of work", "p"],
+    ["that sparks curiosity.", "d"],
+    ["I have an", "p"],
+    ["intrinsic passion for exercising", "p"],
+    ["the practices of", "d"],
+    ["art and design", "p"],
+    ["with an untethered approach.", "b"],
+    ["Self-expression is at the core", "p"],
+    ["of my design philosophy.", ""],
+]
 
 type Row = { years?: string; text: string[]; role?: string[] }
 const SECTIONS: Record<string, Row[]> = {
@@ -45,7 +59,7 @@ export default function About() {
             <Nav />
             <main className={s.wrap}>
                 <h1 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>about</h1>
-                <p className={"base-head " + s.bio}>Hey, I'm Rudra! {BIO}</p>
+                <p className={"base-head " + s.bio}>{BIO.map(([w, b], i) => <span key={i}>{w}{i < BIO.length - 1 && " "}{b && b !== "b" && <br className={s["b" + b]} />}{b === "b" && <br />}</span>)}</p>
                 <div className={"medium-head " + s.cols}>
                     <div className={s.col}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

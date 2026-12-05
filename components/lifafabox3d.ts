@@ -3,6 +3,7 @@
 // Rigid hinges, one flat sheet per part, textured straight from the print file.
 import * as THREE from 'three';
 import { initLifafa } from './lifafa3d';
+import { paperTex } from './paper';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type Hooks = { onFrame?: (s: { T: number; playing: boolean }) => void; onChange?: () => void };
@@ -41,15 +42,6 @@ const loader = new THREE.TextureLoader(); const cache = {};
 function tex(name, srgb = true) { if (!cache[name]) { const t = loader.load(base + '/media/lifafa/box/' + name); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; cache[name] = t; } return cache[name]; }
 const mask = tex('mask.png', false);
 // ---------- 300 gsm ivory board: fibre grain + soft waviness as a bump/roughness map ----------
-function paperTex() {
-  const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
-  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  x.fillStyle = '#808080'; x.fillRect(0, 0, N, N);
-  for (let i = 0; i < 60; i++) { const g = x.createRadialGradient(r() * N, r() * N, 0, r() * N, r() * N, 60 + r() * 160); const v = 128 + (r() - 0.5) * 26; g.addColorStop(0, `rgba(${v},${v},${v},0.5)`); g.addColorStop(1, 'rgba(128,128,128,0)'); x.fillStyle = g; x.fillRect(0, 0, N, N); }
-  for (let i = 0; i < 9000; i++) { const v = 128 + (r() - 0.5) * 90, a = r() * Math.PI, l = 2 + r() * 9, px = r() * N, py = r() * N; x.strokeStyle = `rgba(${v},${v},${v},0.35)`; x.lineWidth = 0.6 + r() * 0.8; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
-  const d = x.getImageData(0, 0, N, N); for (let i = 0; i < d.data.length; i += 4) { const n = (r() - 0.5) * 22; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } x.putImageData(d, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 5.5); t.anisotropy = 8; return t;
-}
 const grain = paperTex();
 const paper = { bumpMap: grain, bumpScale: 3, roughnessMap: grain };
 const matOut = new THREE.MeshStandardMaterial({ ...paper, color: 0xfffaf0, roughness: 0.88, metalness: 0, alphaMap: mask, alphaTest: 0.5, side: THREE.FrontSide });
@@ -139,7 +131,7 @@ function variant(v) { VARIANT = v; setVariant(v); setEnv(v); }
 
 // ---------- timeline ----------
 const PD_S = 677 / 678; const W = 84.6, H = 63.6, D = 61.25, LID_S = 0.9534, LID_ST = 0.9572, TAB_IN = 1.1, DUST_S = 0.975;
-const qBase = new THREE.Quaternion(), qUser = new THREE.Quaternion(), eBase = new THREE.Euler(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+let userYaw = 0, userPitch = 0; const eBase = new THREE.Euler(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
 let pull = 0, resetView = false; const QI = new THREE.Quaternion(); const PULL_UP = 68; // bottom of the lifafa ends 5 mm above the rim
 function pose(T) {
   const fold = seg(T, 0.02, 0.22), foldD = seg(T, 0.12, 0.30), glue = seg(T, 0.26, 0.34);
@@ -174,8 +166,9 @@ function pose(T) {
   // straight on while flat; front-top-right once it is a box; a little higher while it is open
   const lookIn = seg(T, 0.2, 0.45), open = seg(T, 0.5, 0.6) * (1 - seg(T, 0.82, 0.92));
   // a set view for each state, then the reader's drag on top of it, turned about the screen axes through the box centre
-  qBase.setFromEuler(eBase.set((0.3 + 0.5 * open) * lookIn, -0.5 * lookIn, 0, 'YXZ'));
-  root.quaternion.copy(qUser).multiply(qBase);
+  // turntable: the box spins about its own upright axis, then tilts toward you a limited amount, so it never turns upside down
+  const pitch = clamp((0.3 + 0.5 * open) * lookIn + userPitch, -0.45, 1.1);
+  root.quaternion.setFromEuler(eBase.set(pitch, -0.5 * lookIn + userYaw, 0, 'XYZ'));
 }
 let T = 1, target = null, playing = false, playStop = 1; const DUR = 9; const SPEED = 1 / 3.4;
 const ENDS = [0.12, 0.34, 0.56, 0.70, 0.92, 1.0];
@@ -193,11 +186,11 @@ pose(1);
 
 // ---------- pointer: tap = next step, drag = turn the box ----------
 let down = null, dragging = false;
-canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, q: qUser.clone() }; dragging = false; });
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, yaw: userYaw, pitch: userPitch }; dragging = false; });
 canvas.addEventListener('pointermove', (e) => {
   if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!dragging && Math.hypot(dx, dy) > 6) { dragging = true; canvas.setPointerCapture(e.pointerId); canvas.style.touchAction = 'none'; }
-  if (dragging) { resetView = false; qa.setFromAxisAngle(AY, dx * 0.009); qb.setFromAxisAngle(AX, dy * 0.009); qUser.copy(qa).multiply(qb).multiply(down.q); pose(T); }
+  if (dragging) { resetView = false; userYaw = down.yaw + dx * 0.009; userPitch = clamp(down.pitch + dy * 0.006, -0.9, 0.9); pose(T); }
 });
 const up = () => { const d = down; if (d && !dragging) tap(); down = null;  dragging = false; canvas.style.touchAction = 'pan-y'; };
 canvas.addEventListener('pointerup', up);
@@ -225,7 +218,7 @@ function frame(now) {
   if (pull !== pullTarget) { const st = dt / 2.4; pull = Math.abs(pullTarget - pull) <= st ? pullTarget : pull + Math.sign(pullTarget - pull) * st; lastPosed = -1; }
   if (closeAfter && pull === 0) { closeAfter = false; target = 1; }
   if (T !== lastPosed) { pose(T); lastPosed = T; }
-  if (resetView) { qUser.slerp(QI, Math.min(1, dt * 5)); if (qUser.angleTo(QI) < 0.002) { qUser.identity(); resetView = false; } pose(T); }
+  if (resetView) { const k = Math.min(1, dt * 5); userYaw -= userYaw * k; userPitch -= userPitch * k; if (Math.abs(userYaw) + Math.abs(userPitch) < 0.002) { userYaw = userPitch = 0; resetView = false; } pose(T); }
   if (T !== lastFit || pull !== lastPull) { measure(); lastFit = T; lastPull = pull; }
   const tgt = fitC.clone().applyQuaternion(root.quaternion), kc = Math.min(1, dt * 6);
   camT.lerp(tgt, kc); camera.position.x = camT.x; camera.position.y = camT.y; camera.position.z += (camT.z + camDist() - camera.position.z) * kc; camera.lookAt(camT);
@@ -247,7 +240,7 @@ return {
   next() { next(); },
   seek(t) { playing = false; target = null; T = clamp(t); },
   setVariant(v) { variant(v); },
-  setView(y, p) { qa.setFromAxisAngle(AY, y); qb.setFromAxisAngle(AX, p); qUser.copy(qa).multiply(qb); pose(T); },
+  setView(y, p) { userYaw = y; userPitch = p; pose(T); },
   isPlaying() { return playing; },
   dbg: { setPull: (v) => { pull = v; pose(T); }, root, front, pa, pc, pd, ltt, lt, lbt, lb, dtA, dtC, dbA, dbC, gl, envs },
   dispose() { helper.dispose(); stop(); ro.disconnect(); renderer.dispose(); canvas.remove(); },

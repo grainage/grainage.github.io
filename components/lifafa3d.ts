@@ -1,6 +1,7 @@
 // @ts-nocheck
 // The lifafa envelope: one smooth sheet per flap, folded and tucked in 3D (three.js).
 import * as THREE from 'three';
+import { paperTex } from './paper';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export const STEP_NAMES = ['place condom', 'fold top and bottom', 'fold left', 'fold right and tuck', 'flip'];
@@ -34,9 +35,10 @@ function noiseTex(size, seed) {
 const fibre = noiseTex(512, 7);
 // printed faces: inside = the face that carries the message, outside = the face with the pack graphics
 const TX0 = -81, TX1 = 73, TY0 = -66, TY1 = 66; // mm covered by each texture
-const mk = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0 });
+const grain = paperTex(2.75, 2.35); // same 300 gsm ivory board as the box
+const mk = () => new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.88, metalness: 0, bumpMap: grain, bumpScale: 3, roughnessMap: grain });
 const matIn = mk(), matOut = mk();
-const edgeMat = new THREE.MeshStandardMaterial({ color: 0xefeeea, roughness: 0.9, metalness: 0 });
+const edgeMat = new THREE.MeshStandardMaterial({ color: 0xcfc5ae, roughness: 0.95, metalness: 0, bumpMap: grain, bumpScale: 3, roughnessMap: grain });
 const paperMat = [matIn, matOut, edgeMat];
 const texCache = {}; const loader = new THREE.TextureLoader();
 function tex(v, side) { const k = v + side; if (!texCache[k]) { const t = loader.load((process.env.NEXT_PUBLIC_BASE_PATH || '') + '/media/lifafa/tex/' + v + '_' + side + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; texCache[k] = t; } return texCache[k]; }

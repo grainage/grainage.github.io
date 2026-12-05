@@ -9,9 +9,9 @@ export default function Lifafa() {
         <ProjectPage>
             <Info
                 title="lifafa"
-                desc={rag([["A single-use folding envelope for one", "condom. No glue and no plastic seal. It folds", "and tucks shut, and takes the condom and", "wrapper back in for the bin."]])}
-                descWidth={400}
-                facts={["year\ntype\ncontext", "2026\npackaging, identity\nPackaging Design, Karnavati University"]}
+                desc={rag([["A single-use, discreet packaging solution for", "condoms. It folds and tucks shut with no glue,", "and it is also a disposal solution: the used", "condom and wrapper go back inside for the bin."]])}
+                descWidth={460}
+                facts={["year\ntype", "2026\npackaging, identity"]}
                 practice="structural design, graphics, branding"
             />
             <section className={s.col} style={{ padding: "40px 24px 140px" }}>

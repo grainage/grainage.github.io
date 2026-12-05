@@ -1,6 +1,7 @@
 import { Info, ProjectPage, rag } from "@/components/Project"
 import LifafaEnvelope from "@/components/LifafaEnvelope"
 import LifafaResearch from "@/components/LifafaResearch"
+import LifafaBox from "@/components/LifafaBox"
 import s from "../project.module.css"
 
 export const metadata = { title: "lifafa" }
@@ -20,6 +21,9 @@ export default function Lifafa() {
             </section>
             <section className={s.col} style={{ padding: "0 24px 140px" }}>
                 <LifafaResearch />
+            </section>
+            <section className={s.col} style={{ padding: "0 24px 140px" }}>
+                <LifafaBox />
             </section>
         </ProjectPage>
     )

@@ -379,6 +379,8 @@ return {
   seek(t) { T = clamp(t); playing = false; target = null; },
   goStep(i) { target = STEPS[i].end; playing = false; },
   setVariant,
+  // a frozen copy of the closed pack (own geometry, shared paper materials) for use in other scenes, e.g. the 10-pack box
+  snapshot() { pose(0.9); const g = env.clone(true); g.traverse((o) => { if (o.isMesh) o.geometry = o.geometry.clone(); }); return g; },
   isPlaying: () => playing,
   dispose() { stop(); ro.disconnect(); renderer.dispose(); canvas.remove(); },
 };

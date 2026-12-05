@@ -24,6 +24,6 @@ export const cards: Card[] = [
     { title: "sachin-jigar", category: "photography", href: "/sachin-jigar", image: "sachin-jigar-5-thumb.webp" },
     { title: "swaying", category: "photography", href: "/swaying", image: "swaying-06-thumb.webp" },
     { title: "dream", category: "film", href: "/dream", image: "dream-hero-2-poster.webp", video: "dream-tile-2.mp4" },
-    { title: "lifafa", category: "packaging, identity", href: "/lifafa", image: "lifafa-thumb.webp" },
+    { title: "lifafa", category: "packaging, identity", href: "/lifafa", image: "lifafa-hero-tile.webp" },
     { title: "memos for catharsis", category: "audio memos", href: "/memos-for-catharsis", image: "memos-thumb.webp" },
 ]

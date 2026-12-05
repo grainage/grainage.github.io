@@ -6,14 +6,14 @@ import s from "./LifafaResearch.module.css"
 // Research for lifafa, drawn live in the site style. Positions come from the original sketches.
 
 type Chip = { x: number; y: number; t: string }
-type Word = { x: number; y: number; t: string; size: number }
+type Word = { x: number; y: number; t: string; size: number; ring?: boolean }
 
 const TP = { w: 1626, h: 817 }
 const TP_WORDS: Word[] = [
-    { x: 198, y: 172, t: "purchase", size: 4.3 },
-    { x: 658, y: 297, t: "carry", size: 4.3 },
-    { x: 903, y: 505, t: "use", size: 4.3 },
-    { x: 1205, y: 402, t: "dispose", size: 4.3 },
+    { x: 338, y: 205, t: "purchase", size: 4.3, ring: true },
+    { x: 750, y: 330, t: "carry", size: 4.3, ring: true },
+    { x: 957, y: 542, t: "use", size: 4.3 },
+    { x: 1327, y: 437, t: "dispose", size: 4.3, ring: true },
 ]
 const TP_CHIPS: Chip[] = [
     { x: 258, y: 263, t: "embarrassing 2 buy" },
@@ -73,15 +73,12 @@ export default function LifafaResearch() {
                 <Draw w={TP.w} h={TP.h} dots={[175, 233, 1500, 427]}
                     d="M175,233 C128,282 120,345 178,392 C228,428 285,420 296,378 C306,338 268,332 236,346 C200,366 186,420 192,456 C200,492 300,500 360,490 C440,470 520,380 600,320 C680,265 780,255 850,265 C900,282 910,330 895,380 C880,450 850,520 880,580 C900,620 960,640 1010,620 C1060,580 1080,500 1075,420 C1085,340 1120,300 1160,290 C1195,332 1175,380 1140,370 C1118,350 1122,300 1172,282 C1260,270 1360,280 1430,305 C1490,340 1500,390 1500,427" />
                 <svg className={s.svg} viewBox={`0 0 ${TP.w} ${TP.h}`} aria-hidden="true">
-                    <ellipse className={s.green} cx={338} cy={205} rx={182} ry={43} />
-                    <ellipse className={s.green} cx={750} cy={330} rx={113} ry={43} />
-                    <ellipse className={s.green} cx={1327} cy={437} rx={165} ry={43} />
                     <path className={s.green} d="M505,186 L745,140 M720,120 L748,140 L722,166" />
                     <path className={s.green} d="M835,296 L868,166 M840,186 L868,166 L884,192" />
                     <path className={s.green} d="M1216,402 L992,166 M990,196 L992,166 L1022,172" />
                 </svg>
                 <p className={s.focus} style={{ left: pct(770, TP.w), top: pct(104, TP.h), fontSize: "2.6cqw" }}>focused areas</p>
-                {TP_WORDS.map((w) => <p key={w.t} className={s.word} style={{ left: pct(w.x, TP.w), top: pct(w.y, TP.h), fontSize: w.size + "cqw" }}>{w.t}</p>)}
+                {TP_WORDS.map((w) => <p key={w.t} className={s.word + (w.ring ? " " + s.ringBig : "")} style={{ left: pct(w.x, TP.w), top: pct(w.y, TP.h), fontSize: w.size + "cqw" }}>{w.t}</p>)}
                 {TP_CHIPS.map((c) => <p key={c.t} className={s.chip} style={{ left: pct(c.x, TP.w), top: pct(c.y, TP.h), fontSize: "1.45cqw" }}>{c.t}</p>)}
             </div>
 

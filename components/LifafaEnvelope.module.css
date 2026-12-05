@@ -1,0 +1,20 @@
+.wrap { width: 100%; max-width: 1500px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.swatches { display: flex; align-items: center; gap: 14px; }
+.swatch { position: relative; width: 18px; height: 18px; padding: 0; border: 1px solid rgb(243, 243, 243); border-radius: 0; cursor: pointer; }
+.swatch::before { content: ""; position: absolute; inset: -8px; }
+.swatchOn { outline: 2px solid rgb(243, 243, 243); outline-offset: 2px; }
+.swatch:focus-visible { outline: 2px solid rgb(243, 243, 243); outline-offset: 2px; }
+.name { margin-left: 10px; color: rgb(163, 163, 163); min-width: 12em; }
+.stage { position: relative; width: 100%; height: clamp(340px, 68vh, 780px); touch-action: pan-y; }
+.hint { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; color: rgb(163, 163, 163); pointer-events: none; transition: opacity .4s; }
+.bar { width: 100%; position: relative; height: 22px; display: flex; align-items: center; }
+.line { position: absolute; left: 0; right: 0; height: 1px; background: rgb(89, 89, 89); }
+.fill { position: absolute; left: 0; height: 1px; background: rgb(243, 243, 243); }
+.range { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.thumb { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4px 0 0 -4px; background: rgb(243, 243, 243); pointer-events: none; }
+.row { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px 28px; }
+.btn { background: none; border: 0; padding: 0; color: rgb(89, 89, 89); cursor: pointer; font: inherit; }
+.btnOn { color: rgb(243, 243, 243); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { color: rgb(243, 243, 243); } }
+.play { min-width: 4.5em; text-align: left; color: rgb(243, 243, 243); }
+@media (max-width: 809.98px) { .stage { height: clamp(300px, 62vh, 520px); } .row { gap: 8px 18px; } .name { min-width: 0; } }

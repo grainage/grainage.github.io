@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 
 // GoatCounter: cookie-free, no banner. Put the site code (the part before .goatcounter.com) here.
 // While it is empty, nothing loads. count.js already skips localhost.
-const CODE = ""
+const CODE = "grainage"
 
 declare global {
     interface Window {

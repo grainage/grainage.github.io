@@ -306,7 +306,9 @@ function pose(t) {
   const pf = seg(t, 0.92, 1.0);
   flipper.rotation.y = pf * Math.PI; flipper.position.z = 30 * Math.sin(Math.PI * pf);
 }
-let T = 0, target = null, playing = false; const DUR = 11;
+let T = 0, target = null, playing = false, playStop = 0.9; const DUR = 11;
+const ENDS = [0.10, 0.30, 0.50, 0.90, 1.0];
+function next() { const i = ENDS.findIndex((e) => e > T + 0.012); target = i < 0 ? 0 : ENDS[i]; playing = false; }
 pose(0);
 
 // ---------- drag the condom (it snaps back) ----------
@@ -314,8 +316,10 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null;
 function setNdc(e) { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
 const DRAG = { x: 27, yMin: -50, yMax: 12 }; // down far enough to pull the condom almost fully off the message
 const canDrag = () => T <= 0.12;
+let down = null;
 canvas.addEventListener('pointerdown', (e) => {
-  if (!canDrag()) return; setNdc(e);
+  setNdc(e); down = { x: e.clientX, y: e.clientY, onSachet: canDrag() && ray.intersectObject(sachet, true).length > 0 };
+  if (!canDrag()) return;
   if (ray.intersectObject(sachet, true).length) {
     const wp = new THREE.Vector3(); sachet.getWorldPosition(wp);
     const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -wp.z); const hit = new THREE.Vector3();
@@ -329,11 +333,12 @@ canvas.addEventListener('pointermove', (e) => {
   setNdc(e);
   const r = canvas.getBoundingClientRect(); mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1; mouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
   if (drag) { const hit = new THREE.Vector3(); if (ray.ray.intersectPlane(drag.plane, hit)) { const l = env.worldToLocal(hit); off.x = clamp(l.x + drag.dx, -DRAG.x, DRAG.x); off.y = clamp(l.y + drag.dy, DRAG.yMin, DRAG.yMax); } }
-  else canvas.style.cursor = (canDrag() && ray.intersectObject(sachet, true).length) ? 'grab' : 'default';
+  else canvas.style.cursor = (canDrag() && ray.intersectObject(sachet, true).length) ? 'grab' : 'pointer';
 });
 const mouse = { x: 0, y: 0 };
-const endDrag = () => { if (drag) { drag = null; canvas.style.cursor = 'default'; canvas.style.touchAction = 'pan-y'; } };
-canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+const endDrag = () => { if (drag) { drag = null; canvas.style.cursor = 'pointer'; canvas.style.touchAction = 'pan-y'; } };
+canvas.addEventListener('pointerup', (e) => { const d = down; down = null; const wasDrag = !!drag; endDrag(); if (d && !d.onSachet && !wasDrag && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) { next(); hooks.onChange && hooks.onChange(); } });
+void 0; canvas.addEventListener('pointercancel', () => { down = null; endDrag(); });
 canvas.addEventListener('pointerleave', () => { mouse.x = mouse.y = 0; });
 
 // ---------- sizing: the camera fits the open dieline, then moves in as the pack closes ----------
@@ -350,7 +355,7 @@ let last = performance.now(), lastPosed = -1, lastOff = '', raf = 0, running = f
 function frame(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (playing) { T += dt / DUR; if (T >= 1) { T = 1; playing = false; } }
+  if (playing) { T += dt / DUR; if (T >= playStop) { T = playStop; playing = false; } }
   else if (target !== null) { const d = target - T; const step = Math.max(0.05, Math.abs(d)) * dt * 1.6; if (Math.abs(d) <= step) { T = target; target = null; } else T += Math.sign(d) * step; }
   if (!drag) { const k = Math.min(1, dt * 9); off.x -= off.x * k; off.y -= off.y * k; if (Math.abs(off.x) + Math.abs(off.y) < 0.01) off.x = off.y = 0; }
   const o = off.x.toFixed(3) + off.y.toFixed(3);
@@ -368,7 +373,8 @@ setVariant('delay');
 
 return {
   start, stop,
-  play() { if (T >= 1) T = 0; playing = true; target = null; },
+  play() { if (T >= 0.9) T = 0; playStop = T < 0.9 ? 0.9 : 1; playing = true; target = null; },
+  next,
   pause() { playing = false; },
   seek(t) { T = clamp(t); playing = false; target = null; },
   goStep(i) { target = STEPS[i].end; playing = false; },

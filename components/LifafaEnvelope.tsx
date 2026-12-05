@@ -9,9 +9,7 @@ const TYPES = [
     { id: "dotted", colour: "#17b374", name: "green", line: "please come again" },
     { id: "ribbed", colour: "#ecb3c4", name: "pink", line: "where were we?" },
 ]
-const STEPS = ["place condom", "fold top and bottom", "fold left", "fold right and tuck", "flip"]
-
-type Api = { start(): void; stop(): void; play(): void; pause(): void; seek(t: number): void; goStep(i: number): void; setVariant(v: string): void; dispose(): void }
+type Api = { start(): void; stop(): void; play(): void; pause(): void; seek(t: number): void; next(): void; setVariant(v: string): void; dispose(): void }
 
 /** The lifafa envelope in 3D: floats in the middle, opens, closes and tucks by itself when it scrolls into view.
  *  Swatches change the print, the bar scrubs, and the condom can be pulled out to read the message under it. */
@@ -62,7 +60,7 @@ export default function LifafaEnvelope() {
             <div className={s.stage}>
                 <div ref={host} style={{ position: "absolute", inset: 0 }} />
                 {failed && <img src={m("lifafa/" + TYPES[type].id + "-c.webp")} alt="lifafa envelope" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }} />}
-                <p className={"body-text " + s.hint} style={{ opacity: ui.canDrag && ui.T < 0.12 && !ui.playing ? 1 : 0 }}>drag the condom down to read the message</p>
+                <p className={"body-text " + s.hint} style={{ opacity: ui.playing ? 0 : 1 }}>{ui.T >= 1 ? "click to start again" : ui.T < 0.12 ? "click for the next fold, or drag the condom down to read the message" : "click for the next fold"}</p>
             </div>
             <div className={s.bar}>
                 <div className={s.line} />
@@ -71,10 +69,7 @@ export default function LifafaEnvelope() {
                 <input className={s.range} type="range" min={0} max={1} step={0.0005} value={ui.T} aria-label="Animation progress" onChange={(e) => api.current?.seek(+e.target.value)} />
             </div>
             <div className={s.row + " body-text"}>
-                <button type="button" className={s.btn + " " + s.play} onClick={toggle}>{ui.playing ? "pause" : ui.T >= 1 ? "replay" : "play"}</button>
-                {STEPS.map((t, i) => (
-                    <button key={t} type="button" className={s.btn + (i === ui.step ? " " + s.btnOn : "")} onClick={() => api.current?.goStep(i)}>{t}</button>
-                ))}
+                <button type="button" className={s.btn + " " + s.play} onClick={toggle}>{ui.playing ? "pause" : ui.T >= 0.9 ? "replay" : "play"}</button>
             </div>
         </div>
     )

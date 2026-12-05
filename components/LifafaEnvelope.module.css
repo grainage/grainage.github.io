@@ -5,7 +5,7 @@
 .swatchOn { outline: 2px solid rgb(243, 243, 243); outline-offset: 2px; }
 .swatch:focus-visible { outline: 2px solid rgb(243, 243, 243); outline-offset: 2px; }
 .name { margin-left: 10px; color: rgb(163, 163, 163); min-width: 12em; }
-.stage { position: relative; width: 100%; height: clamp(340px, 68vh, 780px); touch-action: pan-y; }
+.stage { cursor: pointer; position: relative; width: 100%; height: clamp(340px, 68vh, 780px); touch-action: pan-y; }
 .hint { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; color: rgb(163, 163, 163); pointer-events: none; transition: opacity .4s; }
 .bar { width: 100%; position: relative; height: 22px; display: flex; align-items: center; }
 .line { position: absolute; left: 0; right: 0; height: 1px; background: rgb(89, 89, 89); }

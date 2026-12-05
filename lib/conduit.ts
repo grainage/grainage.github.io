@@ -33,6 +33,7 @@ export const PIECES: Piece[] = [
     { id: "smartfartfella", title: "smartfartfella", cat: "sketch", group: "fella", w: 576, h: 640 },
     { id: "beakid", title: "beakid", cat: "sketch", group: "beakid", w: 480, h: 640 },
     { id: "beakid-2", title: "beakid", cat: "sketch", group: "beakid", w: 480, h: 640 },
+    { id: "treasure-trove-of-sadness", title: "treasure trove of sadness", cat: "sketch", group: "treasure trove of sadness", w: 640, h: 397 },
     { id: "humankid", title: "humankid logo", cat: "sticker", group: "humankid", w: 634, h: 486, cut: true },
     { id: "cigarettes", title: "cigarettes", cat: "sticker", group: "cigarettes", w: 640, h: 429, cut: true },
     { id: "i-won-t-heal-unless-i-cry", title: "i won't heal unless i cry", cat: "sticker", group: "i won't heal unless i cry", w: 640, h: 345, cut: true },

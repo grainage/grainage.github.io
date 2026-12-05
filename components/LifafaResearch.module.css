@@ -19,7 +19,7 @@
 .word, .head, .focus { opacity: 0; transition: opacity .6s; }
 .in .word, .in .head, .in .focus { opacity: 1; }
 
-.fig { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 28px; margin: 0; }
+.fig { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0; }
 .stack { display: none; width: 100%; flex-direction: column; gap: 40px; }
 .block { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .focusSm, .wordSm, .headSm, .chipSm { margin: 0; font-family: var(--font-array); color: rgb(243, 243, 243); text-transform: uppercase; }
@@ -40,3 +40,6 @@
 
 .group { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: .35em; }
 .group .chip { position: static; }
+
+.tp { margin-top: -5%; margin-bottom: -3%; }
+.ins { margin-top: 2.2%; }

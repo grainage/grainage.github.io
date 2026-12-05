@@ -133,7 +133,7 @@ class BendFlap {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(idxF.concat(idxB, idxW)); g.addGroup(0, idxF.length, 0); g.addGroup(idxF.length, idxB.length, 1); g.addGroup(idxF.length + idxB.length, idxW.length, 2);
     g.computeVertexNormals();
     this.geo = g; this.rest = new Float32Array(rest); this.maxU = Math.max(...outline.map(p => p[0]));
-    this.mesh = new THREE.Mesh(g, paperMat); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
+    this.mesh = new THREE.Mesh(g, paperMat); this.mesh.castShadow = true; this.mesh.receiveShadow = false; this.mesh.frustumCulled = false;
     this.disp = null; // optional (u, v, restIndex) -> extra offset along the sheet normal
   }
   // heading(u): angle of the sheet in the (u, z) plane; 0 = flat open, PI = folded flat over the panel
@@ -306,7 +306,7 @@ function pose(t) {
   const pf = seg(t, 0.92, 1.0);
   flipper.rotation.y = pf * Math.PI; flipper.position.z = 30 * Math.sin(Math.PI * pf);
 }
-let T = 0, target = null, playing = false, playStop = 0.9; const DUR = 11;
+let T = 0, target = null, playing = false, playStop = 0.9; const DUR = 6;
 const ENDS = [0.10, 0.30, 0.50, 0.90, 1.0];
 function next() { const i = ENDS.findIndex((e) => e > T + 0.012); target = i < 0 ? 0 : ENDS[i]; playing = false; }
 pose(0);
@@ -337,7 +337,7 @@ canvas.addEventListener('pointermove', (e) => {
 });
 const mouse = { x: 0, y: 0 };
 const endDrag = () => { if (drag) { drag = null; canvas.style.cursor = 'pointer'; canvas.style.touchAction = 'pan-y'; } };
-canvas.addEventListener('pointerup', (e) => { const d = down; down = null; const wasDrag = !!drag; endDrag(); if (d && !d.onSachet && !wasDrag && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) { next(); hooks.onChange && hooks.onChange(); } });
+canvas.addEventListener('pointerup', (e) => { const d = down; down = null; const wasDrag = !!drag; endDrag(); if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) { next(); hooks.onChange && hooks.onChange(); } });
 void 0; canvas.addEventListener('pointercancel', () => { down = null; endDrag(); });
 canvas.addEventListener('pointerleave', () => { mouse.x = mouse.y = 0; });
 
@@ -356,7 +356,7 @@ function frame(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (playing) { T += dt / DUR; if (T >= playStop) { T = playStop; playing = false; } }
-  else if (target !== null) { const d = target - T; const step = Math.max(0.05, Math.abs(d)) * dt * 1.6; if (Math.abs(d) <= step) { T = target; target = null; } else T += Math.sign(d) * step; }
+  else if (target !== null) { const d = target - T; const step = Math.max(0.05, Math.abs(d)) * dt * 2.8; if (Math.abs(d) <= step) { T = target; target = null; } else T += Math.sign(d) * step; }
   if (!drag) { const k = Math.min(1, dt * 9); off.x -= off.x * k; off.y -= off.y * k; if (Math.abs(off.x) + Math.abs(off.y) < 0.01) off.x = off.y = 0; }
   const o = off.x.toFixed(3) + off.y.toFixed(3);
   if (T !== lastPosed || o !== lastOff) { pose(T); lastPosed = T; lastOff = o; }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { Label } from "./Project"
 import s from "./LifafaResearch.module.css"
 
 // Research for lifafa, drawn live in the site style. Positions come from the original sketches.
@@ -69,6 +70,7 @@ export default function LifafaResearch() {
     return (
         <div ref={root} className={s.root}>
             {/* four touch points */}
+            <figure className={s.fig}>
             <div className={s.map + " " + s.desktop} data-draw style={{ aspectRatio: `${TP.w} / ${TP.h}` }}>
                 <Draw w={TP.w} h={TP.h} dots={[175, 233, 1500, 427]}
                     d="M175,233 C128,282 120,345 178,392 C228,428 285,420 296,378 C306,338 268,332 236,346 C200,366 186,420 192,456 C200,492 300,500 360,490 C440,470 520,380 600,320 C680,265 780,255 850,265 C900,282 910,330 895,380 C880,450 850,520 880,580 C900,620 960,640 1010,620 C1060,580 1080,500 1075,420 C1085,340 1120,300 1160,290 C1195,332 1175,380 1140,370 C1118,350 1122,300 1172,282 C1260,270 1360,280 1430,305 C1490,340 1500,390 1500,427" />
@@ -97,7 +99,11 @@ export default function LifafaResearch() {
                 ))}
             </div>
 
+                <Label>the four touch points</Label>
+            </figure>
+
             {/* what the research found */}
+            <figure className={s.fig}>
             <div className={s.map + " " + s.desktop} data-draw style={{ aspectRatio: `${IN.w} / ${IN.h}` }}>
                 <Draw w={IN.w} h={IN.h} oy={IN.oy} dots={[125, 392, 1372, 850]}
                     d="M125,392 C88,440 82,525 150,535 C230,546 300,500 352,500 C430,500 500,545 545,572 C610,602 665,585 695,520 C720,450 692,400 700,320 C705,230 780,150 900,130 C1100,100 1300,135 1400,190 C1440,240 1428,330 1385,385 C1320,450 1140,470 1020,505 C920,535 872,590 880,665 C890,780 1000,800 1100,812 C1200,825 1290,838 1372,850" />
@@ -117,6 +123,8 @@ export default function LifafaResearch() {
                     </div>
                 ))}
             </div>
+                <Label>secondary research insights</Label>
+            </figure>
         </div>
     )
 }

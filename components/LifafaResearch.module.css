@@ -14,11 +14,12 @@
 .ringBig { border: .5cqw solid #17b374; border-radius: 50%; padding: .12em .5em .16em; }
 .focus { font-family: var(--font-unica); font-weight: 700; line-height: 1; }
 .head { font-family: var(--font-unica); font-weight: 700; }
-.chip { color: #151515; background: #ecb1c2; padding: .2em .45em; font-weight: 600; letter-spacing: .01em; opacity: 0; transform: translateY(4px); transition: opacity .6s, transform .6s; }
+.chip { font-family: var(--font-unica); color: #151515; background: #ecb1c2; padding: .2em .45em; font-weight: 600; letter-spacing: .01em; opacity: 0; transform: translateY(4px); transition: opacity .6s, transform .6s; }
 .in .chip { opacity: 1; transform: none; transition-delay: .6s; }
 .word, .head, .focus { opacity: 0; transition: opacity .6s; }
 .in .word, .in .head, .in .focus { opacity: 1; }
 
+.fig { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 28px; margin: 0; }
 .stack { display: none; width: 100%; flex-direction: column; gap: 40px; }
 .block { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .focusSm, .wordSm, .headSm, .chipSm { margin: 0; font-family: var(--font-array); color: rgb(243, 243, 243); text-transform: uppercase; }
@@ -26,7 +27,7 @@
 .wordSm { font-family: var(--font-unica); font-weight: 700; font-size: 34px; line-height: 1.1; padding: 2px 14px; margin-left: -14px; }
 .ring { border: 3px solid #17b374; border-radius: 999px; }
 .headSm { font-family: var(--font-unica); font-weight: 700; font-size: 20px; line-height: 1.15; }
-.chipSm { color: #151515; background: #ecb1c2; padding: 3px 8px; font-weight: 600; font-size: 14px; line-height: 1.2; }
+.chipSm { font-family: var(--font-unica); color: #151515; background: #ecb1c2; padding: 3px 8px; font-weight: 600; font-size: 14px; line-height: 1.2; }
 
 @media (max-width: 809.98px) {
   .desktop { display: none; }

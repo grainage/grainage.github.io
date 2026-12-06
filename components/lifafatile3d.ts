@@ -1,0 +1,67 @@
+// @ts-nocheck
+// lifafa home tile: one lifafa on black. It opens to show the condom, folds shut, then makes one slow
+// full turn; during the turn its print blends to the next type (delay, invisible, dotted, ribbed).
+// Uses the real folding envelope from lifafa3d.ts.
+import * as THREE from 'three';
+import { initLifafa } from './lifafa3d';
+
+export function initLifafaTile(host) {
+  const TW = 61.8 / 0.2606, TH = TW * 2 / 3;
+  const canvas = document.createElement('canvas'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; host.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xf4e6d0, 2.2); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(-60, 120, 200); scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(20, 1.5, 10, 4000);
+  const fit = () => { const w = host.clientWidth || 1, h = host.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); camera.position.set(0, 0, (TH / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); };
+  const ro = new ResizeObserver(fit); ro.observe(host); fit();
+
+  const helper = initLifafa(document.createElement('div'));
+  const proto = helper.snapshot();
+  const pc = new THREE.Box3().setFromObject(proto).getCenter(new THREE.Vector3());
+  const { matIn, matOut } = helper.materials();
+  const wrap = (body) => { const h = new THREE.Group(); const off = new THREE.Group(); off.position.set(-pc.x, -pc.y, -pc.z); off.add(body); h.add(off); h.rotation.order = 'ZYX'; scene.add(h); return h; };
+  const liveBody = () => { const b = helper.live(); b.parent && b.parent.remove(b); return b; };
+  // centre of the open dieline relative to the closed pack, so an opening pack stays centred
+  const openCentre = (h) => { helper.poseAt(0.08); h.updateMatrixWorld(true); const c = new THREE.Box3().setFromObject(h.children[0]).getCenter(new THREE.Vector3()).sub(h.position); helper.poseAt(0.9); return c; };
+
+  const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => x * x * (3 - 2 * x), seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  let lastT = -1; const fold = (T) => { if (Math.abs(T - lastT) > 1e-4) { helper.poseAt(T); lastT = T; } };
+
+  let pose, warm;
+  {
+    const ORDER = ['delay', 'invisible', 'dotted', 'ribbed'], maps = {};
+    ORDER.forEach((v) => { helper.setVariant(v); maps[v] = { in: matIn.map, out: matOut.map }; });
+    helper.setVariant('delay');
+    const uni = { in: { map2: { value: maps.delay.in }, mixK: { value: 0 } }, out: { map2: { value: maps.delay.out }, mixK: { value: 0 } } };
+    [[matIn, uni.in], [matOut, uni.out]].forEach(([m, u]) => {
+      m.onBeforeCompile = (sh) => { sh.uniforms.map2 = u.map2; sh.uniforms.mixK = u.mixK;
+        sh.fragmentShader = 'uniform sampler2D map2;\nuniform float mixK;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#ifdef USE_MAP\n  diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map2, vMapUv), mixK);\n#endif'); };
+      m.customProgramCacheKey = () => 'lifafa-morph'; m.needsUpdate = true; });
+    const pend = Object.values(maps).flatMap((o) => [o.in, o.out]);
+    warm = setInterval(() => { for (let i = pend.length - 1; i >= 0; i--) if (pend[i].image && pend[i].image.width) { renderer.initTexture(pend[i]); pend.splice(i, 1); } if (!pend.length) clearInterval(warm); }, 200);
+    const h = wrap(liveBody()); const oc = openCentre(h); const SEG = 8, W = 1.5, OFF = W + 0.3;
+    pose = (time) => {
+      time += OFF;
+      const t = time % SEG, nb = Math.round(time / SEG), d = time - nb * SEG;
+      const from = ORDER[(nb + 3) % 4], to = ORDER[nb % 4], u = seg(d, -W, W);
+      matIn.map = maps[from].in; matOut.map = maps[from].out; uni.in.map2.value = maps[to].in; uni.out.map2.value = maps[to].out; const ry = Math.PI * 2 * u; uni.in.mixK.value = uni.out.mixK.value = u;
+      // open and close slowly (1.8 s each) so every flap moves at an even, calm pace
+      const op = seg(t, 1.7, 3.5) - seg(t, 4.1, 5.9);
+      fold(0.9 - 0.82 * op);
+      const sc = 1.4 - 0.58 * op;
+      h.scale.setScalar(sc); h.position.set(-oc.x * op * sc + 6, 6 - oc.y * op * sc, 0);
+      h.rotation.set(0.12 * (1 - op), ry, -0.1 * (1 - op));
+    };
+  }
+  // the clock only runs while the tile is on screen
+  let raf = 0, running = false, clock = 0, last = 0;
+  const frame = (now) => { if (!running) return; clock += Math.min(0.1, (now - last) / 1000); last = now; pose(clock); renderer.render(scene, camera); raf = requestAnimationFrame(frame); };
+  pose(0); renderer.render(scene, camera);
+  return {
+    start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop() { running = false; cancelAnimationFrame(raf); },
+    dispose() { this.stop(); clearInterval(warm); ro.disconnect(); helper.dispose(); renderer.dispose(); canvas.remove(); },
+  };
+}

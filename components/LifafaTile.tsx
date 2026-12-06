@@ -1,6 +1,6 @@
 "use client"
 
-// lifafa home tile: the real 3D lifafa on black, opening, closing and turning into the next type.
+// lifafa home tile: the real 3D lifafa on #1c1c1c, opening, closing and turning into the next type.
 // A still of the first frame (poster.webp, 18 KB) shows at once; the 3D draws over it, matched
 // frame for frame, as soon as it is ready. three.js loads right away; it plays only while on screen.
 // Reduced motion (or no WebGL): the still hero image.
@@ -27,7 +27,7 @@ export default function LifafaTile() {
     }, [])
     if (still) return <img src={m("lifafa-hero-tile.webp")} alt="lifafa" className="fill-img" />
     return (
-        <div ref={host} aria-label="lifafa" role="img" style={{ position: "absolute", inset: 0, background: "#000" }}>
+        <div ref={host} aria-label="lifafa" role="img" style={{ position: "absolute", inset: 0, background: "#1c1c1c" }}>
             <img ref={poster} src={m("lifafa/tile/poster.webp")} alt="" className="fill-img" style={{ ...abs, inset: 0 }} />
             <img src={m("lifafa/tile/wordmark.webp")} alt="" style={{ ...abs, zIndex: 1, left: "73.33%", top: "3%", width: "24.4%" }} />
             <img src={m("lifafa/tile/label.webp")} alt="" style={{ ...abs, zIndex: 1, left: "4.53%", bottom: "5.5%", width: "28%" }} />

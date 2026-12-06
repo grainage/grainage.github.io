@@ -15,7 +15,7 @@ export default function HomerCatalog() {
             <Hero src="WZOQ8WgVlH55GyDu8ayJAW4vok.jpg" ratio={1.57} alt="Homer product catalog" />
             <div style={{ paddingTop: 24 }}>
                 <Info
-                    title={"Homer - Product Catalog\nthe sodium collection\nbeef broccoli life"}
+                    title={"Homer - Product Catalog\n\nthe sodium collection\nbeef broccoli life"}
                     desc={rag([
                     ["homer is Frank Ocean's independent", "luxury jewelry brand. This project", "is a conceptual product catalog for", "two of its collections."],
                     ["I meticulously went through their", "existing catalogs to understand their", "visual style and copywriting approach,", "and re-created it with my own twist(s)."],

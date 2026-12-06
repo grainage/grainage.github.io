@@ -22,7 +22,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     useEffect(() => {
         const f = new URLSearchParams(window.location.search).get("filter") as Filter | null
         if (f && f !== "all" && FILTERS.includes(f)) setFilter(f)
-        try { sessionStorage.setItem("homeFilter", f && FILTERS.includes(f) ? f : "all"); sessionStorage.setItem("fromHome", "0") } catch {}
+        try { sessionStorage.setItem("homeFilter", f && FILTERS.includes(f) ? f : "all"); sessionStorage.setItem("fromHome", "0"); sessionStorage.setItem("homeSeen", "1") } catch {}
     }, [])
     const pick = (f: Filter) => {
         if (f === filter) return
@@ -47,7 +47,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                 </ul>
                 <span className={styles.count}>{shown.length} projects</span>
                 </div>
-                <div key={changes} className={styles.grid}>
+                <div key={changes} data-grid className={styles.grid}>
                     {/* prefetch off: prefetching a project also preloads its full-size hero image (~1.7 MB across all tiles) */}
                     {shown.map(({ c, i }, k) => {
                         // Print Commons plays its logo fold, and lifafa its 3D envelope, instead of the still image

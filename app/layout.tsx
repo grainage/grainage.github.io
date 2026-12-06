@@ -4,9 +4,16 @@ import Analytics from "@/components/Analytics"
 import ConsentClarity from "@/components/ConsentClarity"
 import SwRegister from "@/components/SwRegister"
 
+const DESC = "Portfolio of Rudra Karpe, a visual and experimental designer working across publications, identity, lettering and writing."
+
+// Link previews (WhatsApp, LinkedIn, email) use the square crop of the /about portrait (public/og.jpg).
+// The tab icon is app/icon.png (a tighter crop of the same photo).
 export const metadata: Metadata = {
+    metadataBase: new URL("https://grainage.github.io"),
     title: { default: "Rudra Karpe", template: "%s · Rudra Karpe" },
-    description: "Portfolio of Rudra Karpe, a visual and experimental designer working across publications, identity, lettering and writing.",
+    description: DESC,
+    openGraph: { type: "website", siteName: "Rudra Karpe", title: "Rudra Karpe", description: DESC, url: "/", images: [{ url: "/og.jpg", width: 1200, height: 1200, alt: "Portrait of Rudra Karpe" }] },
+    twitter: { card: "summary", title: "Rudra Karpe", description: DESC, images: ["/og.jpg"] },
 }
 
 // Images fade in over 0.2 s as they finish loading, instead of popping in half-drawn.

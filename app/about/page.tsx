@@ -66,8 +66,8 @@ export default function About() {
                         <img className={s.photo} src="/about/rudra.webp" alt="Portrait of Rudra Karpe" width={1000} height={1500} />
                         <div className={s.contact}>
                             <a href={"mailto:" + MAIL}>{MAIL}</a>
-                            <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
+                            <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                         </div>
                         <p className={s.quote}>let the world feel itself<br />through your eyes</p>
                     </div>

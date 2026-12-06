@@ -10,8 +10,9 @@ const small: React.CSSProperties = { fontSize: 13, lineHeight: "16px", letterSpa
  * "play film 1:19" cue. Click plays with sound; while playing only a 1px progress line shows,
  * and hovering (or pausing) brings up a thin text row: pause, time, sound, full screen.
  *
- * One 1080p MP4 per film (faststart, so it plays while it downloads). Once the hero clip is playing and
- * the film is near the screen, only the file header loads. The film itself loads when you press play.
+ * Streams as HLS, 1080p only (in 2-second chunks; one size keeps the site small). Once the hero clip is
+ * playing and the film is near the screen, each film fetches its first chunk so play starts at once.
+ * Safari plays HLS natively; other browsers use hls.js.
  */
 export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3" }: { name: string; poster: string; alt: string; duration: string; ratio?: string }) {
     const ref = useRef<HTMLVideoElement>(null)
@@ -22,26 +23,50 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
     const startRef = useRef<() => void>(() => {})
 
     useEffect(() => {
+        import("hls.js") // prefetch the player code (it is small next to a film chunk)
         const v = ref.current
         if (!v) return
-        // One MP4 per film. Nothing downloads until the film is near the screen (then only its header),
-        // and the picture itself starts loading when you press play.
-        let heroDone = false, near = false, opened = false
-        const open = () => { if (opened) return; opened = true; v.preload = "metadata" }
-        startRef.current = () => { open(); v.preload = "auto" }
-        const go = () => { if (heroDone && near) open() }
+        const src = `${BASE}/media/hls/${name}/master.m3u8`
+        let hls: { destroy(): void; startLoad(pos?: number): void; stopLoad(): void; config: { maxBufferLength: number; maxMaxBufferLength: number } } | null = null
+        let begun = false, playing = false, native = false
+        // Near the screen: fetch ONLY the first 2-second chunk (about 1 MB) so play starts at once. Press play: load on.
+        const prime = async () => {
+            if (begun) return
+            begun = true
+            const { default: Hls } = await import("hls.js")
+            // hls.js wherever it works (it lets us load exactly one chunk; Chrome's own HLS loads about six).
+            // Only iPhone Safari, which has no MSE, plays the stream natively.
+            if (!Hls.isSupported()) {
+                if (v.canPlayType("application/vnd.apple.mpegurl")) { native = true; v.preload = playing ? "auto" : "metadata"; v.src = src }
+                return
+            }
+            const h = new Hls({ autoStartLoad: false, maxBufferLength: 2, maxMaxBufferLength: 2 })
+            let n = 0
+            h.on(Hls.Events.MANIFEST_PARSED, () => h.startLoad(0))
+            // the first chunk loads; the moment the second one is requested (and nobody pressed play), stop and drop it
+            h.on(Hls.Events.FRAG_LOADING, () => { if (++n >= 2 && !playing) h.stopLoad() })
+            h.loadSource(src); h.attachMedia(v)
+            hls = h as unknown as typeof hls
+            if (playing) go2()
+        }
+        const go2 = () => { if (hls) { hls.config.maxBufferLength = 30; hls.config.maxMaxBufferLength = 60; hls.startLoad(-1) } }
+        startRef.current = () => { playing = true; if (!begun) prime(); else if (native) v.preload = "auto"; else go2() }
+        // Wait for the page's hero clip to be playing (else the film fights it for bandwidth), and
+        // only prime once the film is within about a screen of view. Fallback after ~10 s.
+        let heroDone = false, near = false
+        const go = () => { if (heroDone && near) prime() }
         const hero = document.querySelector<HTMLVideoElement>(".hero video")
         const heroReady = () => { heroDone = true; go() }
         if (!hero || (!hero.paused && hero.readyState >= 2) || hero.readyState >= 4) heroDone = true
         else { hero.addEventListener("playing", heroReady, { once: true }); hero.addEventListener("canplaythrough", heroReady, { once: true }) }
         const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; go() }, { rootMargin: "100% 0px" })
         io.observe(v)
-        const t = window.setTimeout(open, 10000)
+        const t = window.setTimeout(prime, 10000)
         const on = () => setPlaying(true), off = () => setPlaying(false), up = () => tick((n) => n + 1)
         v.addEventListener("play", on); v.addEventListener("pause", off)
         v.addEventListener("timeupdate", up); v.addEventListener("volumechange", up)
         return () => {
-            window.clearTimeout(t); io.disconnect(); hero?.removeEventListener("playing", heroReady); hero?.removeEventListener("canplaythrough", heroReady)
+            window.clearTimeout(t); io.disconnect(); hero?.removeEventListener("playing", heroReady); hero?.removeEventListener("canplaythrough", heroReady); hls?.destroy()
             v.removeEventListener("play", on); v.removeEventListener("pause", off)
             v.removeEventListener("timeupdate", up); v.removeEventListener("volumechange", up)
         }
@@ -69,7 +94,7 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
             onClick={toggle} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle() } }}
             onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
             style={{ position: "relative", width: "100%", aspectRatio: ratio, background: "#000", cursor: "pointer", outlineOffset: 4 }}>
-            <video ref={ref} src={`${BASE}/media/film/${name}.mp4`} poster={poster} playsInline preload="none" aria-hidden
+            <video ref={ref} poster={poster} playsInline preload="none" aria-hidden
                 style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
             {!started ? (
                 <span style={{ position: "absolute", left: 16, bottom: 14, ...small, fontSize: 14, display: "flex", alignItems: "center", gap: 8 }}>

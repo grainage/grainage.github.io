@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav"
 import BackTo from "@/components/BackTo"
 import InteractiveBook, { BookPageCount } from "@/components/InteractiveBook"
-import { m, ms } from "@/lib/media"
+import { m, ms, srcSet } from "@/lib/media"
 
 const C = { white: "rgb(243, 243, 243)", black: "rgb(13, 13, 13)", lesser: "rgb(163, 163, 163)", mid: "rgb(89, 89, 89)" }
 export { C }
@@ -23,7 +23,7 @@ export function ProjectPage({ light = false, flush = false, children }: { light?
 export function Hero({ src, ratio = 1692 / 1030, position = "center", alt = "" }: { src: string; ratio?: number; position?: string; alt?: string }) {
     return (
         <div className="hero" style={{ aspectRatio: String(ratio) }}>
-            <img src={m(src)} alt={alt} fetchPriority="high" style={{ objectPosition: position }} />
+            <img src={m(src)} srcSet={srcSet(m(src))} sizes="100vw" alt={alt} fetchPriority="high" style={{ objectPosition: position }} />
         </div>
     )
 }

@@ -20,16 +20,16 @@ export default function Nav({ reveal = false }: { reveal?: boolean }) {
             <div className="nav-desktop">
                 <Link href="/" className="base-head">Rudra Karpe</Link>
                 <Link href="/" className={"base-head " + on("projects")} aria-current={here === "projects" ? "page" : undefined}>projects</Link>
-                <Link href="/conduit/" className={"base-head " + on("conduit")} aria-current={here === "conduit" ? "page" : undefined}>conduit</Link>
-                <Link href="/about/" className={"base-head " + on("about")} aria-current={here === "about" ? "page" : undefined}>about</Link>
+                <Link href="/conduit/" prefetch={false} className={"base-head " + on("conduit")} aria-current={here === "conduit" ? "page" : undefined}>conduit</Link>
+                <Link href="/about/" prefetch={false} className={"base-head " + on("about")} aria-current={here === "about" ? "page" : undefined}>about</Link>
                 <a href={MAIL} className={"base-head nav-contact " + on("contact")}>contact</a>
             </div>
             <div className="nav-phone">
                 <Link href="/">Rudra Karpe</Link>
                 <div className="nav-links">
                     <Link href="/" className={on("projects")}>projects</Link>
-                    <Link href="/conduit/" className={on("conduit")}>conduit</Link>
-                    <Link href="/about/" className={on("about")}>about</Link>
+                    <Link href="/conduit/" prefetch={false} className={on("conduit")}>conduit</Link>
+                    <Link href="/about/" prefetch={false} className={on("about")}>about</Link>
                     <a href={MAIL} className={on("contact")}>contact</a>
                 </div>
             </div>

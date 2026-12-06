@@ -28,7 +28,7 @@ const canvas = document.createElement('canvas');
 canvas.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
 host.appendChild(canvas);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, matchMedia("(max-width: 809px)").matches ? 1.5 : 2));
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.8;
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);

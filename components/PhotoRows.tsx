@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useState } from "react"
 import s from "./PhotoRows.module.css"
+import { srcSet } from "@/lib/media"
 
 export type Photo = { thumb: string; full: string; w: number; h: number; alt: string; over?: { thumb: string; full: string } }
 
@@ -41,7 +42,7 @@ export default function PhotoRows({ photos, rows, maxWidth = 1720, frame, phoneR
                     {row.map(({ p, i }) => (
                         <button key={p.full} type="button" className={s.fig + (overOn ? " " + s.overOn : "")} onClick={() => setOpen(i)}
                             style={{ flexGrow: p.w / p.h, aspectRatio: `${p.w} / ${p.h}`, outline: frame, outlineOffset: frame ? -1 : undefined }} aria-label={"Open photo: " + p.alt}>
-                            <img className={s.media} src={p.thumb} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                            <img className={s.media} src={p.thumb} srcSet={srcSet(p.thumb)} sizes={`calc(min(100vw, ${maxWidth}px) / ${row.length})`} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
                             {p.over && wanted && <img className={s.over} ref={(el) => { if (el && el.complete && el.naturalWidth) el.dataset.l = "1" }} onLoad={(e) => { e.currentTarget.dataset.l = "1" }} src={p.over.thumb} alt="" aria-hidden="true" width={p.w} height={p.h} loading="lazy" decoding="async" />}
                         </button>
                     ))}

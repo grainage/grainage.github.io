@@ -3,7 +3,8 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import PcFoldHero from "@/components/PcFoldHero"
 import LifafaTile from "@/components/LifafaTile"
-import { m } from "@/lib/media"
+import { m, srcSet } from "@/lib/media"
+import TileVideo from "@/components/TileVideo"
 import styles from "@/app/home.module.css"
 
 export type Card = { title: string; category: string; href?: string; image?: string; video?: string; pos?: string }
@@ -51,9 +52,9 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                     {shown.map(({ c, i }, k) => {
                         // Print Commons plays its logo fold, and lifafa its 3D envelope, instead of the still image
                         const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.href === "/lifafa" ? <LifafaTile /> : c.video ? (
-                            <video src={m(c.video)} poster={c.image ? m(c.image) : undefined} autoPlay muted loop playsInline aria-label={c.title} className="fill-img" />
+                            <TileVideo src={m(c.video)} poster={c.image ? m(c.image) : undefined} label={c.title} />
                         ) : c.image ? (
-                            <img src={m(c.image)} alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
+                            <img src={m(c.image)} srcSet={srcSet(m(c.image))} sizes="(max-width: 809px) 100vw, 25vw" alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
                         ) : null
                         return (
                             <div key={i} className={styles.card + (changes ? " " + styles.cardIn : "")}

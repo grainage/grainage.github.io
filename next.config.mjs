@@ -8,6 +8,7 @@ const nextConfig = {
     basePath,
     trailingSlash: true,
     images: { unoptimized: true },
+    experimental: { inlineCss: true },
     env: { NEXT_PUBLIC_BASE_PATH: basePath },
 }
 export default nextConfig

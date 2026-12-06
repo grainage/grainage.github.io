@@ -12,3 +12,14 @@ export function m(file: string) {
 }
 
 export const ms = (files: string[]) => files.map(m)
+
+import variants from "./variants.json"
+
+/** srcset for a media URL (as returned by m()) that has smaller copies (name-600.webp ...), listed in variants.json. */
+export function srcSet(url: string): string | undefined {
+    const name = url.split("/").pop()!
+    const v = (variants as Record<string, { w: number; v: number[] }>)[name]
+    if (!v) return undefined
+    const stem = url.slice(0, url.length - ".webp".length)
+    return [...v.v.map((w) => `${stem}-${w}.webp ${w}w`), `${url} ${v.w}w`].join(", ")
+}

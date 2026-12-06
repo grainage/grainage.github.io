@@ -14,7 +14,7 @@ const FILMS = [
 export default function Modus() {
     return (
         <ProjectPage>
-            <HeroVideo src="modus-hero.mp4" poster="modus-hero-poster.webp" ratio={1920 / 1167}
+            <HeroVideo src="modus-hero-2.mp4" poster="modus-hero-poster.webp" ratio={1920 / 1167}
                 alt="Muted loop: a hand with a spray can under red light, then the line “wir sind alle künstler” and the red modus 7 mark" />
             <Info
                 title="modus 07"

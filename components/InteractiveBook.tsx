@@ -22,6 +22,8 @@ interface BookProps {
     progressGap?: number
     /** Lift the cover's bottom right corner as the book scrolls through the viewport, until the book is first opened. */
     scrollPeel?: boolean
+    /** Book name for screen readers: images read as "<title>, page 3". */
+    title?: string
     /** Largest peel, as a share of the page width. */
     peelSize?: number
     style?: React.CSSProperties
@@ -73,6 +75,7 @@ export default function InteractiveBook(props: BookProps) {
         progressGap = 14,
         scrollPeel = false,
         peelSize = 0.2,
+        title = "Book",
     } = props
 
     const shadow = {
@@ -126,6 +129,10 @@ export default function InteractiveBook(props: BookProps) {
     // ---- Book state ----
     const bendName = "bookFlex" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
     const [flippedCount, setFlippedCount] = React.useState(0)
+    // Pages load only a few leaves ahead of the furthest one opened, not the whole book at once
+    const [reach, setReach] = React.useState(2)
+    React.useEffect(() => { setReach((r) => Math.max(r, flippedCount + 2)) }, [flippedCount])
+    const altFor = (n: number) => n === 0 ? title + ", front cover" : n === rawImages.length - 1 ? title + ", back cover" : title + ", page " + n
     const [turning, setTurning] = React.useState<Record<number, 1 | -1>>({})
     const countRef = React.useRef(0)
     const lockUntil = React.useRef(0)
@@ -426,14 +433,14 @@ export default function InteractiveBook(props: BookProps) {
                                     willChange: dir || closing ? "transform" : undefined,
                                 }}>
                                     <div className={peeling && index === 0 ? peelClass : undefined} style={{ ...faceStyle, transform: "translateZ(0.5px)", borderRadius: "0px " + borderRadius + "px " + borderRadius + "px 0px" }}>
-                                        {frontSrc && (
-                                            <img src={frontSrc} alt="" draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" style={imgStyle} />
+                                        {frontSrc && index <= reach && (
+                                            <img src={frontSrc} alt={altFor(index * 2)} draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" style={imgStyle} />
                                         )}
                                         <div style={spineGradient} />
                                     </div>
                                     <div style={{ ...faceStyle, transform: "rotateY(180deg) translateZ(0.5px)", borderRadius: borderRadius + "px 0px 0px " + borderRadius + "px" }}>
-                                        {backSrc && (
-                                            <img src={backSrc} alt="" draggable={false} loading="lazy" decoding="async" style={imgStyle} />
+                                        {backSrc && index <= reach && (
+                                            <img src={backSrc} alt={altFor(index * 2 + 1)} draggable={false} loading="lazy" decoding="async" style={imgStyle} />
                                         )}
                                         <div style={{ ...spineGradient, left: "auto", right: 0, transform: "scaleX(-1)" }} />
                                     </div>

@@ -20,6 +20,7 @@ export default function MemosForCatharsis() {
                     ["Voice memos and found audio, from my life", "and from the internet, layered into an abstract", "narrative using existing music. An experiment", "with sound, not music."],
                 ])}<br /><br /><a href="https://youtu.be/8-SKT2nrInY?si=PT4rCO7CIRZZhUVu" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>full visualizer</a></>}
                 descWidth={400}
+                descClass="body-text rag-wide"
                 facts={["year\ntype", "2024\naudio memos"]}
                 practice="audio and image manipulation"
             />

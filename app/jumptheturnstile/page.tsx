@@ -46,13 +46,13 @@ export default function Jump() {
                 <Pic src="diniexOK7ruPboVoxKbuqMfpBBs.png" ratio={4.79} width={522} contain alt="JUMP the turnstile grain logo" />
             </section>
 
-            <img src={m("mKiOtW1anZjw25d1RhDAhhvu30M.jpg")} alt="" loading="lazy" style={{ width: "100%", height: "auto" }} />
+            <img src={m("mKiOtW1anZjw25d1RhDAhhvu30M.jpg")} alt="Graffiti tag on a yellow wall under a flyover at night, traffic blurring past" loading="lazy" style={{ width: "100%", height: "auto" }} />
 
             <section className={s.col} style={{ gap: 54, padding: "87px 24px 0" }}>
                 {/* Banknote: cropped to the note's edges (1440x756) */}
                 <img src={BASE + "/media/jump-banknote.webp"} alt="JUMP banknote" loading="lazy" width={1440} height={756} style={{ width: 640, maxWidth: "100%", height: "auto", display: "block" }} />
-                <Pic src="wkBrydlm79Gy3RRNrfXCtRAyAWI.png" ratio={2.28} width={812} contain />
-                <Pic src="2dgammdIOVdhiMVXvg5UEfCM6Q.png" ratio={2.42} width={763} contain />
+                <Pic src="wkBrydlm79Gy3RRNrfXCtRAyAWI.png" ratio={2.28} width={812} contain alt="GRAIN graffiti piece in blue and red" />
+                <Pic src="2dgammdIOVdhiMVXvg5UEfCM6Q.png" ratio={2.42} width={763} contain alt="Gone Going lettering in yellow" />
             </section>
 
             <section className={s.col} style={{ padding: "150px 24px 0" }}>

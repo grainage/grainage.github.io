@@ -8,7 +8,7 @@ export const metadata = { title: "Magazine - Paula Scher" }
 function Sticker({ src, w, h, x, y, rotate = true }: { src: string; w: number; h: number; x: number; y: number; rotate?: boolean }) {
     return (
         <img
-            src={m(src)} alt="" loading="lazy" decoding="async"
+            src={m(src)} alt="Sticker sheet from the Paula Scher magazine" loading="lazy" decoding="async"
             style={{
                 position: "absolute", width: w + "%", height: h + "%", left: x + "%", top: y + "%",
                 transform: "translate(-50%, -50%)" + (rotate ? " rotate(-90deg)" : ""), objectFit: "cover", maxWidth: "none",

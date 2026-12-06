@@ -5,9 +5,9 @@
 import * as THREE from 'three';
 import { initLifafa } from './lifafa3d';
 
-export function initLifafaTile(host) {
+export function initLifafaTile(host, onReady) {
   const TW = 61.8 / 0.2606, TH = TW * 2 / 3;
-  const canvas = document.createElement('canvas'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; host.appendChild(canvas);
+  const canvas = document.createElement('canvas'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0'; host.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
@@ -29,7 +29,7 @@ export function initLifafaTile(host) {
   const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => x * x * (3 - 2 * x), seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
   let lastT = -1; const fold = (T) => { if (Math.abs(T - lastT) > 1e-4) { helper.poseAt(T); lastT = T; } };
 
-  let pose, warm;
+  let pose, warm, ready = false, clock = 0;
   {
     const ORDER = ['delay', 'invisible', 'dotted', 'ribbed'], maps = {};
     ORDER.forEach((v) => { helper.setVariant(v); maps[v] = { in: matIn.map, out: matOut.map }; });
@@ -40,7 +40,7 @@ export function initLifafaTile(host) {
         sh.fragmentShader = 'uniform sampler2D map2;\nuniform float mixK;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#ifdef USE_MAP\n  diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map2, vMapUv), mixK);\n#endif'); };
       m.customProgramCacheKey = () => 'lifafa-morph'; m.needsUpdate = true; });
     const pend = Object.values(maps).flatMap((o) => [o.in, o.out]);
-    warm = setInterval(() => { for (let i = pend.length - 1; i >= 0; i--) if (pend[i].image && pend[i].image.width) { renderer.initTexture(pend[i]); pend.splice(i, 1); } if (!pend.length) clearInterval(warm); }, 200);
+    warm = setInterval(() => { for (let i = pend.length - 1; i >= 0; i--) if (pend[i].image && pend[i].image.width) { renderer.initTexture(pend[i]); pend.splice(i, 1); } if (!ready && maps.delay.in.image?.width && maps.delay.out.image?.width) { ready = true; pose(clock); renderer.render(scene, camera); canvas.style.opacity = '1'; onReady && onReady(); } if (!pend.length && ready) clearInterval(warm); }, 50);
     const h = wrap(liveBody()); const oc = openCentre(h); const SEG = 8, W = 1.5, OFF = W + 0.3;
     pose = (time) => {
       time += OFF;
@@ -56,9 +56,9 @@ export function initLifafaTile(host) {
     };
   }
   // the clock only runs while the tile is on screen
-  let raf = 0, running = false, clock = 0, last = 0;
-  const frame = (now) => { if (!running) return; clock += Math.min(0.1, (now - last) / 1000); last = now; pose(clock); renderer.render(scene, camera); raf = requestAnimationFrame(frame); };
-  pose(0); renderer.render(scene, camera);
+  // until the first type's print has loaded, the page shows a still of frame 0 (poster.webp) and the clock waits
+  let raf = 0, running = false, last = 0;
+  const frame = (now) => { if (!running) return; if (ready) clock += Math.min(0.1, (now - last) / 1000); last = now; pose(clock); renderer.render(scene, camera); raf = requestAnimationFrame(frame); };
   return {
     start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); },
     stop() { running = false; cancelAnimationFrame(raf); },

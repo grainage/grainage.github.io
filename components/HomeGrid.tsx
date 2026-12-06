@@ -72,6 +72,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                         )
                     })}
                 </div>
+                <p className={styles.quote}>let the world see itself<br className={styles.qb} /> through your eyes</p>
             </main>
         </>
     )

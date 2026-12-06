@@ -20,3 +20,4 @@
 }
 .bp { display: none; }
 @media (max-width: 809.98px) { .bd { display: none; } .bp { display: inline; } }
+.quote { margin-top: 4px; font-size: 15px; line-height: 1.3em; color: var(--lesser-white); }

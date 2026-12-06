@@ -69,6 +69,7 @@ export default function About() {
                             <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>
                             <a href="https://instagram.com/licensegrainage" target="_blank" rel="noopener">instagram @licensegrainage</a>
                         </div>
+                        <p className={s.quote}>let the world see itself<br />through your eyes</p>
                     </div>
                     <div className={s.col}><Sec label="based in" /><Sec label="languages" /><Sec label="tools" /></div>
                     <div className={s.col}><Sec label="experience" /></div>

@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { m } from "@/lib/media"
 import type { Card } from "@/components/HomeGrid"
 import styles from "@/components/GridLab.module.css"
@@ -14,9 +14,9 @@ export default function GridLab({ cards }: { cards: Card[] }) {
     const byId = new Map(cards.map((c, i) => [id(c, i), c]))
     const [order, setOrder] = useState<string[]>(live)
     const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null)
+    const [over, setOver] = useState<string | null>(null)
     const [copied, setCopied] = useState(false)
-    const orderRef = useRef(order); orderRef.current = order
-    const gridRef = useRef<HTMLDivElement>(null)
+    
 
     // Restore the saved order; projects added since are appended, removed ones dropped
     useEffect(() => {
@@ -40,13 +40,20 @@ export default function GridLab({ cards }: { cards: Card[] }) {
     const move = (e: React.PointerEvent) => {
         if (!drag) return
         setDrag({ ...drag, x: e.clientX, y: e.clientY })
-        const el = document.elementsFromPoint(e.clientX, e.clientY).find((n) => (n as HTMLElement).dataset?.key && (n as HTMLElement).dataset.key !== drag.id) as HTMLElement | undefined
-        if (!el) return
-        const o = orderRef.current.filter((k) => k !== drag.id)
-        o.splice(o.indexOf(el.dataset.key!) + (orderRef.current.indexOf(drag.id) < orderRef.current.indexOf(el.dataset.key!) ? 1 : 0), 0, drag.id)
-        setOrder(o)
+        const el = document.elementsFromPoint(e.clientX, e.clientY).find((n) => (n as HTMLElement).dataset?.key) as HTMLElement | undefined
+        const k = el?.dataset.key
+        setOver(k && k !== drag.id ? k : null)
     }
-    const end = () => { if (drag) { commit(orderRef.current); setDrag(null) } }
+    // Drop: the tile lands in the slot of the tile under the pointer, the rest shift over
+    const end = () => {
+        if (!drag) return
+        if (over) {
+            const o = order.filter((k) => k !== drag.id)
+            o.splice(order.indexOf(over), 0, drag.id)
+            commit(o)
+        }
+        setDrag(null); setOver(null)
+    }
 
     // Edge auto-scroll while dragging
     useEffect(() => {
@@ -68,17 +75,17 @@ export default function GridLab({ cards }: { cards: Card[] }) {
         <main className={styles.main}>
             <div className={styles.bar}>
                 <span className="tiny-head">grid lab</span>
-                <span className="tiny-head muted">drag tiles to reorder (touch: use the grip). Saved in this browser. Copy the order and send it over.</span>
+                <span className="tiny-head muted">drag a tile onto any tile to drop it there (touch: use the grip). Saved in this browser. Copy the order and send it over.</span>
                 <span className={styles.actions}>
                     <button type="button" className={styles.btn + " " + styles.primary} onClick={copy}>{copied ? "copied" : "copy order"}</button>
                     <button type="button" className={styles.btn} onClick={() => commit(live)}>reset to live order</button>
                 </span>
             </div>
-            <div ref={gridRef} className={styles.grid}>
+            <div className={styles.grid}>
                 {order.map((k, n) => {
                     const c = byId.get(k)!
                     return (
-                        <div key={k} data-key={k} className={styles.card + (drag?.id === k ? " " + styles.ghosted : "")}
+                        <div key={k} data-key={k} className={styles.card + (drag?.id === k ? " " + styles.ghosted : "") + (over === k ? " " + styles.target : "")}
                             onPointerDown={(e) => start(e, k, false)} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
                             <div className={styles.image + (c.href ? "" : " " + styles.placeholder)}>
                                 {c.image && <img src={m(c.image)} alt="" draggable={false} className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />}

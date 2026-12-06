@@ -8,6 +8,7 @@
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; user-select: none; -webkit-user-select: none; }
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; cursor: grab; }
 .ghosted { opacity: .3; }
+.target .image { outline: 2px solid #fff; outline-offset: 3px; }
 .image { position: relative; width: 100%; aspect-ratio: 1.5; overflow: hidden; }
 .placeholder { background: rgb(28, 28, 28); }
 .caption { display: flex; flex-wrap: wrap; gap: 10px 40px; }

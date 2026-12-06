@@ -8,8 +8,8 @@ export const metadata = { title: "neend" }
 export default function Neend() {
     return (
         <ProjectPage>
-            <HeroVideo src="neend-hero.mp4" poster="neend-hero-poster.webp" ratio={1620 / 1080}
-                alt="Muted loop: a close shot of a young man asleep in a chair, head tilted back, eyes closed, in warm light" />
+            <HeroVideo src="neend-hero.mp4" poster="neend-hero-poster.webp" ratio={1920 / 1080}
+                alt="Muted loop: a young man asleep in a chair, head tilted back, with the title Neend in blue script across the frame" />
             <Info
                 title="neend"
                 desc={rag([["ishan luthra in the deepest", "nap of his lifetime"]])}

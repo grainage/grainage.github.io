@@ -1,4 +1,5 @@
 import { Hero, Info, Label, Pic, ProjectPage, rag } from "@/components/Project"
+import CharmCursor from "@/components/CharmCursor"
 import CdCase from "@/components/CdCase"
 import { m } from "@/lib/media"
 import s from "../project.module.css"
@@ -11,6 +12,7 @@ export const metadata = { title: "memos for catharsis" }
 export default function MemosForCatharsis() {
     return (
         <ProjectPage>
+            <CharmCursor charm="cassette" />
             <Hero src="memos-hero-cassette.webp" ratio={3 / 2} alt="A blue Denon cassette tape on a blue background with white chalk-like rings" />
             <Info
                 title="memos for catharsis"

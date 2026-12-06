@@ -3,6 +3,7 @@
 // Keyring charm cursors. Each one hangs from a small keyring and swings with horizontal movement.
 // - "aok": the a-ok mark (Homer catalog page). It takes the current colour of the
 //   LogomarkCycler on the page (it listens for "rk-mark-color").
+// - "cassette": the Denon cassette from the hero (Memos for Catharsis page).
 // - "zine": the little folded Print Commons zine with the P on its cover (Print Commons page).
 // Only runs on devices with a real mouse; touch devices keep their normal behaviour.
 
@@ -12,7 +13,7 @@ import { BASE } from "@/lib/media"
 
 const HOVER = 'a,button,[role="button"],[role="link"],[role="slider"],input,textarea,select,label,summary,[data-rk-hover]'
 
-export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" }) {
+export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" | "cassette" }) {
     const elRef = React.useRef<HTMLDivElement>(null)
     const swingRef = React.useRef<HTMLDivElement>(null)
     const markRef = React.useRef<SVGPathElement>(null)
@@ -84,6 +85,23 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
             window.removeEventListener("blur", onBlur)
         }
     }, [])
+
+    if (charm === "cassette") {
+        // cassette cut from the memos hero photo, 54 px wide
+        const w = 54
+        const h = w * 148 / 240
+        return (
+            <div id="rk-charm" ref={elRef} aria-hidden="true">
+                <div className="rk-swing" ref={swingRef}>
+                    <svg width={w} height={h + 11} style={{ left: -w / 2 }}>
+                        <circle cx={w / 2} cy="3" r="3" fill="none" stroke="#cfcfcf" strokeWidth="1.4" />
+                        <line x1={w / 2} y1="6" x2={w / 2} y2="11" stroke="#cfcfcf" strokeWidth="1.4" />
+                        <image href={BASE + "/media/memos-cassette-charm@2x.png"} x="0" y="11" width={w} height={h} style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.35))" }} />
+                    </svg>
+                </div>
+            </div>
+        )
+    }
 
     if (charm === "zine") {
         // closed zine cut from the Print Commons fold animation, 26.5 x 42 px (2x image)

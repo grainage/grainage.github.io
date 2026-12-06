@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 
 // Microsoft Clarity (click and scroll heatmaps). Paste the project ID from clarity.microsoft.com
 // (Settings > Overview). While it is empty, nothing loads and no banner shows.
-const CLARITY_ID = ""
+const CLARITY_ID = "zp029y0ohr"
 const KEY = "rk-clarity-consent" // "yes" | "no"
 
 declare global {
@@ -26,6 +26,8 @@ function load() {
     s.async = true
     s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`
     document.head.appendChild(s)
+    // Tell Clarity the visitor said yes to analytics cookies (and no to ad cookies).
+    window.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" })
 }
 
 export default function ConsentClarity() {

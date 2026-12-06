@@ -3,6 +3,7 @@
 // Keyring charm cursors. Each one hangs from a small keyring and swings with horizontal movement.
 // - "aok": the a-ok mark (Homer catalog page). It takes the current colour of the
 //   LogomarkCycler on the page (it listens for "rk-mark-color").
+// - "cassette": the Denon cassette from the hero (Memos for Catharsis page).
 // - "zine": the little folded Print Commons zine with the P on its cover (Print Commons page).
 // Only runs on devices with a real mouse; touch devices keep their normal behaviour.
 
@@ -16,9 +17,6 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
     const elRef = React.useRef<HTMLDivElement>(null)
     const swingRef = React.useRef<HTMLDivElement>(null)
     const markRef = React.useRef<SVGPathElement>(null)
-    // PREVIEW ONLY: ?c=a|b|c picks a cassette variant. Remove when one is chosen.
-    const [v, setV] = React.useState("a")
-    React.useEffect(() => { setV(new URLSearchParams(window.location.search).get("c") || "a") }, [])
 
     React.useEffect(() => {
         const set = (c?: string) => { if (c && markRef.current) markRef.current.setAttribute("fill", c) }
@@ -89,19 +87,16 @@ export default function CharmCursor({ charm = "aok" }: { charm?: "aok" | "zine" 
     }, [])
 
     if (charm === "cassette") {
-        // cassette cut from the hero photo. a = small, b = large, c = loose (tilted, swings wider)
-        const w = v === "b" ? 84 : v === "c" ? 64 : 54
+        // cassette cut from the memos hero photo, 54 px wide
+        const w = 54
         const h = w * 148 / 240
-        const tilt = v === "c" ? -14 : 0
         return (
             <div id="rk-charm" ref={elRef} aria-hidden="true">
                 <div className="rk-swing" ref={swingRef}>
                     <svg width={w} height={h + 11} style={{ left: -w / 2 }}>
                         <circle cx={w / 2} cy="3" r="3" fill="none" stroke="#cfcfcf" strokeWidth="1.4" />
                         <line x1={w / 2} y1="6" x2={w / 2} y2="11" stroke="#cfcfcf" strokeWidth="1.4" />
-                        <g transform={"rotate(" + tilt + " " + w / 2 + " 11)"}>
-                            <image href={BASE + "/media/memos-cassette-charm@2x.png"} x="0" y="11" width={w} height={h} style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.35))" }} />
-                        </g>
+                        <image href={BASE + "/media/memos-cassette-charm@2x.png"} x="0" y="11" width={w} height={h} style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.35))" }} />
                     </svg>
                 </div>
             </div>

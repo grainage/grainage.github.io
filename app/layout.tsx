@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import Analytics from "@/components/Analytics"
+import ConsentClarity from "@/components/ConsentClarity"
 import SwRegister from "@/components/SwRegister"
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body>
                 {children}
                 <Analytics />
+                <ConsentClarity />
                 <SwRegister />
             </body>
         </html>

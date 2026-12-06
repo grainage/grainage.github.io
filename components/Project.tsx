@@ -117,6 +117,7 @@ export function Book({ id, width, height, cover, pages, back, label, labelStyle,
                 glowColor={ink}
                 progressColor={ink}
                 bookId={id}
+                title={label}
                 scrollPeel={peel}
                 shadow={{ color: "#000", opacity: 0.4, blur: shadowBlur, offsetX: 5, offsetY: 5, spread: shadowSpread }}
             />

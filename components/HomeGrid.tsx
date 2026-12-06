@@ -36,6 +36,7 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
     return (
         <>
             <main className={styles.main}>
+                <h1 className="sr-only">Rudra Karpe, projects</h1>
                 <div className={styles.filterRow}>
                 <ul className={styles.filters} aria-label="Filter projects">
                     {FILTERS.map((f) => (

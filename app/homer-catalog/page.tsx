@@ -42,8 +42,8 @@ export default function HomerCatalog() {
             {/* Existing catalog */}
             <section className={s.col} style={{ gap: CAP, padding: "0 var(--side) 44px" }}>
                 <div className={s.row} style={{ gap: "3.5%", alignItems: "flex-start", width: "100%" }}>
-                    <Pic src="BcAUZ71yHTPBMeXLGIiR61H4My4.jpg" ratio={1.41} width="46.16%" />
-                    <Pic src="cMlVQCm90UppduRJqnb1sh0F9q8.jpg" ratio={1.42} width="46.28%" />
+                    <Pic src="BcAUZ71yHTPBMeXLGIiR61H4My4.jpg" ratio={1.41} width="46.16%" alt="Spreads from homer’s existing catalog" />
+                    <Pic src="cMlVQCm90UppduRJqnb1sh0F9q8.jpg" ratio={1.42} width="46.28%" alt="More spreads from homer’s existing catalog" />
                 </div>
                 <Label>homer’s existing catalog</Label>
             </section>
@@ -56,12 +56,12 @@ export default function HomerCatalog() {
             {/* Mark reconstruction */}
             <section className={s.col} style={{ gap: 19, padding: "0 0 40px" }}>
                 <div className={s.row + " " + s.wrapPhone} style={{ width: "96.1%", maxWidth: 1626, gap: 29, alignItems: "flex-start" }}>
-                    {["6xMgTaDwr6quds5ogZpbIO5WIyk.png", "2PAJi3hAZ8qdmLPEHdFQF03vM.png", "t5BYw4Off1d9CIw1msp2r9etvU.png", "OvuK8I0kaVc8jGx8n8hEZcd62c.png"].map((f) => (
-                        <Pic key={f} src={f} ratio={1} width="auto" style={{ flex: "1 1 0", minWidth: 0 }} contain />
+                    {["6xMgTaDwr6quds5ogZpbIO5WIyk.png", "2PAJi3hAZ8qdmLPEHdFQF03vM.png", "t5BYw4Off1d9CIw1msp2r9etvU.png", "OvuK8I0kaVc8jGx8n8hEZcd62c.png"].map((f, i) => (
+                        <Pic key={f} src={f} ratio={1} width="auto" style={{ flex: "1 1 0", minWidth: 0 }} contain alt={"a-ok mark re-construction, step " + (i + 1)} />
                     ))}
                     <div style={{ flex: "1 1 0", minWidth: 0, aspectRatio: "1", display: "flex", flexDirection: "column", alignItems: "center" }}>
                         <div style={{ height: "24.3%", flex: "none" }} />
-                        <Pic src="zlwqoQOuvJso4QAdbzEZBMFzo.png" ratio={1} width="64.57%" contain />
+                        <Pic src="zlwqoQOuvJso4QAdbzEZBMFzo.png" ratio={1} width="64.57%" contain alt="The a-ok mark as a keyring pendant" />
                     </div>
                 </div>
                 <Label>a-ok mark re-construction</Label>

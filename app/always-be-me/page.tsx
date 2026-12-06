@@ -8,8 +8,8 @@ export const metadata = { title: "always be me" }
 export default function AlwaysBeMe() {
     return (
         <ProjectPage>
-            <HeroVideo src="always-be-me-hero-1.mp4" poster="always-be-me-hero-1-poster.webp" ratio={1800 / 924}
-                alt="Muted loop: sunlight through a train window at dusk, a man in white sitting by the window and another man on a bench looking at his phone" />
+            <HeroVideo src="always-be-me-hero-2.mp4" poster="always-be-me-hero-2-poster.webp" ratio={1800 / 924}
+                alt="Muted loop: green fields and brush blurring past a train window, old buildings behind" />
             <Info
                 title="always be me"
                 desc={rag([[

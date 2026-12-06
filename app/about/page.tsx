@@ -3,7 +3,7 @@ import s from "./about.module.css"
 
 export const metadata = { title: "about" }
 
-const MAIL = "karperudra2525@gmail.com"
+const MAIL = "rudrakarpe.art@gmail.com"
 // Hand-set: wide screens break after "d" and "b", phones after "p" and "b". Words unchanged.
 const BIO: [string, "d" | "p" | "b" | ""][] = [
     ["Hey, I'm Rudra! I'm a visual and", "p"],

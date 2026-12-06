@@ -281,17 +281,20 @@ const off = { x: 0, y: 0 };
 // look up z of a centreline (env x -> z) for the left flap
 function envLine(cl, x0, sx) { const xs = new Float32Array(cl.n), zs = cl.Z; for (let i = 0; i < cl.n; i++) xs[i] = x0 + sx * cl.X[i]; return { xs, zs }; }
 function zAtX(L, x) { const { xs, zs } = L; for (let i = 0; i < xs.length - 1; i++) { const a = xs[i], b = xs[i + 1]; if ((x - a) * (x - b) <= 0 && a !== b) return zs[i] + (zs[i + 1] - zs[i]) * (x - a) / (b - a); } return -1e9; }
+const lastKey = new Map();
+const changed = (f, ...k) => { const s = k.join(','); if (lastKey.get(f) === s) return false; lastKey.set(f, s); return true; };
 function pose(t) {
   sachet.position.set(off.x, off.y, SACHET_Z + (1 - seg(t, 0, 0.10)) * 38);
   const pt = seg(t, 0.10, 0.24), pb = seg(t, 0.15, 0.30);
-  top.apply(top.centreline(u => pt * ((Math.PI - A_TB) * cr(u, 0) + A_TB * sm(u, CREASE, 6))));
-  bot.apply(bot.centreline(u => pb * ((Math.PI - A_BT) * cr(u, 0) + A_BT * sm(u, CREASE, 6))));
+  // each flap is rebuilt only when its own fold changes (rebuilding a sheet + its normals is the costly part of a frame)
+  if (changed(top, pt)) top.apply(top.centreline(u => pt * ((Math.PI - A_TB) * cr(u, 0) + A_TB * sm(u, CREASE, 6))));
+  if (changed(bot, pb)) bot.apply(bot.centreline(u => pb * ((Math.PI - A_BT) * cr(u, 0) + A_BT * sm(u, CREASE, 6))));
   // left flap: folds over, then bows up while the right flap is tucked (the slit zone stays straight)
   const pl = seg(t, 0.32, 0.50);
   const bow = 0.13 * seg(t, 0.60, 0.70) * (1 - seg(t, 0.80, 0.90));
   const lh = (u) => pl * ((Math.PI - A_L) * cr(u, 0) + A_L * sm(u, CREASE, 7)) - bow * (sm(u, 4, 22) - sm(u, 31, 46));
   lensNow = LENS_LIFT * seg(t, 0.62, 0.72) * (1 - 0.1 * seg(t, 0.82, 0.90));
-  const lcl = left.centreline(lh); left.apply(lcl);
+  const lcl = left.centreline(lh); if (changed(left, pl, bow, lensNow)) left.apply(lcl);
   const LL = envLine(lcl, -HW, -1);
   // right flap: wall up, then over the left flap; it curls and its tip slips under the slit
   const p1 = seg(t, 0.52, 0.60), p2 = seg(t, 0.56, 0.74);
@@ -307,7 +310,7 @@ function pose(t) {
   const rcl = right.centreline(rightHeading(q1, q2, curl));
   const dipPhase = seg(t, 0.70, 0.82);
   dipNow = dipPhase * TIP_DIP;
-  right.apply(rcl);
+  if (changed(right, q1, q2, curl, dipNow)) right.apply(rcl);
   const pf = seg(t, 0.92, 1.0);
   flipper.rotation.y = pf * Math.PI; flipper.position.z = 30 * Math.sin(Math.PI * pf);
 }

@@ -58,18 +58,19 @@ export default function ConsentClarity() {
             role="dialog"
             aria-label="analytics consent"
             style={{
-                position: "fixed", left: 16, bottom: 16, zIndex: 50, maxWidth: 300,
-                background: "#0d0d0d", border: "1px solid #333", padding: "12px 14px",
-                font: "13px/1.4 var(--font-unica), sans-serif", color: "#ddd",
+                position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: 24, zIndex: 50, width: "min(440px, calc(100vw - 32px))",
+                background: "#0d0d0d", border: "1px solid #fff", padding: "16px 18px", boxShadow: "0 8px 40px rgba(0,0,0,.7)",
+                font: "15px/1.45 var(--font-unica), sans-serif", color: "#eee",
             }}
         >
-            <p style={{ margin: 0 }}>
-                may i use microsoft clarity to see where visitors click and scroll? it sets cookies and records anonymous
-                activity. it stays off unless you accept.
+            <p style={{ margin: 0, textWrap: "balance" }}>may i use microsoft clarity to see where visitors click and scroll?</p>
+            <p style={{ margin: "8px 0 0", color: "#999", fontSize: 13 }}>
+                i only do this to understand how people use this site and to improve it. it sets cookies and records
+                anonymous activity. it stays off unless you accept.
             </p>
-            <div style={{ display: "flex", gap: 16, marginTop: 10 }}>
+            <div style={{ display: "flex", gap: 20, marginTop: 12 }}>
                 <button onClick={() => choose("yes")} style={{ all: "unset", cursor: "pointer", color: "#fff" }}>accept</button>
-                <button onClick={() => choose("no")} style={{ all: "unset", cursor: "pointer", color: "#999" }}>no thanks</button>
+                <button onClick={() => choose("no")} style={{ all: "unset", cursor: "pointer", color: "#aaa" }}>no thanks</button>
             </div>
         </div>
     )

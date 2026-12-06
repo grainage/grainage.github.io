@@ -22,7 +22,7 @@ export default function CdCase({ front, back, disc, liner }: { front: string; ba
             const T = await import("three")
             const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js")
             const renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, matchMedia("(max-width: 809px)").matches ? 1.5 : 2))
             renderer.toneMapping = T.NoToneMapping
             host.appendChild(renderer.domElement)
             const cv = renderer.domElement

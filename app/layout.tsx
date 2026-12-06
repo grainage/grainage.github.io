@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import Analytics from "@/components/Analytics"
+import SwRegister from "@/components/SwRegister"
 
 export const metadata: Metadata = {
     title: { default: "Rudra Karpe", template: "%s · Rudra Karpe" },
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body>
                 {children}
                 <Analytics />
+                <SwRegister />
             </body>
         </html>
     )

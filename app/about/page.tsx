@@ -63,7 +63,7 @@ export default function About() {
                 <div className={"medium-head " + s.cols}>
                     <div className={s.col}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className={s.photo} src="/about/rudra.jpg" alt="Portrait of Rudra Karpe" width={1000} height={1500} />
+                        <img className={s.photo} src="/about/rudra.webp" alt="Portrait of Rudra Karpe" width={1000} height={1500} />
                         <div className={s.contact}>
                             <a href={"mailto:" + MAIL}>{MAIL}</a>
                             <a href="/about/rudra-karpe-cv.pdf" target="_blank" rel="noopener">cv (pdf)</a>

@@ -10,7 +10,7 @@ export function initLifafaTile(host, onReady) {
   const TW = 61.8 / 0.2606, TH = TW * 2 / 3;
   const canvas = document.createElement('canvas'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0'; host.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.78;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(max-width: 809px)").matches ? 1.5 : 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.78;
   const scene = new THREE.Scene();
   // same light as the envelope on the project page (lifafa3d.ts), so the colours match
   const pmrem = new THREE.PMREMGenerator(renderer);

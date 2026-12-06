@@ -10,9 +10,8 @@ const small: React.CSSProperties = { fontSize: 13, lineHeight: "16px", letterSpa
  * "play film 1:19" cue. Click plays with sound; while playing only a 1px progress line shows,
  * and hovering (or pausing) brings up a thin text row: pause, time, sound, full screen.
  *
- * Streams as HLS, 1080p only (in 2-second chunks; one size keeps the site small). Once the hero clip is
- * playing and the film is near the screen, each film fetches its first chunk so play starts at once.
- * Safari plays HLS natively; other browsers use hls.js.
+ * One 1080p MP4 per film (faststart, so it plays while it downloads). Once the hero clip is playing and
+ * the film is near the screen, only the file header loads. The film itself loads when you press play.
  */
 export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3" }: { name: string; poster: string; alt: string; duration: string; ratio?: string }) {
     const ref = useRef<HTMLVideoElement>(null)
@@ -23,41 +22,26 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
     const startRef = useRef<() => void>(() => {})
 
     useEffect(() => {
-        import("hls.js") // prefetch
         const v = ref.current
         if (!v) return
-        const src = `${BASE}/media/hls/${name}/master.m3u8`
-        let hls: { destroy(): void } | null = null
-        let begun = false
-        const start = async () => {
-            if (begun) return
-            begun = true
-            v.preload = "auto" // with preload="none" the browser won't open the stream until play
-            if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = src; return }
-            const { default: Hls } = await import("hls.js")
-            if (!Hls.isSupported()) return
-            const h = new Hls({ maxBufferLength: 2, maxMaxBufferLength: 2 })
-            h.loadSource(src); h.attachMedia(v)
-            v.addEventListener("play", () => { h.config.maxBufferLength = 30; h.config.maxMaxBufferLength = 60 }, { once: true })
-            hls = h
-        }
-        startRef.current = start
-        // Wait for the page's hero clip to be playing (else films fight it for bandwidth), and
-        // only pre-load once the film is within about a screen of view. Fallback after ~10 s.
-        let heroDone = false, near = false
-        const go = () => { if (heroDone && near) start() }
+        // One MP4 per film. Nothing downloads until the film is near the screen (then only its header),
+        // and the picture itself starts loading when you press play.
+        let heroDone = false, near = false, opened = false
+        const open = () => { if (opened) return; opened = true; v.preload = "metadata" }
+        startRef.current = () => { open(); v.preload = "auto" }
+        const go = () => { if (heroDone && near) open() }
         const hero = document.querySelector<HTMLVideoElement>(".hero video")
         const heroReady = () => { heroDone = true; go() }
         if (!hero || (!hero.paused && hero.readyState >= 2) || hero.readyState >= 4) heroDone = true
         else { hero.addEventListener("playing", heroReady, { once: true }); hero.addEventListener("canplaythrough", heroReady, { once: true }) }
         const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; go() }, { rootMargin: "100% 0px" })
         io.observe(v)
-        const t = window.setTimeout(start, 10000)
+        const t = window.setTimeout(open, 10000)
         const on = () => setPlaying(true), off = () => setPlaying(false), up = () => tick((n) => n + 1)
         v.addEventListener("play", on); v.addEventListener("pause", off)
         v.addEventListener("timeupdate", up); v.addEventListener("volumechange", up)
         return () => {
-            window.clearTimeout(t); io.disconnect(); hero?.removeEventListener("playing", heroReady); hero?.removeEventListener("canplaythrough", heroReady); hls?.destroy()
+            window.clearTimeout(t); io.disconnect(); hero?.removeEventListener("playing", heroReady); hero?.removeEventListener("canplaythrough", heroReady)
             v.removeEventListener("play", on); v.removeEventListener("pause", off)
             v.removeEventListener("timeupdate", up); v.removeEventListener("volumechange", up)
         }
@@ -85,7 +69,7 @@ export default function FilmPlayer({ name, poster, alt, duration, ratio = "4 / 3
             onClick={toggle} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle() } }}
             onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
             style={{ position: "relative", width: "100%", aspectRatio: ratio, background: "#000", cursor: "pointer", outlineOffset: 4 }}>
-            <video ref={ref} poster={poster} playsInline preload="none" aria-hidden
+            <video ref={ref} src={`${BASE}/media/film/${name}.mp4`} poster={poster} playsInline preload="none" aria-hidden
                 style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
             {!started ? (
                 <span style={{ position: "absolute", left: 16, bottom: 14, ...small, fontSize: 14, display: "flex", alignItems: "center", gap: 8 }}>

@@ -1,5 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
+import PcFoldHero from "@/components/PcFoldHero"
+import LifafaTile from "@/components/LifafaTile"
 import { m } from "@/lib/media"
 import type { Card } from "@/components/HomeGrid"
 import styles from "@/components/GridLab.module.css"
@@ -88,7 +90,9 @@ export default function GridLab({ cards }: { cards: Card[] }) {
                         <div key={k} data-key={k} className={styles.card + (drag?.id === k ? " " + styles.ghosted : "") + (over === k ? " " + styles.target : "")}
                             onPointerDown={(e) => start(e, k, false)} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
                             <div className={styles.image + (c.href ? "" : " " + styles.placeholder)}>
-                                {c.image && <img src={m(c.image)} alt="" draggable={false} className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />}
+                                {c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.href === "/lifafa" ? <LifafaTile /> : c.video ? (
+                                    <video src={m(c.video)} poster={c.image ? m(c.image) : undefined} autoPlay muted loop playsInline className="fill-img" style={{ pointerEvents: "none" }} />
+                                ) : c.image && <img src={m(c.image)} alt="" draggable={false} className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />}
                                 <span className={styles.num}>{n + 1}</span>
                                 <span className={styles.grip} aria-label="drag" onPointerDown={(e) => { e.stopPropagation(); start(e, k, true) }} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>⠿</span>
                                 {c.href && <a href={c.href} target="_blank" rel="noreferrer" className={styles.open} onPointerDown={(e) => e.stopPropagation()}>open ↗</a>}

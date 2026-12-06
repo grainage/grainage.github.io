@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useRevealed } from "@/lib/useRevealed"
 
-const MAIL = "mailto:karperudra2525@gmail.com"
+const MAIL = "mailto:rudrakarpe.art@gmail.com"
 
 // The site nav. "Rudra Karpe", "projects", "conduit" and "about" link; contact is a mailto link.
 // Section words are grey; the one for the page you are on is white (home and every project page count as "projects").

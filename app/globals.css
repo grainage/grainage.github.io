@@ -141,7 +141,8 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 /* hand-set line breaks in a description; dropped on narrow phones where the column is narrower */
 .info-desc .rag { display: inline; }
 @media (max-width: 389.98px) { .info-desc .rag { display: none; } }
-@media (max-width: 429.98px) { .info-desc.rag-wide .rag { display: none; } } /* wide columns (boyhood) */
+@media (max-width: 429.98px) { .info-desc.rag-wide .rag { display: none; } } /* columns wider than a 390 phone */
+@media (max-width: 499.98px) { .info-desc.rag-xwide .rag { display: none; } } /* columns over 398 px (lifafa, boyhood) */
 .info-facts { display: grid; grid-template-columns: auto auto; column-gap: 50px; flex: none; margin: 0; }
 .info-facts dt, .info-facts dd { margin: 0; }
 .info-facts dd { max-width: 15em; text-wrap: pretty; }
@@ -155,7 +156,7 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
 .center-col { display: flex; flex-direction: column; align-items: center; }
 
 /* Books need room for the open spread; on narrow screens the component scales itself down. */
-.book-block { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.book-block { max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; }
 .book { max-width: 100%; }
 
 /* Print Commons hero: live fold with a vertical scrub slider on the right */

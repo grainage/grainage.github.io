@@ -106,7 +106,7 @@ export function Book({ id, width, height, cover, pages, back, label, labelStyle,
     return (
         <div className="book-block" style={{ gap }}>
             <InteractiveBook
-                style={{ width, height, maxWidth: "100%" }}
+                style={{ width, height: "auto", aspectRatio: width + " / " + height, maxWidth: "100%" }}
                 width={width}
                 height={height}
                 frontCover={m(cover)}

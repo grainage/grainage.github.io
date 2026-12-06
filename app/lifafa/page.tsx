@@ -14,6 +14,7 @@ export default function Lifafa() {
                 title="lifafa"
                 desc={<>{rag([["A single-use, discreet packaging solution for", "condoms. It folds and tucks shut with no glue,", "and it is also a disposal solution: the used", "condom and wrapper go back inside for the bin."]])}<br /><br /><a href={m("lifafa/lifafa-packaging-design-rudra-karpe.pdf")} download target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>full project details here</a></>}
                 descWidth={460}
+                descClass="body-text rag-xwide"
                 facts={["year\ntype", "2026\npackaging, identity"]}
                 practice="structural design, branding"
             />

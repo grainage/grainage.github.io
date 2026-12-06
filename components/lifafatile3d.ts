@@ -3,16 +3,21 @@
 // full turn; during the turn its print blends to the next type (delay, invisible, dotted, ribbed).
 // Uses the real folding envelope from lifafa3d.ts.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { initLifafa } from './lifafa3d';
 
 export function initLifafaTile(host, onReady) {
   const TW = 61.8 / 0.2606, TH = TW * 2 / 3;
   const canvas = document.createElement('canvas'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0'; host.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.78;
   const scene = new THREE.Scene();
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xf4e6d0, 2.2); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(-60, 120, 200); scene.add(sun);
+  // same light as the envelope on the project page (lifafa3d.ts), so the colours match
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
+  const sun = new THREE.DirectionalLight(0xfff6ea, 2.6); sun.position.set(-90, 130, 190);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.35); fill.position.set(90, -40, 120);
+  scene.add(sun, fill, new THREE.HemisphereLight(0xffffff, 0xcfcfcf, 0.28));
   const camera = new THREE.PerspectiveCamera(20, 1.5, 10, 4000);
   const fit = () => { const w = host.clientWidth || 1, h = host.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); camera.position.set(0, 0, (TH / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); };
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
@@ -62,6 +67,6 @@ export function initLifafaTile(host, onReady) {
   return {
     start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); },
     stop() { running = false; cancelAnimationFrame(raf); },
-    dispose() { this.stop(); clearInterval(warm); ro.disconnect(); helper.dispose(); renderer.dispose(); canvas.remove(); },
+    dispose() { this.stop(); clearInterval(warm); ro.disconnect(); helper.dispose(); pmrem.dispose(); renderer.dispose(); canvas.remove(); },
   };
 }

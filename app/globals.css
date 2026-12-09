@@ -118,6 +118,7 @@ p, h1, h2, h3, h4, h5 { margin: 0; font-weight: inherit; }
   .nav-desktop { display: none; }
   .nav-phone { display: contents; }
   .nav-phone .nav-links { display: flex; justify-content: space-between; }
+  .nav-phone a { padding: 6px 0; margin: -6px 0; } /* taller tap area, same layout */
   .nav-phone span, .nav-phone a { font-family: var(--font-array); font-weight: 600; font-size: 18px; line-height: 1em; }
 }
 .nav-hidden { opacity: 0; pointer-events: none; }

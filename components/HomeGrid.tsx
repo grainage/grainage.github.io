@@ -16,7 +16,8 @@ type Filter = (typeof FILTERS)[number]
 
 export default function HomeGrid({ cards }: { cards: Card[] }) {
     const [filter, setFilter] = useState<Filter>("all")
-    // Bumped on each filter click: remounts the grid so the tiles fade in (not on first load)
+    // Bumped on each filter click: its parity picks one of two identical fade-in animations, so the tiles fade in again
+    // (not on first load) WITHOUT remounting the grid. A remount rebuilt the lifafa 3D tile and every video on each tap.
     const [changes, setChanges] = useState(0)
     // The filter lives in the URL (?filter=film) so Back from a project returns to the same filter
     useEffect(() => {
@@ -48,17 +49,17 @@ export default function HomeGrid({ cards }: { cards: Card[] }) {
                 </ul>
                 <span className={styles.count}>{shown.length} projects</span>
                 </div>
-                <div key={changes} data-grid className={styles.grid}>
+                <div data-grid className={styles.grid}>
                     {/* prefetch off: prefetching a project also preloads its full-size hero image (~1.7 MB across all tiles) */}
                     {shown.map(({ c, i }, k) => {
                         // Print Commons plays its logo fold, and lifafa its 3D envelope, instead of the still image
                         const img = c.href === "/print-commons" ? <PcFoldHero controls={false} fill /> : c.href === "/lifafa" ? <LifafaTile /> : c.video ? (
                             <TileVideo src={m(c.video)} poster={c.image ? m(c.image) : undefined} label={c.title} />
                         ) : c.image ? (
-                            <img src={m(c.image)} srcSet={srcSet(m(c.image))} sizes="(max-width: 809px) 100vw, 25vw" alt={c.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
+                            <img src={m(c.image)} srcSet={srcSet(m(c.image))} sizes="(max-width: 809px) 100vw, 25vw" alt={c.title} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" className="fill-img" style={c.pos ? { objectPosition: c.pos } : undefined} />
                         ) : null
                         return (
-                            <div key={i} className={styles.card + (changes ? " " + styles.cardIn : "")}
+                            <div key={i} className={styles.card + (changes ? " " + (changes % 2 ? styles.cardIn : styles.cardIn2) : "")}
                                 style={changes ? { animationDelay: Math.min(k, 8) * 30 + "ms" } : undefined}>
                                 {c.href ? (
                                     <Link href={c.href} prefetch={false} className={styles.image} onClick={() => { try { sessionStorage.setItem("fromHome", "1") } catch {} }}>{img}</Link>

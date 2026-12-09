@@ -228,11 +228,11 @@ export default function PcFoldHero({ controls = true, fill = false }: { controls
             c.f = s.f; c.closing = s.closing
             c.draw(s.f, s.closing)
             const sv = Math.round(s.f * 1000)
-            if (sv !== last) { last = sv; setValue(sv) }
+            if (controls && sv !== last) { last = sv; setValue(sv) } // the slider is the only reader; skip a React render per frame on the home tile
         }
         raf = requestAnimationFrame(tick)
         return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect() }
-    }, [])
+    }, [controls])
 
     const onInput = (e: React.FormEvent<HTMLInputElement>) => {
         const c = ctl.current

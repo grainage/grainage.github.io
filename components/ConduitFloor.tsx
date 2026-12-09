@@ -260,8 +260,11 @@ export default function ConduitFloor() {
             if (e.key === "ArrowLeft") step(-1)
         }
         window.addEventListener("keydown", key)
+        // wide screens: a tap on empty floor or page (not on a piece, the panel, the bar or the nav) closes the open piece
+        const away = (e: MouseEvent) => { if (!(e.target as Element | null)?.closest?.('button,a,[role="dialog"],nav')) setOpen(null) }
+        if (wide) document.addEventListener("click", away)
         if (!wide) document.body.style.overflow = "hidden"
-        return () => { window.removeEventListener("keydown", key); document.body.style.overflow = "" }
+        return () => { window.removeEventListener("keydown", key); document.removeEventListener("click", away); document.body.style.overflow = "" }
     }, [open, step, wide])
 
     const cur = open !== null ? shown[open] : null

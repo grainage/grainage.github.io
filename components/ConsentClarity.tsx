@@ -58,7 +58,7 @@ export default function ConsentClarity() {
             role="dialog"
             aria-label="analytics consent"
             style={{
-                position: "fixed", left: "50%", transform: "translateX(-50%)", top: 64, zIndex: 50, width: "min(360px, calc(100vw - 32px))",
+                position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: 12, zIndex: 50, width: "min(360px, calc(100vw - 32px))",
                 background: "#0d0d0d", border: "1px solid #fff", padding: "12px 14px", boxShadow: "0 8px 40px rgba(0,0,0,.7)",
                 font: "13px/1.4 var(--font-unica), sans-serif", color: "#eee",
             }}
@@ -68,9 +68,9 @@ export default function ConsentClarity() {
                 i only do this to understand how people use this site and to improve it. it sets cookies and records
                 anonymous activity. it stays off unless you accept.
             </p>
-            <div style={{ display: "flex", gap: 18, marginTop: 10 }}>
-                <button onClick={() => choose("yes")} style={{ all: "unset", cursor: "pointer", color: "#fff" }}>accept</button>
-                <button onClick={() => choose("no")} style={{ all: "unset", cursor: "pointer", color: "#aaa" }}>no thanks</button>
+            <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
+                <button onClick={() => choose("yes")} style={{ all: "unset", cursor: "pointer", color: "#fff", padding: "12px 10px 8px 0", minWidth: 44 }}>accept</button>
+                <button onClick={() => choose("no")} style={{ all: "unset", cursor: "pointer", color: "#aaa", padding: "12px 10px 8px" }}>no thanks</button>
             </div>
         </div>
     )

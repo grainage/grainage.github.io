@@ -16,24 +16,11 @@
   font-display: swap;
 }
 
+/* Heal the Web A (MPL-2.0), one weight only. Declared for every weight so the browser never fakes bold. */
 @font-face {
   font-family: "Array";
-  src: url("../public/fonts/Array-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Array";
-  src: url("../public/fonts/Array-Semibold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Array";
-  src: url("../public/fonts/Array-Bold.woff2") format("woff2");
-  font-weight: 700;
+  src: url("../public/fonts/healtheweb/HealTheWebA.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -59,6 +46,7 @@
 html, body { margin: 0; padding: 0; }
 html { -webkit-tap-highlight-color: transparent; } /* no grey flash on phone taps */
 body {
+  font-synthesis: none;
   background: var(--almost-black);
   color: var(--almost-white);
   font-family: var(--font-unica);

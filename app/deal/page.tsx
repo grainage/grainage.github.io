@@ -12,7 +12,7 @@ export default function Deal() {
                 alt="Muted black and white loop: a player in lamplight holding cards, then a low view of a bell on the table with hands dropping cards" />
             <Info
                 title="DEAL!"
-                desc={rag([["an extremely serious", "game of Monopoly Go!"]])}
+                desc={rag([["an extremely serious", "game of Monopoly DEAL!"]])}
                 descWidth={373}
                 facts={["year\ntype", "2025\nfilm"]}
                 practice={"shooting, editing\nand color grading"}
